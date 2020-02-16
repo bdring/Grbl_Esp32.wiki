@@ -60,15 +60,11 @@ For solutions to some other possible upload problems, refer to [Other Firmware U
 
 ### Startup Info
 
-After you have uploaded the firmware, connect to the serial port with the Arduino Serial Monitor (you can use any terminal emulator or GCode Sender program if you prefer)
-
-![SerialMonitorMenu](https://user-images.githubusercontent.com/4861133/74612815-fb5d1580-50ac-11ea-87d8-94e686361ad1.png)
-
-Press the ESP32 reset button, then you should see a startup message like this
+After you have uploaded the firmware, connect to the serial port with the Arduino Serial Monitor (you can use any terminal emulator or GCode Sender program if you prefer).  Press the ESP32 reset button, then you should see a startup message like this
 
 ![SerialMonitorStartupInfo](https://user-images.githubusercontent.com/4861133/74613020-bdf98780-50ae-11ea-9ba5-c92a7a16ec9c.png)
 
-As shown in the highlights, that message contains some useful information including the pin map that was chosen, the current WiFi settings for the web user interface, and the Grbl signon message.  If the firmware should crash, the serial output will show information that may be helpful for debugging.
+As shown in the highlights, that message contains some useful information including the pin map that was chosen, the current WiFi settings for the web user interface, and the Grbl signon message.  Should the firmware crash, the serial output will show information that may be helpful for debugging.
 
 ## First Run Errors
 
