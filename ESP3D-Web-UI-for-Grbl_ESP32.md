@@ -5,7 +5,7 @@ TL,DR: [Watch this video](https://youtu.be/7vtWNn9jyDs)
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2018/09/esp32_webui_1.png)
 
-The [ESP3D-WEBUI](https://github.com/luc-github/ESP3D-WEBUI) project has been modified for use with Grbl_ESP32 by Luc of [luc-github](https://github.com/luc-github). This provides the WiFi functionality on Grbl_ESP32.
+The [ESP3D-WEBUI](https://github.com/luc-github/ESP3D-WEBUI) project has been modified for use with Grbl_ESP32 by Luc of [luc-github](https://github.com/luc-github) so you can control Grbl_ESP32 over WiFi using any browser, without needing any other programs.
 
 Basically, the ESP32 becomes a web server. You use a browser to access a web interface. You can then control Grbl and run jobs using only the browser. It is sort of like [OctoPrint](https://octoprint.org/), except there is no need for a Raspberry Pi. Everything runs on the ESP32.
 
@@ -28,25 +28,29 @@ The ESP3d-WEBUI project represents quite a contribution to the open source CNC w
 
 ### Setup
 
-First, make sure [read these instructions](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware).
+First, [read these instructions to compile and upload the firmware](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware).
 
 The default options in config.h are fine for the WebUI. You may want to enable authentication by uncommenting #define ENABLE_AUTHENTICATION if you are on a public WiFi.
 
 ##### Startup
 
-At startup it will try to connect to the previous WiFi network it was connected to. If it cannot connect to that network, it will enter AP (Access Point) mode. The default access point SSID is GRBL_ESP with password 12345678. Connect to that network with a PC, tablet or phone. Use a web browser to load the WebUI with the default address of 192.168.0.1
+At startup the ESP32 will try to connect to the WiFi network it was connected to last. If it cannot connect to that network, it will enter AP (Access Point) mode, thus creating a WiFi network named GRBL_ESP, with password 12345678. Connect to that network with a PC, tablet or phone and use a web browser to load the WebUI to access the URL http://192.168.0.1 (on some systems you can also use http://grblesp.local, but that alternative name doesn't work on Windows without a lot of extra effort to setup mDNS).
 
-**Note:** All of this information is sent to the serial port during bootup. You can also get the current network information by send $I on a serial terminal.
+**Note:** The WiFi network name and address are shown in the startup messages on the serial port. You can also get them by sending $I on a serial terminal.
 
 #### First connection
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/06/load_webui.png)
 
-On your first connection, you will be prompted to load the data file that contains the WEBUI. The file is **index.html.gz**. You can [download it here](https://github.com/bdring/Grbl_Esp32/tree/master/Grbl_Esp32/data). Use the **Choose Files** button to select the that you downloaded to your computer. Then click the **Upload button**. Once the file has loaded, refresh your browser.
+On your first connection, you will be prompted to load the data file that contains the WebUI. The file is **Grbl_Esp32/data/index.html.gz** in the directory tree that you used for compiling the firmware. Use the **Choose Files** button to select that file, then click the **Upload button**. Once the file has loaded, refresh your browser.
+
+If something goes wrong and the WebUI is not visible after refreshing, refer to [how to recover from WebUI upload problems](https://github.com/bdring/Grbl_Esp32/wiki/FAQ#trying-to-access-webui-crashes-esp32)
 
 #### Users
 
-There are 2 users in the WebUI names "admin" and "user". When logged in as "admin" you can change any setting. When logged in as "user", you can only interact with Grbl. The default password for "admin" is "admin". The default password for "user" is "user".
+If you compiled the firmware with ENABLE_AUTHENTIFICATION, the WebUI will have two users named "admin" and "user". When logged in as "admin" (default password "admin") you can change any setting. When logged in as "user" (default password "user", you can only interact with Grbl. The user names and passwords can be configured before compilation by editing config.h.
+
+If you compiled without ENABLE_AUTHENTICATION, no login is necessary, and you will have full control of all settings.
 
 ### Preferences
 
