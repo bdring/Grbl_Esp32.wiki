@@ -131,7 +131,7 @@ Once you have basic homing working, you can tune some values to get better perfo
 
 #### Dual Switches
 
-You can put switches on both ends of your axis. They would connect to the same input pin. If you are using N.O. switches, they should be wired in parallel. If you use N.C. switches they should be wired in series. Most forms of electronic switches probably cannot be used in this most.
+You can put switches on both ends of your axis. They would connect to the same input pin. If you are using N.O. switches, they should be wired in parallel. If you use N.C. switches they should be wired in series. Most forms of electronic switches probably cannot be used in this mode.
 
 There is currently no way to use multiple I/O pins for a single axis.
 
