@@ -37,6 +37,10 @@ These are typically optical or proximity switches. You generally need to provide
 
 ...coming soon
 
+#### Noise Filtering
+
+...coming soon
+
 #### Settings
 
 There is more on the use of these settings in the text below.
