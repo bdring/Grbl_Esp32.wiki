@@ -14,7 +14,24 @@ All CNC machine should have homing switches. It makes sure your machine knows wh
 
 #### Switch Types
 
-...coming soon
+The default circuit is an I/O pin with an internal pullup resistor. Some pins don't have internal pull ups and will need an external pull up.
+
+##### Mechanical Switches
+
+<img src="https://user-images.githubusercontent.com/189677/74755732-312f0500-5239-11ea-8399-b37bb3c0c844.jpg" width="240">
+
+A variety of switch types can be used, but generally they will be either normally open (N.O.) or normally closed (N.C.) or have both types of contacts. I tend to recommend normally open switches for newbies. These switches would complete a connection when pushed. This is the default type for Grbl. They are a little more forgiving if you accidentally send an output signal to them when programming. An output signal sent to a closed switch would likely permanently damage the ESP32. 
+
+Normally closed are considered more fail safe because a break in wiring will trigger the switch. They are also a little more robust against noise when in the closed state if they close to ground.
+
+Use a switch with good mechanical mounting. It helps to have a little overtravel after actuation because Grbl may over travel a bit in the search phase. It is also a good idea to have a mechanical stop that the axis can crash into if the switch fails to stop the motion.
+
+**Electronic Switches**
+
+<img src="https://user-images.githubusercontent.com/189677/74755761-3b510380-5239-11ea-8b81-44fe8aa9bcf3.jpg" width="240">
+<img src="https://user-images.githubusercontent.com/189677/74755786-4310a800-5239-11ea-94b4-ca06405c1e10.jpeg" width="240">
+
+These are typically optical or proximity switches. You generally need to provide these with power ground. Be sure they are compatible with the 3.3V max input to the ESP32. Check the output levels in the open and activated state.
 
 #### Wiring
 
@@ -47,6 +64,9 @@ Newbie, please initially stay away from these option
 - **#define HOMING_SINGLE_AXIS_COMMANDS** This enables the $HX, $HY single access homing commands. Grbl_ESP32 has this enabled by default. If you have a machine like a delta, you may want to disable this.
 - **#define HOMING_FORCE_SET_ORIGIN** Normally Grbl sets it's machine work area in negative space (not defined), so if you have a 300mm X axis max travel and that axis homes in the negative direction. After homing your position will be -300 (plus whatever you pull off value is). This throws off a lot of newbies. They want their machine to be zero'd after homing. In reality you don't zero in machine space you zero work spaces like G54.  ([watch the video](https://www.youtube.com/watch?v=fGtbkVJBXyE))
 - **#define LIMITS_TWO_SWITCHES_ON_AXES** This allows you to put a limit switch on both ends of the axis. They are connected to the same I/O pin. This lets Grbl know that if a switch is activated before homing, there is no way to know which way to back off the switch.
+- **#define INVERT_LIMIT_PIN_MASK**
+- **#define CHECK_LIMITS_AT_INIT**
+- 
 
 ### First Tests
 
@@ -107,15 +127,17 @@ Once you have basic homing working, you can tune some values to get better perfo
 
 #### Dual Switches
 
-... coming soon
+You can put switches on both ends of your axis. They would connect to the same input pin. If you are using N.O. switches, they should be wired in parallel. If you use N.C. switches they should be wired in series. Most forms of electronic switches probably cannot be used in this most.
+
+There is currently no way to use multiple I/O pins for a single axis.
 
 #### Soft Limits
 
-... coming soon
+Soft limits use Grbl's internal position values to determine if the the motion will crash into the ends. It uses the max travel ($13x) to determine this. This is a nice feature, but if a motor has become no longer synchronized with the motion, it will not be accurate.
 
 #### Hard Limits
 
-... coming soon
+Hard limits use the switches to stop Grbl if it hards a limit switch. This is a good fail safe setup, but it does an immediate uncontrolled stop. You must rehome before you can use the machine again. Also, CNC machines tend to create a lot of electrical noise when running and can cause false limit switch triggers. Test your machine a lot before using this mode.
 
 
 
