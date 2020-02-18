@@ -53,7 +53,7 @@ There is more on the use of these settings in the text below.
 - $23 (Homing search direction invert bit mask)
 - $24 (The feed rate during the slower locate phase)
 - $25 (The faster search feed rate )
-- $26 (Switch debounce delay)
+- $26 (Switch debounce delay) This sets a little delay between homing phases to let the switch settle.
 - $27 (Retract distance)
 
 #### Firmware Options
