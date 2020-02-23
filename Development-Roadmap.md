@@ -17,9 +17,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Support more trinamic driver types.
  - Support for RS485 control of VFD spindles.
  - Support for analog spindle control (0-10V, etc) via DAC pins.
- - Add a [ESP](no params) command to display all [ESP] command
- - Add a $$$ command to display all $$ values when extended settings are not currently shown.
- - Remove RMT_CHANNEL stuff from CPU_MAP
+ - Add a [ESP](no params) command to display all [ESP] command  
  - Backlash compensation
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
@@ -38,6 +36,9 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Wired Ethernet:
 
 ## Recently Completed
+- Now any axis can be ganged and squared. You can use either one or 2 direction pins for ganged axes.
+- You no longer have to specify RMT channel numbers in the CPU map. The are automatically assigned as needed by firmware.
+- $+ now shows all extended $$ settings.
 - More homing options for special kinematics.
 - $80-$84 to save some integer values for use on custom machines. kinematics, etc
 - $90-$94 to save some float values for use on custom machines. kinematics, etc
