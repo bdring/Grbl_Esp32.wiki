@@ -62,7 +62,7 @@ _Note: All ESP32 I/O pins are 3.3V, not 5V tolerant, and the current capability 
 - GPIO_NUM_31 - This is not available on ESP32s
 
 
-## Making Your Machine Definition File.
+### Making Your Machine Definition File.
 
 If none of the predefined machine definition files in the Machines/ subdirectory is suitable for your machine, you can make your own.  You could start from scratch, but it is probably easier to copy an existing file that is similar and edit it to reflect your changes.  Choose a new filename that identifies your machine.  The various predefined files can serve as examples for how to handle various situations like additional axes (Machines/foo_6axis.h), external stepper drivers (Machines/external_driver_4x.h), Triaminic SPI drivers (spi_daisy_4axis.h), etc.  Machines/template.h has a comprehensive list of function names that can be assigned to pins, with detailed descriptions of their use, so it can be a good starting point for your custom machine definition file.  Machines/template.h also describes how to configure things beyond simple pin assignments.
 
@@ -73,6 +73,14 @@ Having created a new machine definition file, you can use it by putting a line l
 ```
 
 For very complex customization, perhaps involving adding your own C++ code, search for "=== Special Features" in Machines/template.h and also look inside the file custom_code_template.cpp .
+
+### Add-on Definition Files
+
+In addition to using a single machine definition file to fully configure a machine, it is also possible to start with a basic configuration, then specify an additional file that make a few modifications or chooses some additional settings.  There is an example of this in Machines/add_esc_spindle.h.  add_esc_spindle.h can be used with various different basic machine definitions, since it does not change the pin definitions, but rather selects some spindle configuration parameters that are appropriate for certain kinds of spindles.
+
+If you are using an off-the-shelf shield with a mostly-suitable predefined machine definition file, but you just want to change a few defaults, this is a good way to do it, without having to edit the stock file.  Your add-on file just describes your changes, leaving the base machine definition file unchanged.
+
+To use an add-on file, machine.h #include's the base machine definition file, then also #include's the add-on file.  Commentary in machine.h shows how.
 
 ### Optional Features affecting I/O Pins
 
