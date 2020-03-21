@@ -2,6 +2,8 @@ The serial port is most basic connection. It can fully control Grbl and it also 
 
 The default settings are **115200 baud, N-8-1**. One of the easiest serial terminals to use is the one that comes with the Arduino IDE. You get to it via the magnifying glass icon and you need to adjust the settings in the lower right per the image below.
 
+You can change the baud rate in the config.h file, but that is not recommended if you are just getting started. The default baud rate for the ESP32 is 115200. It uses that rate when before it runs your code and after a crash.
+
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/10/serial_console.png)
 
 If you have the serial terminal open before you compile/upload, it will connect and show you some helpful information.
