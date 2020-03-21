@@ -1,22 +1,46 @@
-Using ESP_32 Grbl
+## Grbl_ESP32 Wiki
 
-* [Compiling the firmware](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware)
-* [Pull Request Guidelines](https://github.com/bdring/Grbl_Esp32/wiki/Pull-Request-Guidelines)
-* [Hardware for Grbl_ESP32](https://github.com/bdring/Grbl_Esp32/wiki/Hardware)
-* [Setting up the I/O pins](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins)
-* [Using Bluetooth](https://github.com/bdring/Grbl_Esp32/wiki/Using-Bluetooth)
-* [Using the SD Card](https://github.com/bdring/Grbl_Esp32/wiki/Using-the-SD-Card)
-* [Setting Up The Wifi Network](https://github.com/bdring/Grbl_Esp32/wiki/Setting-up-the-Wifi-Network)
-* [Web-UI and Wifi](https://github.com/bdring/Grbl_Esp32/wiki/ESP3D-Web-UI-for-Grbl_ESP32)
-* [Using Telnet](https://github.com/bdring/Grbl_Esp32/wiki/Using-Telnet)
-* [Using the Servo Axis Feature](https://github.com/bdring/Grbl_Esp32/wiki/Servo-Axis-Feature)
+- ### Setup
 
-***
+  - [Hardware](https://github.com/bdring/Grbl_Esp32/wiki/Hardware)
+  - [Compiling](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware)
+  - [Serial Port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage)
+  - [$$ Settings Menu](https://github.com/bdring/Grbl_Esp32/wiki/$$-Settings-Menu)
 
-* [FAQ - Frequenty Asked Questions](https://github.com/bdring/Grbl_Esp32/wiki/FAQ)
+- ### Design Guidelines
+
+  - [Setting Up the I/O pins](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins)
+  - [Basic Kinematics](https://github.com/bdring/Grbl_Esp32/wiki/Basic-Kinematics)
+  - [Custom Machine Functions](https://github.com/bdring/Grbl_Esp32/wiki/Custom-Machine-Functions)
+  - [Home/Limit Switches](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-Limit-Homing-Switch)
+  - [Trinamic Drivers](https://github.com/bdring/Grbl_Esp32/wiki/Trinamic-Driver-Usage)
+
+- ### Using
+
+  - [SD Card](https://github.com/bdring/Grbl_Esp32/wiki/Using-the-SD-Card)
+  - [Bluetooth](https://github.com/bdring/Grbl_Esp32/wiki/Using-Bluetooth)
+  - [Wifi](https://github.com/bdring/Grbl_Esp32/wiki/Setting-up-the-Wifi-Network)
+  - [WebUI](https://github.com/bdring/Grbl_Esp32/wiki/ESP3D-Web-UI-for-Grbl_ESP32)
+  - [Using Telnet](https://github.com/bdring/Grbl_Esp32/wiki/Using-Telnet)
+  - [Servo Axis](https://github.com/bdring/Grbl_Esp32/wiki/Servo-Axis-Feature)
+  - [Push notifications](https://github.com/bdring/Grbl_Esp32/wiki/Push-Notifications)
+  - Spindle options
+    - [Spindle](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-Spindles-and-Lasers)
+    - Relay
+    - Laser
+    - [BESC](https://github.com/bdring/Grbl_Esp32/wiki/BESC-Spindle-Feature)
+
+- Support
+
+  - [FAQ](https://github.com/bdring/Grbl_Esp32/wiki/FAQ)
+
+- Development
+
+  - [Roadmap](https://github.com/bdring/Grbl_Esp32/wiki/Development-Roadmap)
+  - [Pull Request Guidelines](https://github.com/bdring/Grbl_Esp32/wiki/Pull-Request-Guidelines)
+  - [Basic GCode Visualizer Feature Specification](https://github.com/bdring/Grbl_Esp32/wiki/Basic-GCode-Visualizer-Specification)
 
 
-***
 
 
-* [Development Roadmap](https://github.com/bdring/Grbl_Esp32/wiki/Development-Roadmap)
+
