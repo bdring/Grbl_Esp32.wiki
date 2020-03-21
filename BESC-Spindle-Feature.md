@@ -28,33 +28,9 @@ I strongly suggest getting a servo tester. One with a knob and a digital readout
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/10/servo_tested.png)
 
-### CPU MAP 
+### Adding the Feature 
 
-You need to add the following items to your cpu map.
-
-```C++
-	#define SPINDLE_PWM_PIN    GPIO_NUM_17 
-	#define SPINDLE_PWM_CHANNEL 0
-		
-	// RC ESC Based Spindle 
-	// An ESC works like a hobby servo with 50Hz PWM 1ms to 2 ms pulse range	
-	#define SPINDLE_PWM_BASE_FREQ 50 // Hz for ESC
-	#define SPINDLE_PWM_BIT_PRECISION 16   // 16 bit required for ESC
-	#define SPINDLE_PULSE_RES_COUNT 65535
-		
-	#define ESC_MIN_PULSE_SEC 0.001 // min pulse in seconds (OK to tune this one)
-	#define ESC_MAX_PULSE_SEC 0.002 // max pulse in seconds (OK to tune this one)		
-	#define ESC_TIME_PER_BIT  ((1.0 / (float)SPINDLE_PWM_BASE_FREQ) / ((float)SPINDLE_PULSE_RES_COUNT) ) // seconds
-
-	#define SPINDLE_PWM_OFF_VALUE    (uint16_t)(ESC_MIN_PULSE_SEC / ESC_TIME_PER_BIT) // in timer counts
-	#define SPINDLE_PWM_MAX_VALUE    (uint16_t)(ESC_MAX_PULSE_SEC / ESC_TIME_PER_BIT) // in timer counts
-		
-	#ifndef SPINDLE_PWM_MIN_VALUE
-			#define SPINDLE_PWM_MIN_VALUE   SPINDLE_PWM_OFF_VALUE
-	#endif
-
-
-```
+In addition to putting your machine definition file in [machine.h](https://github.com/bdring/Grbl_Esp32/blob/master/Grbl_Esp32/machine.h), you need to have **"#include "Machines/add_esc_spindle.h"**.
 
 ### ESC Wiring
 
