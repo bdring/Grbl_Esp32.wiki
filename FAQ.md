@@ -32,9 +32,9 @@ There are other ways for the sender to see that Grbl is connected. The most comm
 
 ### It appears to work, but the motors don't move
 
-Make sure you are using the correct cpu map. All of the input and output pins are configured by the cpu maps. The default one has no pins mapped and just acts like a simulator. This is the safest cpu map, because it is harder to damage the i/o pins. During bootup, the name of the cpu map you are using is typically sent to the sUSB/serial port.
+Make sure you are using the correct machine definition file. All of the input and output pins are configured by that file. The default one has no pins mapped and just acts like a simulator. This is the safest machine definition file, because it is harder to damage the i/o pins. During bootup, the name of the machine definition file you are using is typically sent to the USB/serial port.
 
-The is more information about the cpu maps on [this wiki page.](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware)
+There is more information about the machine definition files [this wiki page.](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware)
 
 ### Submitting Bug Information
 
@@ -46,7 +46,7 @@ Grbl_ESP32 outputs messages at startup on the USB/Serial port. You can get the f
 
 ```
 [MSG:Compiled with ESP32 SDK:v3.3.1-61-g367c3c09c]
-[MSG:Using cpu_map:CPU_MAP_DEFAULT - Demo Only No I/O!]
+[MSG:Using machine::MACHINE_DEFAULT - Demo Only No I/O!]
 [MSG:Axis count 3]
 [MSG:Timed Steps]
 
