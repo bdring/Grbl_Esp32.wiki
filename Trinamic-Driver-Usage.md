@@ -2,11 +2,11 @@
 
 ### Basic Trinamic Driver Support
 
-First add **#define USE_TRINAMIC** to your cpu map. This allows Trinamic drivers to be setup. For each Trinamic driver you  use, you need to add a **#define X_TRINAMIC** for each axis. This tells Grbl that the X axis driver is a Trinamic driver. Next you need to tell it what driver it is with a statement like **#define X_DRIVER_TMC2130**. You then need to assign a chip select pin like **#define X_CS_PIN GPIO_NUM_17**. 
+First add **#define USE_TRINAMIC** to your machine definition file This allows Trinamic drivers to be setup. For each Trinamic driver you  use, you need to add a **#define X_TRINAMIC** for each axis. This tells Grbl that the X axis driver is a Trinamic driver. Next you need to tell it what driver it is with a statement like **#define X_DRIVER_TMC2130**. You then need to assign a chip select pin like **#define X_CS_PIN GPIO_NUM_17**. 
 
 The rest of the stuff like step. direction, etc are the same as normal motor drivers.
 
-Here is a section of a cpu map for reference.
+Here is a section of a machine definition file for reference.
 
 ```C++
 #define USE_TRINAMIC  
@@ -18,7 +18,7 @@ Here is a section of a cpu map for reference.
 #define X_TRINAMIC   	   	// using SPI control
 #define X_DRIVER_TMC2130 	// Which Driver Type?
 #define X_CS_PIN    		GPIO_NUM_17  // Daisy Chain, all share same CS pin
-#define X_RSENSE			0.11f   // .11 Ohm current sense resistor
+#define X_RSENSE		0.11f   // .11 Ohm current sense resistor
 ```
 
 
@@ -37,7 +37,7 @@ Normally each driver requires its own chip select pin (CS_PIN). There is a mode 
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/11/daisy_chain.png)
 
-Grbl_ESP32 supports this mode. You set this up in your cpu map. Below in an example of X and Y being daisy chained. Note that both X_CS_PIN and Y_CS_PIN are mapped to the same pin.
+Grbl_ESP32 supports this mode. You set this up in your machine definition file. Below in an example of X and Y being daisy chained. Note that both X_CS_PIN and Y_CS_PIN are mapped to the same pin.
 
 ```C++
 #define USE_TRINAMIC  
@@ -49,14 +49,14 @@ Grbl_ESP32 supports this mode. You set this up in your cpu map. Below in an exam
 #define X_TRINAMIC   	   	// using SPI control
 #define X_DRIVER_TMC2130 	// Which Driver Type?
 #define X_CS_PIN    		GPIO_NUM_17  // Daisy Chain, all share same CS pin
-#define X_RSENSE			0.11f   // .11 Ohm
+#define X_RSENSE		0.11f   // .11 Ohm
 	
 #define Y_STEP_PIN      	GPIO_NUM_27
 #define Y_DIRECTION_PIN   	GPIO_NUM_26
 #define Y_TRINAMIC   	   	// using SPI control
 #define Y_DRIVER_TMC2130 	// Which Driver Type?
 #define Y_CS_PIN    		X_CS_PIN  // Daisy Chain, all share same CS pin
-#define Y_RSENSE			0.11f   // .11 Ohm
+#define Y_RSENSE		0.11f   // .11 Ohm
 ```
 
 ### $$ Settings
