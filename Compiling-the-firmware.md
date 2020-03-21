@@ -1,6 +1,6 @@
 ## Compiling Firmware
 
-**Important:** When first programming the ESP32 with Grbl_Esp32, ensure that it is not attached to a controller shield. Any previous firmware could put pins in a state that damages the ESP32 when powered on. Program it unattached and verify the firmware via the USB first. Never plug in the ESP32 or any other items while powered on. 
+**Important:** When first programming the ESP32 with Grbl_Esp32, ensure that it is not attached to a controller shield. Any previous firmware could put pins in a state that damages the ESP32 when powered on. Program it unattached and verify the firmware via the USB first. Never plug in the ESP32 or any other items while powered on.   
 
 The code is compiled using the latest Arduino IDE and ESP32 core. **Seriously...the latest!** [Follow instructions](https://github.com/espressif/arduino-esp32) here on how to setup ESP32 in the IDE. The Arduino IDE was chosen instead of ESP-IDF in hopes of making the code a little more accessible to novices.
 
@@ -20,13 +20,16 @@ Use these settings
 
 ### Customize (Important!!)
 
-The firmware must be custom-compiled to match your specific ESP32 module and controller shield setup.  That customization is called a "pin map".  The file "cpu_map.h" contains pin maps for several common setups.  The master configuration file "config.h" selects one of those pin maps via a "#define" line near the top of that file.
+The firmware must be custom-compiled to match your system.  Each shield has a specific connection of ESP32 pins to functions on the shield - stepper sockets, spindle controls, limit pins, etc.  Futhermore, machines can use a shield in ways that do not match the labeling on the shield.  The customization is done via a "Machine Definition File".  There are preconfigured machine definition files in the Machines/ subdirectory.  You can use one of them as-is if it is suitable for your machine, or you make a new one to match your setup.  Once you have chosen or made a suitable file, you select it by editing the file "machines.h" to "#include" your file.
 
-The default setup is a test drive mode, selected by the line **#define CPU_MAP_TEST_DRIVE** in config.h. It creates a virtual 3-axis machine that you can safely play with on an ESP32 dev module by itself or attached to any hardware. It does not actually change the state of any pins, so it is safe to use without worrying about floating input pins or shorted output pins.
+_Historical note: Older revisions of Grbl_ESP32 used a single "cpu_map.h" file to define all possible configurations in one file, with #ifdef lines to select a particular configuration.  A line in "config.h" defined a machine name that drove the inclusion and exclusion of code within cpu_map.h. That was becoming unwieldy, so the cpu_map.h file was split up into separate files, one for each basic configuration._
 
-To use with actual hardware, you must use one of the existing pin maps or create your own. Those pin maps are defined in cpu_map.h, each beginning with a line like **#ifdef CPU_MAP_something** (search for "ifdef CPU_MAP" to look through the list). For example the [Grbl_ESP32 Development Board](https://www.tindie.com/products/33366583/grbl_esp32-cnc-development-board-v31/) uses pin_map **CPU_MAP_ESP32**. If you have a different hardware target, you can add your own entry to that file, making sure that the pin assignment is correct. See [this wiki page](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins). In config.h, replace the line **#define CPU_MAP_TEST_DRIVE** to refer to your chosen pin map.
+The default setup is a test drive mode, selected by the line **#include "Machines/test_drive.h"
+** in machine.h. It creates a virtual 3-axis machine that you can safely play with on an ESP32 dev module by itself or attached to any hardware. It does not actually change the state of any pins, so it is safe to use without worrying about floating input pins or shorted output pins.
 
-**Important:** Some of the pin maps have revisions levels. Check to see if you need to set a revision level to match your controller.
+To use with actual hardware, you must use one of the existing machine definition file in the Machines/ subdirectory, or create your own. For example the [Grbl_ESP32 Development Board](https://www.tindie.com/products/33366583/grbl_esp32-cnc-development-board-v41/) uses the file **Machines/3axis_v4.h**. If your hardware does not match one of the predefined machines, you can make your own file, perhaps using one of the predefined ones as a starting point. See [this wiki page](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins). In machine.h, #include your file instead of Machines/test_drive.h.
+
+**Important:** Some shields have revisions levels that use different pins. There are separate machine definition files for the different revisions. Make sure that you use the right one.
 
 ### Select the Serial Port for Upload
 
