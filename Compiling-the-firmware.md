@@ -24,8 +24,7 @@ The firmware must be custom-compiled to match your system.  Each shield has a sp
 
 _Historical note: Older revisions of Grbl_ESP32 used a single "cpu_map.h" file to define all possible configurations in one file, with #ifdef lines to select a particular configuration.  A line in "config.h" defined a machine name that drove the inclusion and exclusion of code within cpu_map.h. That was becoming unwieldy, so the cpu_map.h file was split up into separate files, one for each basic configuration._
 
-The default setup is a test drive mode, selected by the line **#include "Machines/test_drive.h"
-** in machine.h. It creates a virtual 3-axis machine that you can safely play with on an ESP32 dev module by itself or attached to any hardware. It does not actually change the state of any pins, so it is safe to use without worrying about floating input pins or shorted output pins.
+The default setup is a test drive mode, selected by the line **#include "Machines/test_drive.h"** in machine.h. It creates a virtual 3-axis machine that you can safely play with on an ESP32 dev module by itself or attached to any hardware. It does not actually change the state of any pins, so it is safe to use without worrying about floating input pins or shorted output pins.
 
 To use with actual hardware, you must use one of the existing machine definition file in the Machines/ subdirectory, or create your own. For example the [Grbl_ESP32 Development Board](https://www.tindie.com/products/33366583/grbl_esp32-cnc-development-board-v41/) uses the file **Machines/3axis_v4.h**. If your hardware does not match one of the predefined machines, you can make your own file, perhaps using one of the predefined ones as a starting point. See [this wiki page](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins). In machine.h, #include your file instead of Machines/test_drive.h.
 
