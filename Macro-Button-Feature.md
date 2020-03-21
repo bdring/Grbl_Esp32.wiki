@@ -12,7 +12,7 @@ Buttons are typically used as normally open GPIO inputs that switch to ground. T
 
 ### Implementation
 
-Macro buttons are similar to the control switches (reset, hold, etc). You can define up to (4) of them. You add them to your cpu_mpa like...
+Macro buttons are similar to the control switches (reset, hold, etc). You can define up to (4) of them. You add them to your machine definition file like...
 
 ```#define MACRO_BUTTON_0_PIN		GPIO_NUM_13```
 
@@ -30,4 +30,4 @@ The easier way to execute macro functions is via the Serial2Socket.push(...) fun
 
 ### Example
 
-The Polar Coast adds (3) macro buttons. You can look at that cpu_map. polar_coaster.cpp has the user_defined_macro function.  It has a home button , a button to run gcode file 1.nc and a button to run 2.nc for the SD card. This is a simple way to make a headless machine.
+The Polar Coast adds (3) macro buttons. You can look at that machine definition file. polar_coaster.cpp has the user_defined_macro function.  It has a home button , a button to run gcode file 1.nc and a button to run 2.nc for the SD card. This is a simple way to make a headless machine.
