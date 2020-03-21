@@ -26,3 +26,16 @@ These are development boards users have used.
 
 <img src="https://github.com/bdring/Grbl_ESP32_MPCNC_Controller/blob/master/images/v1p2p1_pcba.jpg" width="500">
 
+## 2 Axis Trinamic Driver Pen/Laser Controller.
+
+* [Purchase from Tindie](https://www.tindie.com/products/33366583/pen-plotter-controller-kit-for-esp32-tmc2130-v2/)
+* [Github Repo](https://github.com/bdring/Grbl_ESP32_TMC2130_Plotter_Controller)
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/03/20200321_144747.jpg" width="500">
+
+## 4 Axis Trinamic Driver controller
+
+* Purchase from Tindie (soon)
+* [Github Repo](https://github.com/bdring/4_Axis_SPI_CNC)
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/03/20200321_144458-scaled.jpg" width="500">
