@@ -4,7 +4,7 @@ ESP32 is a powerful processor, but it does not have a lot of I/O pins.  There ar
 
 Most I/O setup is done in a machine definition file.  There are many such files, for shields that you can purchase, in the Machines/ subdirectory.  The  [machine.h file](https://github.com/bdring/Grbl_Esp32/blob/master/Grbl_Esp32/machine.h) selects a machine definition file via a #include statement. You can use a predefined machine definition file or make your own.  The primary purpose of a machine definition file is to assign ESP32 I/O pins to functions like stepper control, spindle control, limit switches, and the like, but it can also, optionally, configure many other things, for example default feedrates.  This page tells how to make your own machine definition file, with emphasis on the pin assignments.
 
-_Note: All ESP32 I/O pins are 3.3V, not 5V tolerant, and the current capability is rather low. The cannot directly drive relays, solenoids, etc.  In some cases they can directly drive optocouplers for external stepper drivers, but it is usually best to buffer them with an external chip or transistor.  They can directly drive the control pins on "Pololu module" stepper drivers.  You must not feed any 5V signals into an ESP32 input - limit switches and the like must use 3.3V signaling._
+_Note: All ESP32 I/O pins are 3.3V, not 5V tolerant, and the current capability is rather low. They cannot directly drive relays, solenoids, etc.  In some cases they can directly drive optocouplers for external stepper drivers, but it is usually best to buffer them with an external chip or transistor.  They can directly drive the control pins on "Pololu module" stepper drivers.  You must not feed any 5V signals into an ESP32 input - limit switches and the like must use 3.3V signaling._
 
 ### Usable I/O pins
 
@@ -82,7 +82,7 @@ The SD card uses 4 GPIO pins. They are currently only supported on the pins list
 
 #### Coolant
 
-Flood and Mist control are output signals that can be used to drive a relay circuit. To use them, include lines like this in your machine definition file to choose the assigned pins.
+Flood and Mist control are output signals that can be used to drive a relay circuit via a suitable external driver circuit on the shield. To use them, include lines like this in your machine definition file to choose the assigned pins.
 ```
 #define COOLANT_MIST_PIN        GPIO_NUM_21
 #define COOLANT_FLOOD_PIN       GPIO_NUM_25
