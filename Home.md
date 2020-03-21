@@ -30,11 +30,11 @@
     - Laser
     - [BESC](https://github.com/bdring/Grbl_Esp32/wiki/BESC-Spindle-Feature)
 
-- Support
+- ### Support
 
   - [FAQ](https://github.com/bdring/Grbl_Esp32/wiki/FAQ)
 
-- Development
+- ### Development
 
   - [Roadmap](https://github.com/bdring/Grbl_Esp32/wiki/Development-Roadmap)
   - [Pull Request Guidelines](https://github.com/bdring/Grbl_Esp32/wiki/Pull-Request-Guidelines)
