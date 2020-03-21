@@ -8,15 +8,15 @@ https://www.youtube.com/watch?v=mBn_ktAaM_M
 
 ## Setup
 
-Step 1: In **config.h** uncomment **#define USE_SERVO_AXES** or add **#define USE_SERVO_AXES** to your cpu_map in **cpu_map.h**.
+Step 1: Add **#define USE_SERVO_AXES** to your machine definition file.
 
-Step 2: In **cpu_map.h** you need to define the I/O pins you want to use for the PWM, the PWM timer channel and the  millimeter range you want to map to the servo range. An example is shown below.  follow the same format for each axis you want. 
+Step 2: In your machine definition file you need to define the I/O pins you want to use for the PWM, the PWM timer channel and the  millimeter range you want to map to the servo range. An example is shown below.  follow the same format for each axis you want. 
 
 ```
-	#define SERVO_Y_PIN 			GPIO_NUM_14
+	#define SERVO_Y_PIN 		GPIO_NUM_14
 	#define SERVO_Y_CHANNEL_NUM 	6
-	#define SERVO_Y_RANGE_MIN		0.0
-	#define SERVO_Y_RANGE_MAX		30.0
+	#define SERVO_Y_RANGE_MIN	0.0
+	#define SERVO_Y_RANGE_MAX	30.0
 		
 ```
 
