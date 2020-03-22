@@ -8,19 +8,24 @@ https://www.youtube.com/watch?v=mBn_ktAaM_M
 
 ## Setup
 
-Step 1: Add **#define USE_SERVO_AXES** to your machine definition file.
+**Step 1:** Add **#define USE_SERVO_AXES** to your machine definition file.
 
-Step 2: In your machine definition file you need to define the I/O pins you want to use for the PWM, the PWM timer channel and the  millimeter range you want to map to the servo range. An example is shown below.  follow the same format for each axis you want. 
+**Step 2:** In your machine definition file you need to define the I/O pins you want to use for the PWM, the PWM timer channel and the  millimeter range you want to map to the servo range. An example is shown below.  follow the same format for each axis you want. 
 
 ```
-	#define SERVO_Y_PIN 		GPIO_NUM_14
-	#define SERVO_Y_CHANNEL_NUM 	6
-	#define SERVO_Y_RANGE_MIN	0.0
-	#define SERVO_Y_RANGE_MAX	30.0
+        // Required
+	#define SERVO_Z_PIN 		GPIO_NUM_14
+	#define SERVO_Z_RANGE_MIN	0.0
+	#define SERVO_Z_RANGE_MAX	30.0
+
+       // advanced options (see below)
+       #define SERVO_Z_HOMING_TYPE            SERVO_HOMING_TARGET // during homing it will instantly move to a target value
+       #define SERVO_Z_HOME_POS               SERVO_Z_RANGE_MAX // move to max during homing
+       #define SERVO_Z_MPOS                   false           // will not use mpos, uses work coordinates
+       #define SERVO_Z_DISABLE_ON_ALARM       true;
+       #define SERVO_Z_DISABLE_WITH_STEPPERS  true;
 		
 ```
-
-Step 3: Advanced. You can adjust more options in the **init_servos()** section of **servo_axis.cpp**
 
 ### Direction Reversal
 
@@ -44,13 +49,28 @@ Start with $103=100 and $132=100. This would be 100% (no change) for both ends o
 
 ### Optional behaviors
 
-These are adjusted in the init_servos() functions in servo_axis.cpp
+These are set in the the machine definition file.
 
-**Homing:** You should not home a servo axis because it already knows it's position. You can command it to a position during homing with the set_homing_type(...) and set_homing_position(...) commands.
+**Homing:**
+
+```
+#define SERVO_Z_HOMING_TYPE SERVO_HOMING_OFF  // default ... nothing happen during homing
+// or
+#define SERVO_Z_HOMING_TYPE SERVO_HOMING_TARGET // goes to a specific location during homing
+#define SERVO_Y_HOME_POS 5.0 // this is the location```
+```
 
 **Alarms:** You can have the servo disable (manually movable) when the system is in alarm mode.
 
-**Stepper Disable:** You can have the servos hold position or disable when the steppers disable.
+```
+#define SERVO_Z_MPOS            false   // will not use mpos, uses work coordinates
+```
+
+**Stepper Disable:** You can have the servos hold position or disable during alarm and stepper disable states
+```
+#ifdef SERVO_Z_DISABLE_ON_ALARM        true;
+#define SERVO_Z_DISABLE_WITH_STEPPERS  true;
+```
 
 ### Usage
 
