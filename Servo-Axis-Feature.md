@@ -1,6 +1,6 @@
 # Using the Servo Axis Feature
 
-The servo axis feature allows you to use a hobby as an axis that is full coordinated with stepper motors. Here is a link to a short video about the feature.
+The servo axis feature allows you to use a hobby servo as an axis that is fully coordinated with stepper motors. Here is a link to a short video about the feature. You can use this feature on any and all axes.
 
 https://www.youtube.com/watch?v=mBn_ktAaM_M
 
@@ -10,7 +10,7 @@ https://www.youtube.com/watch?v=mBn_ktAaM_M
 
 **Step 1:** Add **#define USE_SERVO_AXES** to your machine definition file.
 
-**Step 2:** In your machine definition file you need to define the I/O pins you want to use for the PWM, the PWM timer channel and the  millimeter range you want to map to the servo range. An example is shown below.  follow the same format for each axis you want. 
+**Step 2:** In your machine definition file you need to define the I/O pins you want to use for the PWM and the  millimeter range you want to map to the servo range. An example is shown below.  follow the same format for each axis you want. 
 
 ```
         // Required
@@ -45,7 +45,7 @@ You can only use the range of 20% to 180%. If you get errors like **[MSG:Servo c
 
 Z Axis Example
 
-Start with $103=100 and $132=100. This would be 100% (no change) for both ends of travel. Use $103 to the lower end of travel and $132 to adjust the upper end of travel.
+Start with $103=100 and $132=100. This would be 100% (no change) for both ends of travel. Use $102 to the lower end of travel and $132 to adjust the upper end of travel.
 
 ### Optional behaviors
 
@@ -76,7 +76,7 @@ These are set in the the machine definition file.
 
 The range of the servo is mapped across the minimum and maximum axis positions given to the servo. If you go above or below the min and max on the axis, the servo will only go to the min or max. For example if you map an axis to 0mm to 25mm, the servo will never move less than the 0mm position. If you send it to -10mm, Grbl will say the axis is at -10mm, but the servo will only go as far as you set it up to go. If you then move it to 10mm, the servo will not move until the axis gets above 0mm.
 
-These positions are in current work coordinate system. If you set an offset by zeroing an axis (or other methods) the servo will move if required. If you have no offset with the servo at 10mm and zero the axis, the servo will immediately move to the 0mm position. This is a method you can use to have the servos move to a specific location at turn on.
+These positions are in the current work coordinate system. If you set an offset by zeroing an axis (or other methods) the servo will move if required. If you have no offset with the servo at 10mm and zero the axis, the servo will immediately move to the 0mm position. This is a method you can use to have the servos move to a specific location at turn on.
 
 ### Important Things to Consider
 
