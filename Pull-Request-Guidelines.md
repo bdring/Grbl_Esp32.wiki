@@ -34,7 +34,6 @@ Code should be formatted with AStyle in this format.
 --indent-col1-comments
 --remove-brackets
 --break-after-logical
---delete-empty-lines
 --pad-oper
 --pad-header
 --unpad-paren
