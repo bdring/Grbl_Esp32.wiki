@@ -14,7 +14,7 @@ These are development boards users have used.
 ***
 ## Grbl_ESP32 Development Board (open source)
 
-* [Purchase from Tindie.](https://www.tindie.com/products/33366583/grblesp32-cnc-development-board/)
+* [Purchase from Tindie.](https://www.tindie.com/products/33366583/grbl_esp32-cnc-development-board-v41/)
 * [Blog Post](https://www.tindie.com/products/33366583/grblesp32-cnc-development-board/) (with source files)
 
 <img src="http://www.buildlog.net/blog/wp-content/uploads/2020/03/dev_ctrlr_v4p1.jpg" width="500">
