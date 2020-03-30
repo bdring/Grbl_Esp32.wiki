@@ -33,6 +33,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
 
 ## --Not on near term roadmap now--
  - Wired Ethernet:
+ - Spindle synchronization
 
 ## Recently Completed
 - Send [ESP] to see a list of all [ESP] commands
