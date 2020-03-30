@@ -2,9 +2,9 @@
 
 ### Checking Switch Status.
 
-The active/inactive status of all switches can be checked with the "?" command. Use a serial port monitor to send the command. The status will look something like this...
+The active/inactive status of all switches can be checked with the "?" command. [Use a serial port monitor](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage) to send the command. The status will look something like this...
 
-```
+```Boo
 <Run|MPos:351.154,0.000,-135.983,10.477|FS:1200,0|Pn:X>
 ```
 
