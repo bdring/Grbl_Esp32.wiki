@@ -33,6 +33,7 @@
 - ### Support
 
   - [FAQ](https://github.com/bdring/Grbl_Esp32/wiki/FAQ)
+  - [Help with Switch Problems](https://github.com/bdring/Grbl_Esp32/wiki/Help-with-Switch-Problems)
 
 - ### Development
 
