@@ -18,6 +18,8 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Support for RS485 control of VFD spindles.
  - Support for analog spindle control (0-10V, etc) via DAC pins.
  - Backlash compensation
+ - Settings
+   - Add setting for spindle pwm duty precision (replace SPINDLE_PWM_BIT_PRECISION)
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
 
@@ -36,6 +38,8 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Spindle synchronization
 
 ## Recently Completed
+- Added M56 parking feature control
+- Refactored how machines are defined
 - Send [ESP] to see a list of all [ESP] commands
 - Now any axis can be ganged and squared. You can use either one or 2 direction pins for ganged axes.
 - You no longer have to specify RMT channel numbers in the CPU map. The are automatically assigned as needed by firmware.
