@@ -14,7 +14,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Implement $N startup lines feature.
  - Add M67 command to control analog (PWM) output to user defined pins
  - Add option to turn off spindle enable in laser mode. This can be used to have a laser and spindle on the same machine.
- - Support more trinamic driver types.
+ - Support more trinamic driver types (UART).
  - Support for RS485 control of VFD spindles.
  - Support for analog spindle control (0-10V, etc) via DAC pins.
  - Backlash compensation
