@@ -25,6 +25,7 @@
   - [Using Telnet](https://github.com/bdring/Grbl_Esp32/wiki/Using-Telnet)
   - [Servo Axis](https://github.com/bdring/Grbl_Esp32/wiki/Servo-Axis-Feature)
   - [Push notifications](https://github.com/bdring/Grbl_Esp32/wiki/Push-Notifications)
+  - [Probe Feature](https://github.com/bdring/Grbl_Esp32/wiki/Probe-Feature)
   - Spindle options
     - [Spindle](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-Spindles-and-Lasers)
     - Relay
