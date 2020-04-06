@@ -18,8 +18,9 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Support for RS485 control of VFD spindles.
  - Support for analog spindle control (0-10V, etc) via DAC pins.
  - Backlash compensation
- - Settings
+ - Settings (Note: When the settings structure changes, all settings are reset. We should fix this)
    - Add setting for spindle pwm duty precision (replace SPINDLE_PWM_BIT_PRECISION)
+   - Add a setting for selecting spindle type (PWM, Relay, DAC, etc)
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
 
