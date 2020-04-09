@@ -43,7 +43,9 @@ Electrical noise can cause false readings. The noise is typically short, low ene
 
 Start with good wiring practices. Use a separate signal and ground wire for each switch. Twist that pair of wires at about 1-2 per twist. You could also use shielded wire with the shield ground at the controller side only. Keep wires as short as possible and away from motor wires.
 
-<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/04/twisted.jpg" width="480">
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/04/twisted.jpg" width="300">
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/04/twist_shld.jpg" width="300">
 
 You could add an RC filter to the the switch.
 
