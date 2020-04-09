@@ -53,9 +53,7 @@ You could add an RC filter to the the switch.
 
 You could enable software debouncing. This causes the firmware to ignore very short pulses. This is enabled with `#define ENABLE_SOFTWARE_DEBOUNCE` in [config.h](https://github.com/bdring/Grbl_Esp32/blob/master/Grbl_Esp32/config.h)
 
-Optional: Change to normally closed switches. Normally closed switches normally have low impedance connection to ground, which is harder to impart noise to. You need to change the $5 setting for this.
-
-
+Optional: Change to normally closed (N.C.) switches. Normally closed switches normally have low impedance connection to ground, which is harder to impart noise to. You could still have a noise issue when they open. You need to change the $5 setting for this. You can use N.C. switches when you use more than one switch per axis by putting them in a single wire loop through those switch. This loop may be more susceptible to noise though.
 
 #### Settings
 
