@@ -39,7 +39,21 @@ These are typically optical or proximity switches. You generally need to provide
 
 #### Noise Filtering
 
-...coming soon
+Electrical noise can cause false readings. The noise is typically short, low energy spikes that can be reduced in various ways.
+
+Start with good wiring practices. Use a separate signal and ground wire for each switch. Twist that pair of wires at about 1-2 per twist. You could also use shielded wire with the shield ground at the controller side only. Keep wires as short as possible and away from motor wires.
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/04/twisted.jpg" width="480">
+
+You could add an RC filter to the the switch.
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/04/rc.png" width="480">
+
+You could enable software debouncing. This causes the firmware to ignore very short pulses. This is enabled with `#define ENABLE_SOFTWARE_DEBOUNCE` in [config.h](https://github.com/bdring/Grbl_Esp32/blob/master/Grbl_Esp32/config.h)
+
+Optional: Change to normally closed switches. Normally closed switches normally have low impedance connection to ground, which is harder to impart noise to. You need to change the $5 setting for this.
+
+
 
 #### Settings
 
