@@ -15,4 +15,13 @@ Status: Strawman - discussion phase
 * The setting name scheme should be designed with future evolution in mind
 * It should be possible to make a settings-configurable firmware build that can handle a substantial variety of machines.  "One firmware handles every possible machine" is probably to much of a stretch, but it should be possible to cover a pretty big space in one build.  This would avoid the need for everybody to do compiles.
 * The complete list of settings should be easy to pass around in text form, to help with support.  Like they way you can currently capture the output of $$, but even easier - and including the info in the startup message, so you don't have to capture that as a separate step.
+* Settings should be processor-agnostic as far as possible.
+* Settings should accommodate different machine classes - mills, lasers, lathes, plasma cutters, 3d printers, ...
+
+## Implications
+
+* To guard against breakage when upgrading/downgrading, don't change the meaning of an existing setting.  Value sets can be extended in a compatible fashion with care.  Be very careful about changing the basic way of specifying something.  Case in point - g2core changed the set of names for enabling spindles; the new name set was "better", but it caused a lot of sender breakage.  If you need to invent a new scheme, continue to honor the old scheme, and do not reuse any old names in the new scheme with different meanings; create new names.
+* It is probably better to store the settings in the main FLASH - perhaps in SPIFFS - rather than on an SD card.
+* There should be some way to validate the integrity of the settings store, but it should not be so strict/rigid as to violate the upgrade/downgrade goals.
+
 
