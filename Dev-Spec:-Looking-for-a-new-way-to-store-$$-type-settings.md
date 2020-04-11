@@ -20,4 +20,14 @@ The goal is to be able to add new settings without loosing the changes made by t
 
 - Read and write settings from SD card
 
+### Reference
 
+Currently some preferences are stored in the .ini file format. See [preference.h](https://github.com/espressif/arduino-esp32/blob/master/libraries/Preferences/src/Preferences.h). Here are some current stats. 
+
+- WiFi Settings 
+  - UsedEntries:223
+  - FreeEntries:407 
+  - AllEntries:630
+- used = 7136B
+- free = 13024B
+- 13K available
