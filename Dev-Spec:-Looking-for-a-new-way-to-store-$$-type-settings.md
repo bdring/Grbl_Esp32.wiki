@@ -22,7 +22,7 @@ The goal is to be able to add new settings without loosing the changes made by t
 
 ### Reference
 
-Currently some preferences are stored in the .ini file format. See [preference.h](https://github.com/espressif/arduino-esp32/blob/master/libraries/Preferences/src/Preferences.h). Here are some current stats. 
+Currently some preferences are stored in the .ini file format. See [preferences](https://github.com/espressif/arduino-esp32/tree/master/libraries/Preferences). Here are some current stats. 
 
 - WiFi Settings 
   - UsedEntries:223
