@@ -14,7 +14,7 @@ Status: Strawman - discussion phase
 * It should be possible to revert all settings to the default values and start over
 * Setting names should be easy for humans to remember (not arbitrary numbers)
 * The setting name scheme should be designed with future evolution in mind
-* It should be possible to make a settings-configurable firmware build that can handle a substantial variety of machines.  "One firmware handles every possible machine" is probably to much of a stretch, but it should be possible to cover a pretty big space in one build.  This would avoid the need for everybody to do compiles.
+* It should be possible to make a settings-configurable firmware build that can handle a substantial variety of machines.  "One firmware handles every possible machine" is probably too much of a stretch, but it should be possible to cover a pretty big space in one build.  This would avoid the need for everybody to do compiles.
 * The complete list of settings should be easy to pass around in text form, to help with support.  Like they way you can currently capture the output of $$, but even easier - and including the info in the startup message, so you don't have to capture that as a separate step.
 * Settings should be processor-agnostic as far as possible.
 * Settings should accommodate different machine classes - mills, lasers, lathes, plasma cutters, 3d printers, ...
@@ -35,5 +35,18 @@ Currently some preferences are stored in the .ini file format. See preferences. 
 * used = 7136B
 * free = 13024B
 * 13K available
+
+## Resources
+
+There is an [ESP32 Preferences library](https://github.com/espressif/arduino-esp32/tree/master/libraries/Preferences) that could be suitable for implementing the settings store.  You use it like this:
+
+```
+#include <Preferences.h>
+
+Preferences preferences;
+preferences.begin("grbl");  // "grbl" is the "namespace"
+preferences.getFloat("SpindleMaxSValue", 100.0);  // Second arg is default in case the store doesn't have that key
+preferences.getUInt("XAxisStepPin", -1);
+```
 
 
