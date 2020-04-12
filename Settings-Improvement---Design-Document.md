@@ -5,6 +5,7 @@ Status: Strawman - discussion phase
 * Changes to the settings structure cause loss of user-configuration / reversion to defaults.
 * Numbered settings are hard for users to remember (but on the positive side, are compatible with Grbl Classic).
 * The current method for inventing new settings that are not present in Grbl Classic is somewhat ad-hoc - just pick some hitherto-unused numbers.  That doesn't extend well.
+* The current settings are sort of grouped in 10s. Limits/Homing are in the $20s, Spindle stuff is in the $30s. This is very limiting and breaks down if the count of a group goes over 10.
 
 ## Goals
 
@@ -23,5 +24,16 @@ Status: Strawman - discussion phase
 * To guard against breakage when upgrading/downgrading, don't change the meaning of an existing setting.  Value sets can be extended in a compatible fashion with care.  Be very careful about changing the basic way of specifying something.  Case in point - g2core changed the set of names for enabling spindles; the new name set was "better", but it caused a lot of sender breakage.  If you need to invent a new scheme, continue to honor the old scheme, and do not reuse any old names in the new scheme with different meanings; create new names.
 * It is probably better to store the settings in the main FLASH - perhaps in SPIFFS - rather than on an SD card.
 * There should be some way to validate the integrity of the settings store, but it should not be so strict/rigid as to violate the upgrade/downgrade goals.
+
+## Reference
+Currently some preferences are stored in the .ini file format. See preferences. Here are some current stats.
+
+* WiFi Settings
+  * UsedEntries:223
+  * FreeEntries:407
+  * All Entries:630
+* used = 7136B
+* free = 13024B
+* 13K available
 
 
