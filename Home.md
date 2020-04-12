@@ -42,7 +42,7 @@
   - [Roadmap](https://github.com/bdring/Grbl_Esp32/wiki/Development-Roadmap)
   - [Pull Request Guidelines](https://github.com/bdring/Grbl_Esp32/wiki/Pull-Request-Guidelines)
   - [Basic GCode Visualizer Feature Specification](https://github.com/bdring/Grbl_Esp32/wiki/Basic-GCode-Visualizer-Specification)
-  - [Settings Storage Feature Specification](https://github.com/bdring/Grbl_Esp32/wiki/Dev-Spec:-Looking-for-a-new-way-to-store-$$-type-settings)
+  - [Settings Storage Feature Specification](https://github.com/bdring/Grbl_Esp32/wiki/Settings-Improvement---Design-Document)
 
 
 
