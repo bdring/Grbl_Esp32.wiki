@@ -40,6 +40,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Spindle synchronization
 
 ## Recently Completed
+- Daisy Chained SPI can now be ganged and squared.
 - Added M56 parking feature control
 - Refactored how machines are defined
 - Send [ESP] to see a list of all [ESP] commands
