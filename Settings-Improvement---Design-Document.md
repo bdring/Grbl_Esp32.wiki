@@ -48,5 +48,47 @@ preferences.begin("grbl");  // "grbl" is the "namespace"
 preferences.getFloat("SpindleMaxSValue", 100.0);  // Second arg is default in case the store doesn't have that key
 preferences.getUInt("XAxisStepPin", -1);
 ```
-
-
+## Possible Settings (for discussion only now)
+* Axes
+  * Step pin
+  * direction pin
+  * limit switch pin
+  * CS pin (SPI)
+  * Ganged
+  * Squared
+  * Steps per mm
+  * Max Velocity
+  * Acceleration
+  * Max Travel
+  * microsteps
+  * Run current
+  * hold current
+  * stallguard value
+* Homing/Limit Switches
+* Motion control
+  * Enable pin
+  * Step Idle Delay
+  * RMT
+  * Junction Deviation
+  * Arc tolerance
+* Reporting
+  * Status report options
+  * Units
+* Spindle
+  * Spindle Type uint8_t (None, Relay, PWM, etc)
+  * Spindle Max RPM float
+  * Spindle RPM Min Float
+  * Spindle PWM Off PWM uint16_t
+  * Spindle PWM Min uint16_t
+  * Spindle PWM Max Uint16_t
+  * Spindle I/O output pin
+  * Spindle I/O enable pin
+  * Spindle I/O direction pin
+  * Spindle TX pin
+  * Spindle RX pin
+  * Spindle TX Enable pin
+  * Spindle modbus address uint8_t
+  * Spindle Invert Output pin
+  * Spindle Invert Enable pin
+  * Spindle Invert Direction pin
+  * Spindle Enable Piecewise Linear bool (what do we do about the pieces?)
