@@ -71,6 +71,7 @@ preferences.getUInt("XAxisStepPin", -1);
   * RMT
   * Junction Deviation
   * Arc tolerance
+  * Enable Trinamic (might be inferred from other settings)
 * Reporting
   * Status report options
   * Units
@@ -92,3 +93,5 @@ preferences.getUInt("XAxisStepPin", -1);
   * Spindle Invert Enable pin
   * Spindle Invert Direction pin
   * Spindle Enable Piecewise Linear bool (what do we do about the pieces?)
+* Custom Stuff
+ * Kinematics etc. (might not be practical, because custom compile likely required)
