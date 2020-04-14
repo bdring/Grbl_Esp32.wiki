@@ -92,10 +92,26 @@ preferences.getUInt("XAxisStepPin", -1);
   * Spindle Invert Output pin
   * Spindle Invert Enable pin
   * Spindle Invert Direction pin
-  * Spindle Enable Piecewise Linear bool (what do we do about the pieces?)
+  * Spindle Enable Piece wise Linear bool (what do we do about the pieces?)
 * Custom Stuff
  * Kinematics etc. (might not be practical, because custom compile likely required)
 
-## Implemtation
+## Implementation
 
-Grbl is already using [ESPxxx] for ESP3D and some other things. It might make sense to use the existing parsing for the '[' and use a [$SPINDLE_MAX_RPM]200.5 type format. It it could context switch on the '$' 
+### Command line format
+
+Grbl is already using [ESPxxx] for ESP3D and some other things. It might make sense to use the existing parsing for the '[' and use a... 
+
+**[$SPINDLE_MAX_RPM]200.5**
+
+...format. It it could context switch on the '$' 
+
+### Limit the types involved 
+
+* uint8_t (also used for bool)
+* uint16_t
+* uint32_t
+* int32_t (signed are rare, so all will use this)
+* float
+* string
+* Add more only as needed (maybe byte array)
