@@ -115,3 +115,159 @@ Grbl is already using [ESPxxx] for ESP3D and some other things. It might make se
 * float
 * string
 * Add more only as needed (maybe byte array)
+
+## How to Implement "$key=value" Syntax
+
+The command line format "$key=value" is very familiar in many contexts - Classic GRBL (e.g. $100=80), PHP, JavaScript, TinyG - and is easy to read and type.  The downside is that GRBL's existing parser for $ lines is an ad-hoc mess.  However, detailed analysis of that existing parser shows that it's possible to make a simple systematic parser that handles the existing syntax while extending to named settings.  Here's how:
+
+The presence of a '$' as the first character of the line invokes the following pseudocode:
+
+Discard the leading '$' then search for a '=' in the line.  If '=' is present
+
+* The preceding characters, with leading and trailing whitespace removed, are **key** and the following characters, with no whitespace modification are **value**
+* Search for a match for **key** in the _dollar_settings_ table (which maps strings to objects)
+* If a match is found, call the object's _set_ method with **value** as argument
+* Otherwise, if **key** is of the form 'N<number>', call _store_startup_line(number, value)_
+* Otherwise, report an error
+
+If '=' is absent:
+
+* The remainder of the line, with leading and trailing whitespace removed, is **key**
+* Search for a match for **key** in the _dollar_commands_ table (which maps strings to functions)
+* If a match is found, call the function
+* Otherwise report an error
+
+The _set_ methods for the objects are responsible for conversion from the string form of **value** to internal data type (which may involve whitespace removal), validation, and any other ancillary error checking that my need to occur.  The top level parser just splits the command line and dispatches based on the key.  Common subroutines or inherited class methods can be used to handle conversion and validation situations that are common to multiple settings.
+
+Similarly, commands that are only valid in specific states are responsible for checking that.  It's not the parser's job.
+
+Open question: Should the parser normalize **key** to upper case?  Provisionally, I would say "yes".  Allowing distinct names that differ only in case can only lead to confusion - and GCode is case-insensitive.  But the **value** should not be so normalized, otherwise it will be impossible to store things like WiFi passphrases.
+
+Here's what the two tables look like:
+
+```
+// The following table if the line is of the form "$key=value".
+// The object's set method is invoked with the value as argument.
+// If no match is found in this table and the key is of the form N<number>,
+// set_startup_line(number, value) is called; otherwise an error is reported
+Settings_t dollar_settings = [
+    { "J", jog },
+    { "I", build_info },
+    { "RST", reset },
+    { "0", steps_per_mm },
+    { "1", max_rate },
+    { "2", acceleration },
+    { "3", max_travel },
+    { "4", run_current },
+    { "5", hold_current },
+    { "6", microstepping },
+    { "7", stallguard },
+    { "10", status_mask },
+    { "11", junction_deviation },
+    { "12", arc_tolerance },
+    { "13", report_inches },
+    { "20", soft_limits },
+    { "21", hard_limits },
+    { "23", homing_dir },
+    { "24", homing_feed },
+    { "25", homing_seek },
+    { "26", homing_debounce },
+    { "27", homing_pulloff },
+    { "30", spindle_max_speed },
+    { "31", spindle_min_speed },
+    { "32", laser_mode },
+    { "100", x_steps },
+    { "101", y_steps },
+    { "102", z_steps },
+    { "103", a_steps },
+    { "104", b_steps },
+    { "105", c_steps },
+    { "110", x_max_rate },
+    { "111", y_max_rate },
+    { "112", z_max_rate },
+    { "113", a_max_rate },
+    { "114", b_max_rate },
+    { "115", c_max_rate },
+    { "120", x_acceleration },
+    { "121", y_acceleration },
+    { "122", z_acceleration },
+    { "123", a_acceleration },
+    { "124", b_acceleration },
+    { "125", c_acceleration },
+    { "130", x_max_travel },
+    { "131", y_max_travel },
+    { "132", z_max_travel },
+    { "133", a_max_travel },
+    { "134", b_max_travel },
+    { "135", c_max_travel },
+    { "STEPS_PER_MM", steps_per_mm },
+    { "MAX_RATE", max_rate },
+    { "ACCELERATION", acceleration },
+    { "MAX_TRAVEL", max_travel },
+    { "RUN_CURRENT", run_current },
+    { "HOLD_CURRENT", hold_current },
+    { "MICROSTEPPING", microstepping },
+    { "STALLGUARD", stallguard },
+    { "STATUS_MASK", status_mask },
+    { "JUNCTION_DEVIATION", junction_deviation },
+    { "ARC_TOLERANCE", arc_tolerance },
+    { "REPORT_INCHES", report_inches },
+    { "SOFT_LIMITS", soft_limits },
+    { "HARD_LIMITS", hard_limits },
+    { "HOMING_DIR", homing_dir },
+    { "HOMING_FEED", homing_feed },
+    { "HOMING_SEEK", homing_seek },
+    { "HOMING_DEBOUNCE", homing_debounce },
+    { "HOMING_PULLOFF", homing_pulloff },
+    { "SPINDLE_MAX_SPEED", spindle_max_speed },
+    { "SPINDLE_MIN_SPEED", spindle_min_speed },
+    { "LASER_MODE", laser_mode },
+    { "X_STEPS", x_steps },
+    { "Y_STEPS", y_steps },
+    { "Z_STEPS", z_steps },
+    { "A_STEPS", a_steps },
+    { "B_STEPS", b_steps },
+    { "C_STEPS", c_steps },
+    { "X_MAX_RATE", x_max_rate },
+    { "Y_MAX_RATE", y_max_rate },
+    { "Z_MAX_RATE", z_max_rate },
+    { "A_MAX_RATE", a_max_rate },
+    { "B_MAX_RATE", b_max_rate },
+    { "C_MAX_RATE", c_max_rate },
+    { "X_ACCELERATION", x_acceleration },
+    { "Y_ACCELERATION", y_acceleration },
+    { "Z_ACCELERATION", z_acceleration },
+    { "A_ACCELERATION", a_acceleration },
+    { "B_ACCELERATION", b_acceleration },
+    { "C_ACCELERATION", c_acceleration },
+    { "X_MAX_TRAVEL", x_max_travel },
+    { "Y_MAX_TRAVEL", y_max_travel },
+    { "Z_MAX_TRAVEL", z_max_travel },
+    { "A_MAX_TRAVEL", a_max_travel },
+    { "B_MAX_TRAVEL", b_max_travel },
+    { "C_MAX_TRAVEL", c_max_travel },
+    // Add additional named settings here
+];
+// The following table is used if the line is of the form "$key\n"
+// The key value is matched against the string and the corresponding
+// function is called with no arguments.
+// If there is no key match an error is reported
+Commands_t dollar_commands = [
+    { "$", report_normal_settings },
+    { "+", report_extended_settings },
+    { "G", report_gcode_modes },
+    { "C", toggle_check_mode },
+    { "X", disable_alarm_lock },
+    { "#", report_ngc },
+    { "H", home_all },
+    { "HX", home_x },
+    { "HY", home_y },
+    { "HZ", home_z },
+    { "HA", home_a },
+    { "HB", home_b },
+    { "HC", home_c },
+    { "SLP", sleep },
+    { "I", report_build_info },
+    { "N", report_startup_lines },
+];
+```
