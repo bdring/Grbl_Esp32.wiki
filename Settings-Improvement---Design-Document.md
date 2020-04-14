@@ -95,3 +95,7 @@ preferences.getUInt("XAxisStepPin", -1);
   * Spindle Enable Piecewise Linear bool (what do we do about the pieces?)
 * Custom Stuff
  * Kinematics etc. (might not be practical, because custom compile likely required)
+
+## Implemtation
+
+Grbl is already using [ESPxxx] for ESP3D and some other things. It might make sense to use the existing parsing for the '[' and use a [$SPINDLE_MAX_RPM]200.5 type format. It it could context switch on the '$' 
