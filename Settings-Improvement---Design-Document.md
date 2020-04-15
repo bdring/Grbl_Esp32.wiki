@@ -156,10 +156,7 @@ Here is some code (untested) to peruse:
 // Return the first substring that does not contain whitespace,
 // converted to upper case.
 char *normalize_key(uint8_t *start) {
-  // Assert: End points at \0
-  // Assert: There are no \0's between start and end
   uint8_t c;
-  uint8_t end;
 
   // In the usual case, this loop will exit on the very first test,
   // because the first character is likely to be non-white.
@@ -176,6 +173,7 @@ char *normalize_key(uint8_t *start) {
   // Having found the beginning of the printable string,
   // we now scan forward, converting lower to upper case,
   // until we find a space character.
+  uint8_t end;
   for (end = start; (c = *end) != '\0' && !isspace(c); end++) {
     if (islower(c)) {
       *end = toupper(c);
