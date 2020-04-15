@@ -120,37 +120,161 @@ Grbl is already using [ESPxxx] for ESP3D and some other things. It might make se
 
 The command line format "$key=value" is very familiar in many contexts - Classic GRBL (e.g. $100=80), PHP, JavaScript, TinyG - and is easy to read and type.  The downside is that GRBL's existing parser for $ lines is an ad-hoc mess.  However, detailed analysis of that existing parser shows that it's possible to make a simple systematic parser that handles the existing syntax while extending to named settings.  Here's how:
 
-The presence of a '$' as the first character of the line invokes the following pseudocode:
+The presence of a '$' as the first character of the line invokes the following procedure (described as pseudocode, but actual code is given later) that replaces system_execute_line():
+
+* "Normalize" means to find the first unbroken sequence of non-white characters and convert them to uppercase.
 
 Discard the leading '$' then search for a '=' in the line.  If '=' is present
 
-* The preceding characters, with leading and trailing whitespace removed, are **key** and the following characters, with no whitespace modification are **value**
-* Search for a match for **key** in the _dollar_settings_ table (which maps strings to objects)
+* Normalize the preceding characters as **key**. The following characters, with no whitespace modification are **value**
+* Search for a match for **key** in the _dollarSettings_ table (which maps strings to objects)
 * If a match is found, call the object's _set_ method with **value** as argument
-* Otherwise, if **key** is of the form 'N<number>', call _store_startup_line(number, value)_
 * Otherwise, report an error
 
 If '=' is absent:
 
-* The remainder of the line, with leading and trailing whitespace removed, is **key**
-* Search for a match for **key** in the _dollar_commands_ table (which maps strings to functions)
+* Normalized the remainder of the line as **key**
+* Search for a match for **key** in the _dollarCommands_ table (which maps strings to functions)
 * If a match is found, call the function
+* As an enhancement, if a Commands match is not found, look for a Settings match and display the value.
 * Otherwise report an error
 
-The _set_ methods for the objects are responsible for conversion from the string form of **value** to internal data type (which may involve whitespace removal), validation, and any other ancillary error checking that my need to occur.  The top level parser just splits the command line and dispatches based on the key.  Common subroutines or inherited class methods can be used to handle conversion and validation situations that are common to multiple settings.
+The object's _set_ methods are responsible for conversion from the string form of **value** to internal data type, which may involve whitespace removal, validation, and any other ancillary error checking that may need to occur.  The top level parser just splits the command line and dispatches based on the key.  Common subroutines or inherited class methods can be used to handle conversion and validation situations that are common to multiple settings.
 
-Similarly, commands that are only valid in specific states are responsible for checking that.  It's not the parser's job.
+Similarly, commands that are only valid in specific states are responsible for checking that validity.  It's not the parser's job.
 
-Open question: Should the parser normalize **key** to upper case?  Provisionally, I would say "yes".  Allowing distinct names that differ only in case can only lead to confusion - and GCode is case-insensitive.  But the **value** should not be so normalized, otherwise it will be impossible to store things like WiFi passphrases.
+Note that the **value** must not be so normalized like **key**, otherwise it will be impossible to store things like WiFi passphrases.
 
-Here's what the two tables look like:
+Here is some code (untested) to peruse:
 
 ```
+#include <map>
+#include <string>
+#include <iterator>
+
+// start points to a null-terminated string.
+// Return the first substring that does not contain whitespace,
+// converted to upper case.
+char *normalize_key(uint8_t *start) {
+  // Assert: End points at \0
+  // Assert: There are no \0's between start and end
+  uint8_t c;
+  uint8_t end;
+
+  // In the usual case, this loop will exit on the very first test,
+  // because the first character is likely to be non-white.
+  // Null ('\0') is not considered to be a space character.
+  while (isspace(c = *start) && c != '\0') {
+    ++start;
+  }
+
+  // start now points to either a printable character or end of string
+  if (c == '\0') {
+    return start;
+  }
+
+  // Having found the beginning of the printable string,
+  // we now scan forward, converting lower to upper case,
+  // until we find a space character.
+  for (end = start; (c = *end) != '\0' && !isspace(c); end++) {
+    if (islower(c)) {
+      *end = toupper(c);
+    }
+  }
+
+  // end now points to either a whitespace character of end of string
+  // In either case it is okay to place a null there
+  *end = '\0';
+
+  return start;
+}
+
+// This is for changing settings with $key=value .
+// Lookup key in the dollarSettings map.  If found, execute
+// the corresponding object's "set" method.  Otherwise fail.
+setting_t do_setting(const uint8_t *key, uint8_t *value, uint8_t client) {
+
+  std::string k = key;
+  map<string, Setting_t>::iterator i = dollarSettings.find(k);
+  if (i != dollarSetting.end()) {
+    return i->second.set(value, client);
+  }
+
+  return (STATUS_INVALID_STATEMENT);
+}
+
+// This is for bare commands like "$RST" - no equals sign.
+// Lookup key in the dollarCommands map.  If found, execute
+// the corresponding command.
+// As an enhancement to Classic GRBL, if the key is not found
+// in the commands map, look it up in the dollarSettings map
+// and display the current value.
+setting_t do_command(const uint8_t *key, uint8_t client) {
+
+  std::string k = key;
+  map<string, Command_t>::iterator i = dollarCommands.find(k);
+  if (i != dollarCommands.end()) {
+    return i->second(client);
+  }
+
+  // Enhancement - not in Classic GRBL:
+  // If it is not a command, look up the key
+  // in the Settings map and display the value.
+  std::string k = key;
+  map<string, Setting_t>::iterator i = dollarSettings.find(k);
+  if (i != dollarSetting.end()) {
+    Setting_t s = i->second;
+    display("$%s=%s\n", key, s.value_to_string(s.get()));
+    return (STATUS_OK);
+  }
+
+  return (STATUS_INVALID_STATEMENT);
+}
+
+uint8_t system_execute_line(char* line, uint8_t client) {
+  uint8_t *value = (uint8_t *)strchr(line, '=');
+
+  if (value) {
+    // Equals was found; replace it with null and skip it
+    *value++ = '\0';
+    do_setting(normalize_key(line), value, client);
+  } else {
+    // No equals, so it must be a command
+    do_command(normalize_key(line), client);
+  }
+}
+
+// The following table is used if the line is of the form "$key\n"
+// The key value is matched against the string and the corresponding
+// function is called with no arguments.
+// If there is no key match an error is reported
+typedef uint8_t (*Command_t)(void);
+std::map<std::string, Command_t> dollarCommands = {
+    { "$", report_normal_settings },
+    { "+", report_extended_settings },
+    { "G", report_gcode_modes },
+    { "C", toggle_check_mode },
+    { "X", disable_alarm_lock },
+    { "#", report_ngc },
+    { "H", home_all },
+    { "HX", home_x },
+    { "HY", home_y },
+    { "HZ", home_z },
+    { "HA", home_a },
+    { "HB", home_b },
+    { "HC", home_c },
+    { "SLP", sleep },
+    { "I", report_build_info },
+    { "N", report_startup_lines },
+};
 // The following table if the line is of the form "$key=value".
 // The object's set method is invoked with the value as argument.
 // If no match is found in this table and the key is of the form N<number>,
 // set_startup_line(number, value) is called; otherwise an error is reported
-Settings_t dollar_settings = [
+
+// Setting_t is a class
+
+std::map<std::string, Setting_t> dollarSettings = {
     { "J", jog },
     { "I", build_info },
     { "RST", reset },
@@ -200,6 +324,8 @@ Settings_t dollar_settings = [
     { "133", a_max_travel },
     { "134", b_max_travel },
     { "135", c_max_travel },
+    { "N0", startup_line_0 },
+    { "N1", startup_line_1 },
     { "STEPS_PER_MM", steps_per_mm },
     { "MAX_RATE", max_rate },
     { "ACCELERATION", acceleration },
@@ -247,27 +373,5 @@ Settings_t dollar_settings = [
     { "B_MAX_TRAVEL", b_max_travel },
     { "C_MAX_TRAVEL", c_max_travel },
     // Add additional named settings here
-];
-// The following table is used if the line is of the form "$key\n"
-// The key value is matched against the string and the corresponding
-// function is called with no arguments.
-// If there is no key match an error is reported
-Commands_t dollar_commands = [
-    { "$", report_normal_settings },
-    { "+", report_extended_settings },
-    { "G", report_gcode_modes },
-    { "C", toggle_check_mode },
-    { "X", disable_alarm_lock },
-    { "#", report_ngc },
-    { "H", home_all },
-    { "HX", home_x },
-    { "HY", home_y },
-    { "HZ", home_z },
-    { "HA", home_a },
-    { "HB", home_b },
-    { "HC", home_c },
-    { "SLP", sleep },
-    { "I", report_build_info },
-    { "N", report_startup_lines },
-];
+};
 ```
