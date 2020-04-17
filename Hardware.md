@@ -35,7 +35,7 @@ These are development boards users have used.
 
 ## 4 Axis Trinamic Driver controller
 
-* Purchase from Tindie (soon)
+* [Purchase from Tindie](https://www.tindie.com/products/33366583/4-axis-trinamic-cnc-controller-for-grbl_esp32/)
 * [Github Repo](https://github.com/bdring/4_Axis_SPI_CNC)
 
 <img src="http://www.buildlog.net/blog/wp-content/uploads/2020/03/20200321_144458-scaled.jpg" width="500">
