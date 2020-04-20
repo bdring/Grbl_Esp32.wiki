@@ -1,6 +1,8 @@
 ## Compiling Firmware
 
-**Important:** When first programming the ESP32 with Grbl_Esp32, ensure that it is not attached to a controller shield. Any previous firmware could put pins in a state that damages the ESP32 when powered on. Program it unattached and verify the firmware via the USB first. Never plug in the ESP32 or any other items while powered on.   
+**Important:** When first programming the ESP32 with Grbl_Esp32, ensure that it is not attached to a controller shield. Any previous firmware could put pins in a state that damages the ESP32 when powered on. Program it unattached and verify the firmware via the USB first. Never plug in the ESP32 or any other items while powered on.
+
+**Note:** If you would like to buy a pre-programmed ESP32 Module and help support this project, you can [buy one on Tinde](https://www.tindie.com/products/33366583/esp32-module-programmed-with-grbl_esp32/).
 
 The code is compiled using the latest Arduino IDE and ESP32 core. **Seriously...the latest!** [Follow instructions](https://github.com/espressif/arduino-esp32) here on how to setup ESP32 in the IDE. The Arduino IDE was chosen instead of ESP-IDF in hopes of making the code a little more accessible to novices.
 
