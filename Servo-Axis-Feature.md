@@ -78,10 +78,14 @@ The range of the servo is mapped across the minimum and maximum axis positions g
 
 These positions are in the current work coordinate system. If you set an offset by zeroing an axis (or other methods) the servo will move if required. If you have no offset with the servo at 10mm and zero the axis, the servo will immediately move to the 0mm position. This is a method you can use to have the servos move to a specific location at turn on.
 
+### Setting Speed
+
+You can control the speed and acceleration of a servo, just like you can a stepper motor. The $110-$115 settings will control the max speed and the $120-$125 will control the acceleration. You can then control its speed (feedrate) though gcode, like any other axis.
+
+It is a little trickier to tune the max speed and acceleration than a stepper motor. The servo will have its own max speed and acceleration. If you try to go faster, the servo will still work, but won't be able to keep up with the speed Grbl expects it to be running at. If the feedrate is slower than the servo's natural max. speed, the servo will follow that slower speed. The best approach is to slowly increase the speed until the servo does not appear to go any faster than the previous setting.
+
 ### Important Things to Consider
 
 Keep in mind that most servos are a lot less accurate than stepper motors. They also might overshoot or jitter a bit. You can buy them form less than $2 to hundreds of dollars. You get what you pay for. 
 
 With that said, they are great for things that don't need to be too accurate, but still coordinated with the motors. Things like pens for drawing bots, dust shoes lift, etc. are good examples.
-
-You must work within the servos limits. Make sure you set the max speed and acceleration within the capabilities the servo. Unlike a stepper motor, they do not stall when you exceed there limits. It takes a little experimentation to set the values.
