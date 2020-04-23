@@ -74,14 +74,6 @@ Having created a new machine definition file, you can use it by putting a line l
 
 For very complex customization, perhaps involving adding your own C++ code, search for "=== Special Features" in Machines/template.h and also look inside the file custom_code_template.cpp .
 
-### Add-on Definition Files
-
-In addition to using a single machine definition file to fully configure a machine, it is also possible to start with a basic configuration, then specify an additional file that make a few modifications or chooses some additional settings.  There is an example of this in Machines/add_esc_spindle.h.  add_esc_spindle.h can be used with various different basic machine definitions, since it does not change the pin definitions, but rather selects some spindle configuration parameters that are appropriate for certain kinds of spindles.
-
-If you are using an off-the-shelf shield with a mostly-suitable predefined machine definition file, but you just want to change a few defaults, this is a good way to do it, without having to edit the stock file.  Your add-on file just describes your changes, leaving the base machine definition file unchanged.
-
-To use an add-on file, machine.h #include's the base machine definition file, then also #include's the add-on file.  Commentary in machine.h shows how.
-
 ### Optional Features affecting I/O Pins
 
 #### SD Card
