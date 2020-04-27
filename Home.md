@@ -10,6 +10,7 @@
 - ### Design Guidelines
 
   - [Setting Up the I/O pins](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins)
+  - [Spindle Types](https://github.com/bdring/Grbl_Esp32/wiki/Spindle-Types)
   - [Basic Kinematics](https://github.com/bdring/Grbl_Esp32/wiki/Basic-Kinematics)
   - [Custom Machine Functions](https://github.com/bdring/Grbl_Esp32/wiki/Custom-Machine-Functions)
   - [Home/Limit Switches](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-Limit-Homing-Switch)
