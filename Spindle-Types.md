@@ -4,6 +4,8 @@
 
 Spindles in Grbl_ESP32 are coded a lot differently in Grbl_ESP from Grbl (Arduino). There are classes defined for each spindle type. This allows a simple method of creating new spindles and a standard interface for Grbl to work with. There are a lot of #defines and $$ settings for spindles. Based on the spindle selected many of these may not be used. For example, if you are using a relay to control spindle, the RPM related settings are ignored. See below for details on each type
 
+**Note:** Soon all spindle types and features will able to be changed dynamically without recompile.
+
 ### What is a Spindle
 
 The word **spindle** in Grbl can mean many things. Standard gcode does not support things like lasers, so Grbl_ESP32 uses the **M3** (spindle on clockwise) , **M4** (spindle on counter clockwise), **M5** (spindle off) and **Snnnnn** (set rpm to nnnnn) to control a lot of tools. These can be On/Off relay based spindles, PWM speed controlled spindles, RC type brushless speed controllers, RS485 VFDs, lasers and more. We could easily add additional things like hot wire and other things. 
