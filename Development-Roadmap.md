@@ -40,6 +40,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Spindle synchronization
 
 ## Recently Completed
+- Spindle Class: Spindles are now an object oriented feature in the firmware. You can easily change between (7) types. New spindle types are very easy to add.
 - Daisy Chained SPI can now be ganged and squared.
 - Added M56 parking feature control
 - Refactored how machines are defined
