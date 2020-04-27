@@ -1,4 +1,4 @@
-## Spindle Class (New! On Devt Branch) 
+## Spindle Class
 
 ### Overview
 
