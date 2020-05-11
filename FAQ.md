@@ -78,6 +78,16 @@ When it crashes it will provide so BackTrace information on the USB/Serial port.
 
 Using the Arduino IDE, you can enter the backtrace into a decoder. This is a plugin you must install. [The details are here](https://github.com/me-no-dev/EspExceptionDecoder).
 
+A typical decoding will look like this. We can tell what line the error occurred on. We cannot do it for you because it must decode from the machine that created the file.
+
+```
+Decoding stack results
+0x400def59: report_realtime_status(unsigned char) at C:\Users\flogg\AppData\Local\Temp\arduino_build_159193\sketch\report.cpp line 731
+0x400df1d1: execute_realtime_command(unsigned char, unsigned char) at C:\Users\flogg\AppData\Local\Temp\arduino_build_159193\sketch\serial.cpp line 208
+0x400df392: serialCheckTask(void*) at C:\Users\flogg\AppData\Local\Temp\arduino_build_159193\sketch\serial.cpp line 134
+0x4008a165: vPortTaskWrapper at /home/runner/work/esp32-arduino-lib-builder/esp32-arduino-lib-builder/esp-idf/components/freertos/port.c line 143
+```
+
 
 
 
