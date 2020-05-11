@@ -74,7 +74,7 @@ It is the [MSG:....] stuff we are interested.
 
 When it crashes it will provide so BackTrace information on the USB/Serial port. This information will tell us what function caused the crash and all the calling functions. It will help us greatly. 
 
-**Decoding the Backtrace.**
+### Decoding the Backtrace
 
 Using the Arduino IDE, you can enter the backtrace into a decoder. This is a plugin you must install. [The details are here](https://github.com/me-no-dev/EspExceptionDecoder).
 
