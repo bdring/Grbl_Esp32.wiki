@@ -26,6 +26,10 @@ Normally closed are considered more fail safe because a break in wiring will tri
 
 Use a switch with good mechanical mounting. It helps to have a little overtravel after actuation because Grbl may over travel a bit in the search phase. It is also a good idea to have a mechanical stop that the axis can crash into if the switch fails to stop the motion.
 
+There are a lot of 3 (3) switches available (amazon, eBay, AliExpress) for 3D printers. One of the wires is a positive voltage, so an LED on the switch will indicate when it is pushed. You can generally use them in a (2) wire mode. Just use a meter to see which wires connect when the switch is pushed. For example the switch shown below would wire the red and white wires the the controller.
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/05/rwb_sw.png" width="300">
+
 **Electronic Switches**
 
 <img src="https://user-images.githubusercontent.com/189677/74755761-3b510380-5239-11ea-8b81-44fe8aa9bcf3.jpg" width="240">
