@@ -74,7 +74,7 @@ A laser is basically a PWM spindle with a few extra features. You want it to tur
 
 ### SPINDLE_TYPE_DAC
 
-![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/20200420_102212.jpg)
+![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_pwm.png)
 
 Some spindle speed controller have an analog input. This mode uses the DAC (digital to analog) on the ESP32 to output an analog signal. You will probably need to run the output through an opamp to amplify the ESP32's 0-3.3V  range to the 0-5V or 0-10V range the speed controller needs.
 
@@ -84,6 +84,10 @@ Some spindle speed controller have an analog input. This mode uses the DAC (digi
 * Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
 * $30, $31 See PWM mode
 * $33,$34 and $35 Do not apply.
+
+Here an a typical opamp circuit that can boost the 3.3v to a higher voltage. The gain on this circuit is 3.2. There are a lot of opamp resources including calculators that can be fond on the Internet.
+
+![](http://www.buildlog.net/blog/wp-content/uploads/2020/05/opamp.png)
 
 ### SPINDLE_TYPE_HUANYANG
 
