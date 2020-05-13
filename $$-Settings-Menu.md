@@ -216,9 +216,11 @@ This sets the axes acceleration parameters in mm/second/second. Simplistically, 
 
 Again, like the max rate setting, the simplest way to determine the values for this setting is to individually test each axis with slowly increasing values until the motor stalls. Then finalize your acceleration setting with a value 10-20% below this absolute max value. This should account for wear, friction, and mass inertia. We highly recommend that you dry test some G-code programs with your new settings before committing to them. Sometimes the loading on your machine is different when moving in all axes together.
 
-#### $130 thru $135 – [X,Y,Z,A,B,C] Max travel, mm
+#### $130 thru $135 – [X,Y,Z,A,B,C] Max travel distance, mm
 
-This sets the maximum travel from end to end for each axis in mm. This is only useful if you have soft limits (and homing) enabled, as this is only used by Grbl's soft limit feature to check if you have exceeded your machine limits with a motion command.
+This sets the maximum travel distance from end to end for each axis in mm. This is only useful if you have soft limits (and homing) enabled, as this is only used by Grbl's soft limit feature to check if you have exceeded your machine limits with a motion command. **This is always a positive number**. The positive and negative limits are determined using this number after homing.
+
+**Important Notes:** Changing this number will likely affect your work offsets (G54-G59). Consider resetting your work offsets with $rst=# any time you change the travel. If you clear a homing alarm with $X rather than home, the soft limits will not have accurate position information and not function properly.
 
 #### $140 thru $145 – [X,Y,Z,A,B,C]  Stepper Run Current (extended settings)
 
