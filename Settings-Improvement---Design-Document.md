@@ -1,4 +1,14 @@
-Status: Strawman - discussion phase
+Status: Implementation available
+PR #408 implements a new settings mechanism based on the design goals and ideas given below.  Here is a brief overview of the new scheme:
+* The "classic Grbl" syntax like "$100=20.0" is supported, for compatibility with existing senders and user knowledge.
+* Each setting has a text name like "xStepsPerMM", in addition to the old name like "100".  When new settings are added in the future, there will be a text name, but probably not an old-style numeric name.  The numeric names will exist only for legacy settings.
+* WebUI setting names like "ESP108" are similarly supported, and they also have text names like "ApChannel"
+* Any setting can be set using either the $key=value syntax or the [key]value syntax, where the "key" can either be a number, and ESPnnn name, or a text name.  In the past, the $ syntax was used only for numbers and the [] syntax only for ESPnnn names.  Now either syntax can be used with any form of key name.
+* Settings name entry is case-insensitive, so it does not matter whether you write "xStepsPerMm" or "sstepspermm" or "ESP108" or "esp108".
+* The existing "$$" command for listing settings values in numeric form is still supported, but it only works for old grbl-compatible numbered settings.  There is a new "$S" command that lists all settings in text form.
+* You can display the current value of any setting with, for example, "$100" or $xstepsPermm" or "[esp100]" or "[yacceleration]".
+* Settings are stored in non-volatile storage in a "key=value" form, so that firmware updates, including ones that change the list of settings, do not invalidate the settings store.
+* At init time, settings are read from non-volatile storage and cached in RAM, so subsequent access is fast.
 
 ## Problems with Settings
 
