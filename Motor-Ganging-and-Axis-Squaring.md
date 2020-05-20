@@ -20,6 +20,8 @@ With the default, normally open (N.O.) switches, you would wire (2) parallel swi
 
 If you use normally closed switch (N.C), they would need to be wired in series.
 
+![](http://www.buildlog.net/blog/wp-content/uploads/2020/05/switch_wiring_options.png)
+
 **Example:**
 
 ``` #define X_LIMIT_PIN       GPIO_NUM_36 ```
