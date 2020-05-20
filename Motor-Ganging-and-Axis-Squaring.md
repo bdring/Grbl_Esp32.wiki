@@ -4,6 +4,8 @@
 
 A lot of gantry type machines use (2) motors on one axis, with a motor at each end. This provides extra power and can prevent the racking that would result from driving from one side. You do have the problem of making sure the machine is square to start with.
 
+![](https://x-carve-instructions.inventables.com/500mm/500_angle_0101.jpg)
+
 Grbl_ESP32 can help with this. Any axis can use (2) motors and these motors can be controlled independently. This independent control allows axis squaring. This uses a separate switch for each side of the gantry. If you precisely locate the switches, your machine can  auto square itself every time it homes.
 
 It uses a 3 step homing process to square. It first moves both motors towards the switches until either switch is contacted. since the switches are on the same input Grbl_ESP32 cannot know which side touched. It now homes each side separately. This puts minimal stress on the gantry because each side only has to move a tiny bit independently at this point. It will know what side touches this time because it knows what motor is moving.
