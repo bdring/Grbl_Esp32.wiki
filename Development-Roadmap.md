@@ -11,17 +11,14 @@ This project requires a lot of work and often expensive items for testing. Pleas
 
 ## Grbl (Note: Donations help get roadmap items done)
  - Fix COREXY midTbot resolution issue. Currently x asix resolution needs to be 2x actual. Verify feed rate during fix.
- - Implement $N startup lines feature.
  - Add M67 command to control analog (PWM) output to user defined pins
  - Add option to turn off spindle enable in laser mode. This can be used to have a laser and spindle on the same machine.
  - Support more trinamic driver types (UART).
- - Support for RS485 control of VFD spindles.
  - Support for analog spindle control (0-10V, etc) via DAC pins.
  - Backlash compensation
- - Settings (Note: When the settings structure changes, all settings are reset. We should fix this)
-   - Add setting for spindle pwm duty precision (replace SPINDLE_PWM_BIT_PRECISION)
-   - Add a setting for selecting spindle type (PWM, Relay, DAC, etc)
-   - Add a $28 setting for ENABLE_SOFTWARE_DEBOUNCE
+ - Settings (testing) A complete rewrite for settings that allow for many more settings and intuitive text names.
+ - Motor Classes (testing) This will allow a vast variety of motors to be supported without impact on the core code.
+ - I/O expansion support (testing). This will allow expander ships to allow much more I/O.  
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
 
@@ -31,9 +28,6 @@ This project requires a lot of work and often expensive items for testing. Pleas
 
 ## Display
  - Add support for a simple I2C display
-
-## I/O expansion
- - Look at support for more I/O with an I/O expander
 
 ## --Not on near term roadmap now--
  - Wired Ethernet:
