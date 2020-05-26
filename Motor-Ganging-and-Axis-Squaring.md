@@ -20,7 +20,7 @@ With the default, normally open (N.O.) switches, you would wire (2) parallel swi
 
 If you use normally closed switch (N.C), they would need to be wired in series.
 
-![](http://www.buildlog.net/blog/wp-content/uploads/2020/05/switch_wiring_options.png)
+![](https://user-images.githubusercontent.com/189677/82926573-085b9180-9f45-11ea-82ac-c3687a239665.png)
 
 **Example:**
 
