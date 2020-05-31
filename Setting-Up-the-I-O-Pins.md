@@ -34,7 +34,8 @@ _Note: All ESP32 I/O pins are 3.3V, not 5V tolerant, and the current capability 
 - GPIO_NUM_32
 - GPIO_NUM_33
 
-### Input Only (no pullup/pulldown)
+### Input Only (no pullup/pulldown) 
+**If you do not have external pull up or pull down resistors. Do not use these pins!**
 
 - GPIO_NUM_34
 - GPIO_NUM_35
