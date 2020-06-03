@@ -1,12 +1,10 @@
-### Grbl_ESP32 Settings
+# Editing Grbl_ESP32 Setting
 
-To view the settings, type `$$` and press enter after connecting.  It should respond with a list of the current system settings  (see below). All of these settings are persistent. If you power down, these will be loaded back up the next time you power up. The settings are only accessible in the idle state.
+## New Settings Format
 
-Grbl_ESP32 has more available settings than Arduino Grbl. To prevent this extended list from possibly confusing GUI senders, the default is to only show the basic list. There are two ways to see the extended list. You can uncomment **#define SHOW_EXTENDED_SETTINGS** in config.h. This will show them when you send the **$$** command. The other way is to send the Grbl_ESP32 **$+** command.
+Grbl_ESP32 settings have had a major overhaul from regular Grbl. This will allow us to easily add settings in the future. In the past, adding settings or changing the axis count reset your setting values. 
 
-The `x` of `$x=val` indicates a particular setting, while `val` is the setting value. You send $x=val to change the value.
-
-
+To maintain backward compatibility with gcode senders, the old **$$** settings menu is still supported. If you type **$$** you will see a list that looks like this...
 
 ```
 $0=3
@@ -20,19 +18,45 @@ $10=1
 .....many more
 ```
 
-## $x=val` settings and what they mean
+You can view the new format by sending **$S**. The list looks like this...
 
-#### $0 – Step pulse, microseconds
+```
+StepPulse=3
+StepperIdleTime=250
+StepInvertMask=0
+DirInvertMask=0
+StepEnableInvert=Off
+LimitInvert=On
+ProbeInvert=Off
+StatusMask=1
+.....many more
+```
+
+These partial list views represent the same settings in both formats. As you can see, the second list is a lot easier to read. To change step pulse length to 4 you could either send **$0=4** or **$StepPulse=4**.
+
+The new method also supports the [ESPxxx] commands. You could send **$RadioMode=STA** or **[ESP115]STA**
+
+To see any specific vale you can send it like this **$RadioMode**. It would respond like this **$RadioMode=STA**
+
+The text is not case sensitive, so **$radiomode** is the same as **$RadioMode**
+
+For boolean values you can send 1/0 or off/on like  **$StepEnableInvert=Off** or **$StepEnableInvert=0**
+
+While the **$$** menu is still supported, when new settings are added, they will only be viewed and set through the new **$SettingName=xxx** format.
+
+## The Settings and what they mean
+
+#### $StepPulse or $0 – Step pulse, microseconds
 
 Stepper drivers are rated for a certain minimum step pulse length. Check the data sheet or just try some numbers. You want the shortest pulses the stepper drivers can reliably recognize. If the pulses are too long, you might run into trouble when running the system at very high feed and pulse rates, because the step pulses can begin to overlap each other. We recommend something around 10 microseconds, which is the default value.
 
-#### $1 - Step idle delay, milliseconds
+#### $StepperIdleTime or $1 - Step idle delay, milliseconds
 
 Every time your steppers complete a motion and come to a stop, Grbl will delay disabling the steppers by this value. **OR**, you can always keep your axes enabled (powered so as to hold position) by setting this value to the maximum 255 milliseconds. Again, just to repeat, you can keep all axes always enabled by setting `$1=255`.
 
 The stepper idle lock time is the time length Grbl will keep the steppers locked before disabling. Depending on the system, you can set this to zero and disable it. On others, you may need 25-50 milliseconds to make sure your axes come to a complete stop before disabling. This is to help account for machine motors that do not like to be left on for long periods of time without doing something. Also, keep in mind that some stepper drivers don't remember which micro step they stopped on, so when you re-enable, you may witness some 'lost' steps due to this. In this case, just keep your steppers enabled via `$1=255`.
 
-#### $2 – Step port invert, mask
+#### $StepInvertMask or $2 – Step port invert, mask
 
 This setting inverts the step pulse signal. By default, a step signal starts at normal-low and goes high upon a step pulse event. After a step pulse time set by `$0`, the pin resets to low, until the next step pulse event. When inverted, the step pulse behavior switches from normal-high, to low during the pulse, and back to high. Most users will not need to use this setting, but this can be useful for certain CNC-stepper drivers that have peculiar requirements. For example, an artificial delay between the direction pin and step pulse can be created by inverting the step pin.
 
@@ -49,27 +73,27 @@ This invert mask setting is a value which stores the axes to invert as bit flags
 | 6             | 00000110 | N        | Y        | Y        |
 | 7             | 00000111 | Y        | Y        | Y        |
 
-#### $3 – Direction port invert, mask
+#### $DirInvertMask or $3 – Direction port invert, mask
 
 This setting inverts the direction signal for each axis. By default, Grbl assumes that the axes move in a positive direction when the direction pin signal is low, and a negative direction when the pin is high. Often, axes don't move this way with some machines. This setting will invert the direction pin signal for those axes that move the opposite way.
 
 This invert mask setting works exactly like the step port invert mask and stores which axes to invert as bit flags. To configure this setting, you simply need to send the value for the axes you want to invert. Use the table above. For example, if want to invert the Y axis direction only, you'd send `$3=2` to Grbl and the setting should now read `$3=2 (dir port invert mask:00000010)`
 
-#### $4 - Step enable invert, boolean
+#### $StepEnableInvert or $4 - Step enable invert, boolean
 
 By default, the stepper enable pin is high to disable and low to enable. If your setup needs the opposite, just invert the stepper enable pin by typing `$4=1`. Disable with `$4=0`. (May need a power cycle to load the change.)
 
-#### $5 - Limit pins invert, boolean
+#### $LimitInvert or $5 - Limit pins invert, boolean
 
 By default, the limit pins are held normally-high with the Arduino's internal pull-up resistor. When a limit pin is low, Grbl interprets this as triggered. For the opposite behavior, just invert the limit pins by typing `$5=1`. Disable with `$5=0`. You may need a power cycle to load the change.
 
 NOTE: For more advanced usage, the internal pull-up resistor on the limit pins may be disabled in config.h.
 
-#### $6 - Probe pin invert, boolean
+#### $ProbeInvert $6 - Probe pin invert, boolean
 
 By default, the probe pin is held normally-high with the Arduino's internal pull-up resistor. When the probe pin is low, Grbl interprets this as triggered. For the opposite behavior, just invert the probe pin by typing `$6=1`. Disable with `$6=0`. You may need a power cycle to load the change.
 
-#### $10 - Status report, mask
+#### $StatusMask or $10 - Status report, mask
 
 This setting determines what Grbl real-time data it reports back to the user when a '?' status report is sent. This data includes current run state, real-time position, real-time feed rate, pin states, current override values, buffer states, and the g-code line number currently executing (if enabled through compile-time options).
 
@@ -88,29 +112,29 @@ Use the table below enables and disable reporting options. Simply add the values
 | Position Type | 1     | Enable `MPos:`. Disable `WPos:`.                             |
 | Buffer Data   | 2     | Enabled `Buf:` field appears with planner and serial RX available buffer. |
 
-#### $11 - Junction deviation, mm
+#### $JunctionDeviation or $11 - Junction deviation, mm
 
 Junction deviation is used by the acceleration manager to determine how fast it can move through line segment junctions of a G-code program path. For example, if the G-code path has a sharp 10 degree turn coming up and the machine is moving at full speed, this setting helps determine how much the machine needs to slow down to safely go through the corner without losing steps.
 
 How we calculate it is a bit complicated, but, in general, higher values gives faster motion through corners, while increasing the risk of losing steps and positioning. Lower values makes the acceleration manager more careful and will lead to careful and slower cornering. So if you run into problems where your machine tries to take a corner too fast, *decrease* this value to make it slow down when entering corners. If you want your machine to move faster through junctions, *increase* this value to speed it up. For curious people, hit this [link](http://t.co/KQ5BvueY) to read about Grbl's cornering algorithm, which accounts for both velocity and junction angle with a very simple, efficient, and robust method.
 
-#### $12 – Arc tolerance, mm
+#### $ArcTolerance or $12 – Arc tolerance, mm
 
 Grbl renders G2/G3 circles, arcs, and helices by subdividing them into teeny tiny lines, such that the arc tracing accuracy is never below this value. You will probably never need to adjust this setting, since `0.002mm` is well below the accuracy of most all CNC machines. But if you find that your circles are too crude or arc tracing is performing slowly, adjust this setting. Lower values give higher precision but may lead to performance issues by overloading Grbl with too many tiny lines. Alternately, higher values traces to a lower precision, but can speed up arc performance since Grbl has fewer lines to deal with.
 
 For the curious, arc tolerance is defined as the maximum perpendicular distance from a line segment with its end points lying on the arc, aka a chord. With some basic geometry, we solve for the length of the line segments to trace the arc that satisfies this setting. Modeling arcs in this way is great, because the arc line segments automatically adjust and scale with length to ensure optimum arc tracing performance, while never losing accuracy.
 
-#### $13 - Report inches, boolean
+#### $ReportInches or $13 - Report inches, boolean
 
 Grbl has a real-time positioning reporting feature to provide a user feedback on where the machine is exactly at that time, as well as, parameters for coordinate offsets and probing. By default, it is set to report in mm, but by sending a `$13=1` command, you send this boolean flag to true and these reporting features will now report in inches. `$13=0` to set back to mm.
 
-#### $20 - Soft limits, boolean
+#### $SoftLimits or $20 - Soft limits, boolean
 
 Soft limits is a safety feature to help prevent your machine from traveling too far and beyond the limits of travel, crashing or breaking something expensive. It works by knowing the maximum travel limits for each axis and where Grbl is in machine coordinates. Whenever a new G-code motion is sent to Grbl, it checks whether or not you accidentally have exceeded your machine space. If you do, Grbl will issue an immediate feed hold wherever it is, shutdown the spindle and coolant, and then set the system alarm indicating the problem. Machine position will be retained afterwards, since it's not due to an immediate forced stop like hard limits.
 
 NOTE: Soft limits requires homing to be enabled and accurate axis maximum travel settings, because Grbl needs to know where it is. `$20=1` to enable, and `$20=0` to disable.
 
-#### $21 - Hard limits, boolean
+#### $HardLimits or $21 - Hard limits, boolean
 
 Hard limit work basically the same as soft limits, but use physical switches instead. Basically you wire up some switches (mechanical, magnetic, or optical) near the end of travel of each axes, or where ever you feel that there might be trouble if your program moves too far to where it shouldn't. When the switch triggers, it will immediately halt all motion, shutdown the coolant and spindle (if connected), and go into alarm mode, which forces you to check your machine and reset everything.
 
@@ -118,7 +142,7 @@ To use hard limits with Grbl, the limit pins are held high with an internal pull
 
 Keep in mind, that a hard limit event is considered to be critical event, where steppers immediately stop and will have likely have lost steps. Grbl doesn't have any feedback on position, so it can't guarantee it has any idea where it is. So, if a hard limit is triggered, Grbl will go into an infinite loop ALARM mode, giving you a chance to check your machine and forcing you to reset Grbl. Remember it's a purely a safety feature.
 
-#### $22 - Homing cycle, boolean
+#### $HomingEnable $22 - Homing cycle, boolean
 
 Ahh, homing. For those just initiated into CNC, the homing cycle is used to accurately and precisely locate a known and consistent position on a machine every time you start up your Grbl between sessions. In other words, you know exactly where you are at any given time, every time. Say you start machining something or are about to start the next step in a job and the power goes out, you re-start Grbl and Grbl has no idea where it is due to steppers being open-loop control. You're left with the task of figuring out where you are. If you have homing, you always have the machine zero reference point to locate from, so all you have to do is run the homing cycle and resume where you left off.
 
@@ -132,65 +156,57 @@ Also, one more thing to note, when homing is enabled. Grbl will lock out all G-c
 
 NOTE: Check out config.h for more homing options for advanced users. You can disable the homing lockout at startup, configure which axes move first during a homing cycle and in what order, and more.
 
-#### $23 - Homing dir invert, mask
+#### $HomingDirInvertMask or $23 - Homing dir invert, mask
 
 By default, Grbl assumes your homing limit switches are in the positive direction, first moving the z-axis positive, then the x-y axes positive before trying to precisely locate machine zero by going back and forth slowly around the switch. If your machine has a limit switch in the negative direction, the homing direction mask can invert the axes' direction. It works just like the step port invert and direction port invert masks, where all you have to do is send the value in the table to indicate what axes you want to invert and search for in the opposite direction.
 
-#### $24 - Homing feed, mm/min
+#### $HomingFeed or $24 - Homing feed, mm/min
 
 The homing cycle first searches for the limit switches at a higher seek rate, and after it finds them, it moves at a slower feed rate to home into the precise location of machine zero. Homing feed rate is that slower feed rate. Set this to whatever rate value that provides repeatable and precise machine zero locating.
 
-#### $25 - Homing seek, mm/min
+#### $HomingSeek or $25 - Homing seek, mm/min
 
 Homing seek rate is the homing cycle search rate, or the rate at which it first tries to find the limit switches. Adjust to whatever rate gets to the limit switches in a short enough time without crashing into your limit switches if they come in too fast.
 
-#### $26 - Homing debounce, milliseconds
+#### $HomingDebounce or $26 - Homing debounce, milliseconds
 
 Whenever a switch triggers, some of them can have electrical/mechanical noise that actually 'bounce' the signal high and low for a few milliseconds before settling in. To solve this, you need to debounce the signal, either by hardware with some kind of signal conditioner or by software with a short delay to let the signal finish bouncing. Grbl performs a short delay, only homing when locating machine zero. Set this delay value to whatever your switch needs to get repeatable homing. In most cases, 5-25 milliseconds is fine.
 
-#### $27 - Homing pull-off, mm
+#### $HomingPulloff or $27 - Homing pull-off, mm
 
 To play nice with the hard limits feature, where homing can share the same limit switches, the homing cycle will move off all of the limit switches by this pull-off travel after it completes. In other words, it helps to prevent accidental triggering of the hard limit after a homing cycle. Make sure this value is large enough to clear the limit switch. If not, Grbl will throw an alarm error for failing to clear it.
 
-#### $30 - Max spindle speed, RPM
+#### $RpmMax or $30 - Max spindle speed, RPM
 
 This sets the spindle speed for the maximum 5V PWM pin output. For example, if you want to set 10000rpm at 5V, program `$30=10000`. For 255rpm at 5V, program `$30=255`. If a program tries to set a higher spindle RPM greater than the `$30` max spindle speed, Grbl will just output the max 5V, since it can't go any faster. By default, Grbl linearly relates the max-min RPMs to 5V-0.02V PWM pin output in 255 equally spaced increments. When the PWM pin reads 0V, this indicates spindle disabled. Note that there are additional configuration options are available in config.h to tweak how this operates.
 
-#### $31 - Min spindle speed, RPM
+#### $RpmMin or $31 - Min spindle speed, RPM
 
 This sets the spindle speed for the minimum 0.02V PWM pin output (0V is disabled). Lower RPM values are accepted by Grbl but the PWM output will not go below 0.02V, except when RPM is zero. If zero, the spindle is disabled and PWM output is 0V.
 
-#### $32 - Laser mode, boolean
+#### $LaserMode or $32 - Laser mode, boolean
 
 When enabled, Grbl will move continuously through consecutive `G1`, `G2`, or `G3` motion commands when programmed with a `S` spindle speed (laser power). The spindle PWM pin will be updated instantaneously through each motion without stopping. Please read the [GRBL laser documentation](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode) and your laser device documentation prior to using this mode. Lasers are very dangerous. They can instantly damage your vision permanantly and cause fires. Grbl does not assume any responsibility for any issues the firmware may cause, as defined by its GPL license.
 
 When disabled, Grbl will operate as it always has, stopping motion with every `S` spindle speed command. This is the default operation of a milling machine to allow a pause to let the spindle change speeds.
 
-#### $33 - Spindle PWM Frequency (extended setting)
+#### $SpindleType or $33 - Spindle PWM Frequency (extended setting)
 
 This is the frequency of the Spindle/laser PWM. The ESP32 must be restarted for this to take effect
 
-#### $34 - Spindle PWM Off  (extended setting)
+#### $SpindleOffPWM or $34 - Spindle PWM Off  (extended setting)
 
 This is the PWM off value as a percentage. This is typically left at the default of 0. It is used on ESC type spindles to keep a pulse going in the off state to keep the ESC happy.
 
-#### $35 - Spindle PWM Min (extended setting)
+#### $SpindleMinPWM or $35 - Spindle PWM Min (extended setting)
 
 This is the PWM minimum value as a percentage. This is typically left at the default of 0. On some lasers and spindles they will not com on until some minimum PWM is reached
 
-#### $36 - Spindle PWM Max  (extended setting)
+#### $SpindleMaxPWM or $36 - Spindle PWM Max  (extended setting)
 
 This is the PWM maximum value as a percentage. This is typically left at the default of 100.0
 
-#### $80 thru $84  - Integer values for custom machines  (extended setting)
-
-These are values reserved for people creating custom machines.
-
-#### $90 thru $94 - Floating point values for custom machines  (extended setting)
-
-These are values reserved for people creating custom machines.
-
-#### $100, $101 and $102 – [X,Y,Z] steps/mm
+####  $xStepsPerMm or $100 thru $105 – [X,Y,Z,A,B,C] steps/mm
 
 Grbl needs to know how far each step will take the tool in reality. To calculate steps/mm for an axis of your machine you need to know:
 
@@ -202,7 +218,7 @@ The steps/mm can then be calculated like this: `steps_per_mm = (steps_per_revolu
 
 Compute this value for every axis and write these settings to Grbl.
 
-#### $110 thru $116 – [X,Y,Z,A,B,C] Max rate, mm/min
+#### $xMaxRate thru $aMaxRate  or $110 thru $115 – [X,Y,Z,A,B,C] Max rate, mm/min
 
 This sets the maximum rate each axis can move. Whenever Grbl plans a move, it checks whether or not the move causes any one of these individual axes to exceed their max rate. If so, it'll slow down the motion to ensure none of the axes exceed their max rate limits. This means that each axis has its own independent speed, which is extremely useful for limiting the typically slower Z-axis.
 
@@ -210,7 +226,7 @@ The simplest way to determine these values is to test each axis one at a time by
 
 NOTE: This max rate setting also sets the G0 seek rates.
 
-#### $120 thru $125 – [X,Y,Z,A,B,C] Acceleration, mm/sec^2
+#### $xAcceleration or $120 thru $125 – [X,Y,Z,A,B,C] Acceleration, mm/sec^2
 
 This sets the axes acceleration parameters in mm/second/second. Simplistically, a lower value makes Grbl ease slower into motion, while a higher value yields tighter moves and reaches the desired feed rates much quicker. Much like the max rate setting, each axis has its own acceleration value and are independent of each other. This means that a multi-axis motion will only accelerate as quickly as the lowest contributing axis can.
 
@@ -222,19 +238,19 @@ This sets the maximum travel distance from end to end for each axis in mm. This 
 
 **Important Notes:** Changing this number will likely affect your work offsets (G54-G59). Consider resetting your work offsets with $rst=# any time you change the travel. If you clear a homing alarm with $X rather than home, the soft limits will not have accurate position information and not function properly.
 
-#### $140 thru $145 – [X,Y,Z,A,B,C]  Stepper Run Current (extended settings)
+#### $xMaxTravel or $140 thru $145 – [X,Y,Z,A,B,C]  Stepper Run Current (extended settings)
 
 This is for Trinamic SPI stepper drivers only
 
-#### $150 thru $155 – [X,Y,Z,A,B,C]  Stepper Idle Current (extended settings)
+#### $xHoldCurrent or $150 thru $155 – [X,Y,Z,A,B,C]  Stepper Idle Current (extended settings)
 
 This is for Trinamic SPI stepper drivers only
 
-#### $160 thru $165 – [X,Y,Z,A,B,C]  Microstepping (extended settings)
+#### $xMicrosteps or $160 thru $165 – [X,Y,Z,A,B,C]  Microstepping (extended settings)
 
 This is for Trinamic SPI stepper drivers only
 
-#### $170 thru $175 – [X,Y,Z,A,B,C]  Stall Guard Value (extended settings)
+#### $xStallGuard or $170 thru $175 – [X,Y,Z,A,B,C]  Stall Guard Value (extended settings)
 
 This is for Trinamic SPI stepper drivers only
 
