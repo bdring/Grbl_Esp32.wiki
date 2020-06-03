@@ -5,7 +5,7 @@
   - [Hardware](https://github.com/bdring/Grbl_Esp32/wiki/Hardware)
   - [Compiling](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware)
   - [Serial Port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage)
-  - [$$ Settings Menu](https://github.com/bdring/Grbl_Esp32/wiki/$$-Settings-Menu)
+  - [Grbl_ESP32 Settings](https://github.com/bdring/Grbl_Esp32/wiki/Grbl_ESP32-Settings)
 
 - ### Design Guidelines
 
