@@ -36,11 +36,11 @@ These partial list views represent the same settings in both formats. As you can
 
 The new method also supports the [ESPxxx] commands. You could send **$RadioMode=STA** or **[ESP115]STA**
 
-To see any specific vale you can send it like this **$RadioMode**. It would respond like this **$RadioMode=STA**
+To see any specific value you can send it like this **$RadioMode**. It would respond like this **$RadioMode=STA**
 
 The text is not case sensitive, so **$radiomode** is the same as **$RadioMode**
 
-For boolean values you can send 1/0 or off/on like  **$StepEnableInvert=Off** or **$StepEnableInvert=0**
+For boolean values you can send 1, 0, on or off like this **$StepEnableInvert=Off** or **$StepEnableInvert=0**
 
 While the **$$** menu is still supported, when new settings are added, they will only be viewed and set through the new **$SettingName=xxx** format.
 
