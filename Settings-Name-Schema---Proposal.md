@@ -1,0 +1,96 @@
+The new setting framework is looking good but we probably need a systematic framework for setting names.
+
+WebUI 3.0 is moving toward a grouping of its parameters based on categories like HTTP, Telnet, and so on.
+
+That suggests a hierarchical name structure.  If we follow that idea to its logical conclusion, we can structure the settings name space in a nice way.
+
+One current problem is that the concepts of motors and axes are conflated; this becomes problematic for ganged axes.  The table below attempts to sort that out by splitting out motors and axes.
+
+The full matrix of axes*parameters and motors*parameters is not shown below, only enough to illustrate the schema.  Everything else is shown in full.
+
+### Machine Settings
+
+| Old Name | New Name |
+|----------|----------|
+|xStepsPerMm|x/StepsPerMm|
+|yStepsPerMm|y/StepsPerMm|
+|zMaxTravel|z/MaxTravel|
+|aAcceleration|a/Acceleration|
+|bMaxRate|b/MaxRate|
+|xRunCurrent|m0/Current/Run|
+|yHoldCurrent|m1/Current/Hold|
+|zMicrosteps|m2/Microsteps|
+|aStallguard|m3/Stallguard|
+|RpmMin|Spindle/MinRPM|
+|RpmMax|Spindle/MaxRPM|
+|SpindleMaxPWM|Spindle/MaxPWM]
+|SpindleMinPWM|Spindle/MinPWM|
+|SpindleOffPWM|Spindle/OffPWM|
+|SpindleType|Spindle/Type|
+|SpindlePWMFreq|Spindle/PWMFreq|
+|N0|GCode/N0|
+|N1|GCode/N1|
+|LaserMode|GCode/LaserMode|
+|ReportInches|GCode/ReportInches|
+|ArcTolerance|Gcode/ArcTolerance|
+|JunctionDeviation|Gcode/JunctionDeviation|
+|HomingPulloff|Homing/Pulloff|
+|HomingDebounce|Homing/Debounce|
+|HomingSeek|Homing/Seek|
+|HomingFeed|Homing/Feed|
+|HomingDirInvertMask|Homing/DirInvertMask|
+|HomingEnable|Homing/Enable|
+|HardLimits|Limits/Hard|
+|SoftLimits|Limits/Soft|
+|LimitInvert|Limits/InvertMask|
+|StatusMask|Grbl/StatusMask|
+|ProbeInvert|Probe/Invert|
+|StepEnableInvert|Step/Invert|
+|DirInvertMask|Step/DirInvertMask|
+|StepInvertMask|Step/InvertMask|
+|StepperIdleTime|Step/IdleTime|
+|StepPulse|Step/PulseTime|
+
+### Web Settings and Commands
+
+| Old Name | New Name |
+|----------|----------|
+|NotificationTS|Notification/TS|
+|NotificationT2|Notification/T2|
+|NotificationT1|Notification/T1|
+|NotificationType|Notification/Type|
+|BTName|Bluetooth/Name|
+|TelnetPort|Telnet/Port|
+|TelnetOn|Telnet/Enable|
+|HttpPort|Http/Port|
+|HttpOn|Http/Enable|
+|MyHostname|Hostname|
+|ApChannel|AP/Channel|
+|ApIP|AP/IP|
+|ApPassword|AP/Password|
+|FwInfo|Firmware/Info|
+|SPIFFSSize|LocalFS/Size|
+|FormatSpiffs|LocalFS/Format|
+|RunLocalFile|LocalFs/Run|
+|Notification|Notification/Setup|
+|SendMessage|Notification/Send|
+|SetUserPassword|WebUI/UserPassword|
+|SetSystemMode|System/SetMode|
+|SysStats|System/Stats|
+|ListAPs|WiFi/ListAPs|
+|SetWebSetting|WebUI/Set|
+|ListSettings|WebUI/List|
+|RunSDFile|SD/Run|
+|DeleteSDItem|SD/Delete|
+|ListSDFiles|SD/List|
+|SDStatus|SD/Status|
+|RadioState|Radio/State|
+|CurrentIP|WiFi/IP|
+|StaParams|Sta/Setup|
+|WebHelp|WebUI/Help|
+|ApSSID|AP/SSID|
+|StaMask|Sta/Netmask|
+|StaGateway|Sta/Gateway|
+|StaIPMode|Sta/IPMode|
+|StaPassword|Sta/Password|
+|StaSSID|Sta/SSID|
