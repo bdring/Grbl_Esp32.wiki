@@ -8,7 +8,10 @@ That suggests a hierarchical name structure.  If we follow that idea to its logi
 
 One current problem is that the concepts of motors and axes are conflated; this becomes problematic for ganged axes.  The table below attempts to sort that out by splitting out motors and axes.
 
-The full matrix of axes*parameters and motors*parameters is not shown below, only enough to illustrate the schema.  Everything else is shown in full.
+The full matrix of axes X parameters and motors X parameters is not shown below, only enough to illustrate the schema.  Everything else is shown in full.
+
+_This schema interacts nicely with partial-match settings display.  You can use '/' in the match string to 
+ make the "filter" more precise.  For example, you can ask for all the x-axis settings with $x/ .  Even though some of the names are longer, you only have to type part of the name to see the setting._
 
 ### Machine Settings
 
@@ -66,7 +69,7 @@ The full matrix of axes*parameters and motors*parameters is not shown below, onl
 |TelnetOn|Telnet/Enable|
 |HttpPort|Http/Port|
 |HttpOn|Http/Enable|
-|MyHostname|Hostname|
+|MyHostname|System/Hostname|
 |ApChannel|AP/Channel|
 |ApIP|AP/IP|
 |ApPassword|AP/Password|
@@ -77,7 +80,7 @@ The full matrix of axes*parameters and motors*parameters is not shown below, onl
 |Notification|Notification/Setup|
 |SendMessage|Notification/Send|
 |SetUserPassword|WebUI/UserPassword|
-|SetSystemMode|System/SetMode|
+|SetSystemMode|System/Restart|
 |SysStats|System/Stats|
 |ListAPs|WiFi/ListAPs|
 |SetWebSetting|WebUI/Set|
