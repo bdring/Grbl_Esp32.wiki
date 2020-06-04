@@ -42,6 +42,29 @@ The text is not case sensitive, so **$radiomode** is the same as **$RadioMode**
 
 For boolean values you can send 1, 0, on or off like this **$StepEnableInvert=Off** or **$StepEnableInvert=0**
 
+You can also do a partial match. **$st** will return...
+```
+$StepPulse=3
+$StepperIdleTime=200
+$StepInvertMask=0
+$StepEnableInvert=Off
+$xStepsPerMm=400.000
+$yStepsPerMm=400.000
+$zStepsPerMm=400.000
+$xMicrosteps=16
+$yMicrosteps=16
+$zMicrosteps=16
+```
+$*Ac will return...
+```
+$xAcceleration=180.000
+$yAcceleration=150.000
+$zAcceleration=150.000
+```
+
+Be careful that you don't accidentally type a command. **$X** is clear alarm command, for example. **$\*X** would prevent that.
+
+
 While the **$$** menu is still supported, when new settings are added, they will only be viewed and set through the new **$SettingName=xxx** format.
 
 ## The Settings and what they mean
