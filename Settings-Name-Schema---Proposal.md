@@ -1,5 +1,7 @@
 The new setting framework is looking good but we probably need a systematic framework for setting names.
 
+_Note that this proposal requires very little change to the code that uses the settings; it primarily affects the new names that are presented to the user.  The only code change involves the motor-specific settings like stallguard, which are presented via a motor_settings[] array instead of an axis_settings[] array.  The settings that are legitimately axis-dependent remain unchanged_
+
 WebUI 3.0 is moving toward a grouping of its parameters based on categories like HTTP, Telnet, and so on.
 
 That suggests a hierarchical name structure.  If we follow that idea to its logical conclusion, we can structure the settings name space in a nice way.
