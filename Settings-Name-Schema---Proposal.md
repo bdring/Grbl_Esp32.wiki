@@ -29,7 +29,7 @@ _This schema interacts nicely with partial-match settings display.  You can use 
 |RpmMin|GCode/MinS|
 |RpmMax|GCode/MaxS|
 |SpindleType|Spindle/Type|
-|SpindleMaxPWM|Spindle/PWM/Max]
+|SpindleMaxPWM|Spindle/PWM/Max|
 |SpindleMinPWM|Spindle/PWM/Min|
 |SpindleOffPWM|Spindle/PWM/Off|
 |SpindlePWMFreq|Spindle/PWM/Frequency|
