@@ -1,27 +1,31 @@
 There are quite a few versions of ESP32 devices and the nomenclature can be confusing.  This page documents what I have discovered by reading various Espressif documents.
 
-In the following I will refer to "boards", "devkits", and "modules".  From smallest to largest, we have:
+In the following I will refer to "chips", "modules", "devkits", and "boards".  From smallest to largest, we have:
 
-"Module" is a metal-encased ESP32 thing, approximately 1" x 0.7", with surface-mount solder pins along 3 sides and an antenna - either a built-in PCB antenna or an "IPEX" connector for an external antenna.  Inside the metal case there is an ESP32 CPU "system on chip" and an SPI FLASH chip that is used for program storage.  Modules are made by Espressif Systems.  You cannot use a module directly unless you build your own PCB and have surface-mount assembly capability.
+"Chip" - or System on Chip or SoC - is the smallest package that contains an ESP32 CPU.  The package ranges in size from 5x5 mm to 7x7 mm.  It has the CPU, peripheral controllers, some RAM and ROM, and maybe - but not usually - some on-chip FLASH.  It costs about $US1.  You will rarely see one of these directly because they are usually inside a module with a metal can.  OEMs can use these directly, but most people use the module version that contains additional useful circuitry and is easier to work with.  Here is what a chip looks like:
+
+![ESP32 Chip](https://www.espressif.com/sites/default/files/chips/ESP32-D0WD-s.png)
+
+"Module" is a metal-encased ESP32 thing, approximately 1" x 0.7", with surface-mount solder pins along 3 sides and an antenna - either a built-in PCB antenna or an "IPEX" connector for an external antenna.  Inside the metal case there is an ESP32 CPU "system on chip" and an SPI FLASH chip that is used for program storage.  Modules are made by Espressif Systems.  They cost about $US4.  You cannot use a module directly unless you build your own PCB and have surface-mount assembly capability.  Here are pictures of modules with different antenna options:
 
 ![ESP32 Module with PCB Antenna](https://www.espressif.com/sites/default/files/modules/ESP32-WROOM-32E%20RE_1.png)
 ![ESP32 Module with External Antenna](https://www.espressif.com/sites/default/files/modules/ESP32-WROOM-32UE%20RE_1.png)
 
-"Devkit" means a small PCB, approximately 2" x 1", that carries an ESP32 module.  It has header pins along two sides so it can plug into header sockets.  It has a 5V to 3.3V voltage regulator to power the ESP32 module and a USB-serial converter with a micro-USB connector, so you can plug it into a USB port on a computer.  Various different companies make devkits.
+"Devkit" means a small PCB, approximately 2" x 1", that carries an ESP32 module.  It has header pins along two sides so it can plug into header sockets.  It has a 5V to 3.3V voltage regulator to power the ESP32 module and a USB-serial converter with a micro-USB connector, so you can plug it into a USB port on a computer.  Various different companies make devkits, ranging in cost from around $US8 to $US20.  This is a devkit from Espressif Systems:
 
 ![ESP32-DevKitC](https://www.espressif.com/sites/default/files/dev-board/ESP32-DevKitC-32D-F_01-2.png)
 
-"Board" means the PCB that interfaces to the outside world; it has stepper driver sockets or connections to external steppers, a voltage regulator to drop motor voltage (typically 12-24V) down to 5V, and various connectors for things like limit switches and spindles.  Bart sells a [variety of such boards on Tindie](https://www.tindie.com/stores/33366583/).
+"Board" means the PCB that interfaces to the outside world; it has stepper driver sockets or connections to external steppers, a voltage regulator to drop motor voltage (typically 12-24V) down to 5V, and various connectors for things like limit switches and spindles.  There are some board designs on the internet.  Bart sells a [variety of nicely-designed, well-supported boards on Tindie](https://www.tindie.com/stores/33366583/), such as this one:
 
 ![A typical board](https://cdn.tindiemedia.com/images/resize/WQaUr-ypR509d5SAu81SzXacOu0=/p/622x415/smart/i/05128/products/2018-10-07T20%3A50%3A44.596Z-20181007_153758.jpg)
 
 ## Which DevKit?
 
-There are quite a few different devkits from different companies, such as "Adafruit Huzzah", "Sparkfun Thing", "Lilygo TTGO", "D1 Mini ESP32", "Geekworm EasyKit", and others.  Unfortunately they are not all compatible.  They have different widths and different numbers of pins.
+There are quite a few different devkits from different companies, such as "Adafruit Huzzah", "Sparkfun Thing", "Lilygo TTGO", "D1 Mini ESP32", "Geekworm EasyKit", "Nodemcu-S32", and others.  Unfortunately they are not all compatible.  They have different widths and different numbers of pins.  I have even seen EBay listings for low-priced (about $4) "NodeMCU ESP32" devices that, based on the pictures, actually have ESP8266 (a much less powerful chip) instead of ESP32.
 
-Bart's boards are laid out with parallel rows of socket pins so they can accept widths (between the pin rows) of 1", 1.1", and in some cases 1.2".  The number of pins must be 40, i.e. 2 rows of 20 pins.
+Bart's boards are laid out with parallel rows of socket pins so they can accept devkit widths (between the pin rows) of 1", 1.1", and in some cases 1.2".  The number of pins must be 40, i.e. 2 rows of 20 pins.
 
-If you have an existing devkit with 40 pins and a width that is compatible with the board you want to use, you can use it.  If you are going to buy a new devkit, it is best to get an Espressif DevKitC.  They are of good quality, readily available from reputable distributors (e.g. Mouser, DigiKey), known to work with Bart's boards, and reasonably priced - currently $US10 from DigiKey.  The Espressif ESP32 DevKitC is available with different modules, as described below.
+If you have an existing ESP32 devkit with 40 pins and a width that is compatible with the board you want to use, yit will probably work.  If you are going to buy a new devkit, it is best to get an Espressif DevKitC so you know what you are getting.  They are of good quality, readily available from reputable distributors (e.g. Mouser, DigiKey), known to work with Bart's boards, and reasonably priced - currently $US10 from DigiKey.  The Espressif ESP32 DevKitC is available with different modules, as described below.
 
 ## Which Module?
 
