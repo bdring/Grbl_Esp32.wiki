@@ -21,7 +21,7 @@ There are quite a few different devkits from different companies, such as "Adafr
 
 Bart's boards are laid out with parallel rows of socket pins so they can accept widths (between the pin rows) of 1", 1.1", and in some cases 1.2".  The number of pins must be 40, i.e. 2 rows of 20 pins.
 
-If you have an existing devkit with 40 pins and a width that is compatible with the board you want to use, you can use it.  If you are going to buy a new devkit, it is best to get an Espressif DevKitC.  They are of good quality, readily available from reputable distributors (e.g. Mouser, DigiKey), known to work with Bart's boards, and reasonably priced - currently $US11.  The Espressif ESP32 DevKitC is available with different modules, as described below.
+If you have an existing devkit with 40 pins and a width that is compatible with the board you want to use, you can use it.  If you are going to buy a new devkit, it is best to get an Espressif DevKitC.  They are of good quality, readily available from reputable distributors (e.g. Mouser, DigiKey), known to work with Bart's boards, and reasonably priced - currently $US10 from DigiKey.  The Espressif ESP32 DevKitC is available with different modules, as described below.
 
 ## Which Module?
 
@@ -52,19 +52,19 @@ Ones that are not recommended:
 
 ### ESP32 CPU Chip Name Schema (Informational)
 
-You can skip this because all the important information is above.
+You can skip this because all the important information is above.  The reason this information is included is because it can be difficult to discover the difference between different devkits on ordering pages.  The listed specs for the different devkits all look pretty much the same.  Sometimes the only difference that is listed is an obscure reference to the chip inside the module.
 
 Espressif Systems makes [bunch of different CPU chips](https://www.espressif.com/en/products/socs) in addition to the ones that are commonly found inside the modules.
 
 The "D0WD" designation for ESP32 CPU chip variants is interpreted as follows:
 
-The initial "D" means "dual core", so a single core variant would be "S0WD".
+The initial "D" means "dual core"; the single core variant is "S0WD".
 
-The "0" is the amount of on-chip FLASH - and I really mean "on the CPU Chip", as opposed to the usual situation where the FLASH is an SPI FLASH chip that is outside the CPU chip itself, but inside the metal-canned module.  There is a "D2WD" variant of the CPU Chip that has 2 MB of FLASH right on the chip.  There is also a "U4WDH" with a single core ("u" for uniprocessor maybe? Why not S?) and 4 MB of on-chip flash.
+The "0" is the amount of on-chip FLASH - and I really mean "on the CPU Chip", as opposed to the usual situation where the FLASH is an SPI FLASH chip that is outside the CPU chip itself, but inside the metal-canned module.  There is a "D2WD" chip variant that has 2 MB of FLASH right on the chip - but there is no module with this chip.  There is also a "U4WDH" with a single core (U for uniprocessor maybe? Why not S?) and 4 MB of on-chip flash.
 
 The "WD" refers, I think, to the package which is a 5mm x 5mm QFN.  There is an alternate package "WDQ6" which is 6mm x 6mm QFN.
 
 Anything with a "-V3" suffix has the "ECO V3" bug fixes mentioned above.
 
-Finally, completely separate from "D0WD" style nomenclature, there is the ESP32-PICO-V3, which has 2 cores, 4 MB of on-chip flash, in a 7mm x 7mm LGA package.  There is a special devkit for this, in a narrower form factor - looks to be 0.7" between rows.
+Finally, completely separate from "D0WD" style nomenclature, there is the ESP32-PICO-V3, which has 2 cores, 4 MB of on-chip flash, in a 7mm x 7mm LGA package.  There is a special devkit for this, in a narrower "breadboard friendly" form factor - looks to be 0.7" between rows.
 
