@@ -11,6 +11,8 @@ These are development boards users have used.
 * NodeMCU-32S
 * DOIT ESP32 DEVKIT 
 
+There are a lot of different devkit versions. Some are suitable for Grbl_Esp32; others aren't. Read [ESP32 DevKit Versions](https://github.com/bdring/Grbl_Esp32/wiki/ESP32-DevKit-Versions) for guidance.
+
 ***
 ## Grbl_ESP32 Development Board (open source)
 
