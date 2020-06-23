@@ -1,0 +1,58 @@
+# StallGuard Setup and Tuning
+
+(Currently in the Devt branch only)
+
+## Overview
+
+Trinamic drivers have 2 basic modes. **SteathChop** is the super quiet mode and **CoolStep** is a mode where the driver can dynamically increase the current when the motor is under load. Since **CoolStep** can determine the load, in many cases it can sense when the motor is about stall or has already stalled.
+
+It does this by measuring the efficiency of the motor. When the efficiency falls to a certain point, the driver will indicate a stall. Since there are many sources of inefficiency, like wiring and motor design, the driver allows you to set the level where the stall is indicated.
+
+The method does not work at very low and very high speeds.  You must test your system to determine a good speed to for stall detection to avoid missed stalls or false indications.
+
+**Is StallGuard right for you?** At best it is accurate to about 1-2 full steps. Most basic switches will be more accurate. The accuracy may be fine for X and Y on a 3D printer or pen plotter, but probably not for a router or laser engraver. Due to it not working well at low and and high speeds, it is not recommended for use with hard limits (full time limit detection).
+
+## Setup
+
+Grbl_ESP32 will setup the drivers to send the stall signal to the **Diag1** pin on the drivers. You must make a connection from that pin to the limit switch input. Remove any physical switches on that circuit to prevent short circuiting the drivers circuit.
+
+The drivers must be in **StallGuard** mode during homing. Make sure you have  this in your machine definition.
+
+`#define TRINAMIC_HOMING_MODE        TRINAMIC_HOMING_STALLGUARD` 
+
+## Testing and Tuning
+
+Turn on the display of StallGuard data with **$StallGuardDebugMask=X**. This will cause StallGuard data to be output to the USB/Serial port. The data will look like this. These are 4 readings directly before a stall was detected.
+
+```
+[MSG:X Stallguard 0   SG_Val: 0168   Rate: 00352 mm/min SG_Setting:5]
+[MSG:X Stallguard 0   SG_Val: 0087   Rate: 00400 mm/min SG_Setting:5]
+[MSG:X Stallguard 0   SG_Val: 0072   Rate: 00400 mm/min SG_Setting:5]
+[MSG:X Stallguard 1   SG_Val: 0000   Rate: 00400 mm/min SG_Setting:5]
+```
+
+This is what the values mean...
+
+- **X** This is the axis being displayed
+- **Stallguard 0** This shows whether a stall has been detected. 1=stall detected.
+- **SG_Val: 0168** This is the current value of the Stallguard sensor. You want to get this to 0000
+- **Rate: 400** This is the current step rate Grbl_ESP32 is producing. This should be close to your **$HomingSeek** value, but will rise and lower due to acceleration and deceleration
+- **SG_Setting:5 **This is the current **$xStallGuard** setting.
+
+Set the **$HomingSeek** to a mid range value like 400mm/min.
+
+Set the **$StallGuardTuning** to a typical value of 10.
+
+Home using **$HX**. Add a load to the motor close to stalling it. Watch the values.
+
+You want the value to drop to 0 and the SG to change from 0 to 1.
+
+Try different speeds and **$xStallGuard** values.
+
+Lower values = **$xStallGuard**  lower make it more sensitive.
+
+Try adjusting **$xStallGuard** up and down until you get a the best sensitivity without false triggers. Record your result. 
+
+Try different **$HomingSeek** values with the same process.
+
+Use the best combination of values you find.
