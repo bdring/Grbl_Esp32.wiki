@@ -19,6 +19,11 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Settings (testing) A complete rewrite for settings that allow for many more settings and intuitive text names.
  - Motor Classes (testing) This will allow a vast variety of motors to be supported without impact on the core code.
  - I/O expansion support (testing). This will allow expander ships to allow much more I/O.  
+
+## New settings (remove from config.h)
+ - #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED
+ - #define INVERT_SPINDLE_ENABLE_PIN
+
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
 
