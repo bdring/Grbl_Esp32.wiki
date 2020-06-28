@@ -14,13 +14,8 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Add M67 command to control analog (PWM) output to user defined pins
  - Add option to turn off spindle enable in laser mode. This can be used to have a laser and spindle on the same machine.
  - Support more trinamic driver types (UART).
- - Support for analog spindle control (0-10V, etc) via DAC pins.
  - Backlash compensation
- - Settings (testing) A complete rewrite for settings that allow for many more settings and intuitive text names.
- - Motor Classes (testing) This will allow a vast variety of motors to be supported without impact on the core code.
- - I/O expansion support (testing). This will allow expander ships to allow much more I/O.  
-
-## New settings (remove from config.h)
+## Suggested new settings to add(remove from config.h)
  - #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED
  - #define INVERT_SPINDLE_ENABLE_PIN
 
@@ -39,6 +34,10 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Spindle synchronization
 
 ## Recently Completed
+- I2S Shift Register support to add additional output pins 
+- Motor Classes. This will allow a vast variety of motors to be supported without impact on the core code.
+- Complete rewrite of $ settings. $S shows new format.
+- Use DAC for spindles with analog voltage (typically 0-5v and 0-10V)
 - Spindle Class: Spindles are now an object oriented feature in the firmware. You can easily change between (7) types. New spindle types are very easy to add.
 - Daisy Chained SPI can now be ganged and squared.
 - Added M56 parking feature control
