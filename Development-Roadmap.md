@@ -35,6 +35,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Spindle synchronization
 
 ## Recently Completed
+- Microstep pin control
 - Individual axis enable/disable signals
 - I2S Shift Register support to add additional output pins 
 - Motor Classes. This will allow a vast variety of motors to be supported without impact on the core code.
