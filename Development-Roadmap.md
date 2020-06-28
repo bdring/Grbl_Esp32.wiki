@@ -18,6 +18,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
 ## Suggested new settings to add(remove from config.h)
  - #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED
  - #define INVERT_SPINDLE_ENABLE_PIN
+- Individual Axis Disable
 
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
@@ -34,6 +35,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Spindle synchronization
 
 ## Recently Completed
+- Individual axis enable/disable signals
 - I2S Shift Register support to add additional output pins 
 - Motor Classes. This will allow a vast variety of motors to be supported without impact on the core code.
 - Complete rewrite of $ settings. $S shows new format.
