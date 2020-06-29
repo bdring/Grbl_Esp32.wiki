@@ -18,7 +18,7 @@ Use these settings
 
 **Note:** Even if you are compiling a branch, it is best to copy the libraries from the master branch. The master branch is updated frequently to track changes in the latest Espressif Arduino Core.
 
-**TMCStepper library**: If you are using a cpu map with `#define USE_TRINAMIC`, you will need to add the [TMCStepper](https://github.com/teemuatlut/TMCStepper) library to the Arduino IDE. Do this with the following menu clicks **sketch...include libraries...manage libraries**. Then search for TMCStepper and add the library. 
+**TMCStepper library**: Add the [TMCStepper](https://github.com/teemuatlut/TMCStepper) library to the Arduino IDE. Do this with the following menu clicks **sketch...include libraries...manage libraries**. Then search for TMCStepper and add the library. You need it even if you are not using Trinamic stepper drivers.
 
 ### Customize (Important!!)
 
