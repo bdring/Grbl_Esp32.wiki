@@ -4,9 +4,10 @@
 
 ## Overview
 
-Trinamic drivers have 2 basic modes. **SteathChop** is the super quiet mode and **CoolStep** is a mode where the driver can dynamically increase the current when the motor is under load. Since **CoolStep** can determine the load, in many cases it can sense when the motor is about stall or has already stalled.
+Trinamic drivers have 2 basic modes. **SteathChop** is the super quiet mode and **CoolStep** is a mode where the driver can dynamically increase the current when the motor is under load. Since **CoolStep** can determine the load, in many cases it can sense when the motor is about stall or has already stalled. For further reading, Trinamic has an [app note about StallGuard](https://www.trinamic.com/fileadmin/assets/Support/Appnotes/AN002-stallGuard2.pdf).
 
-It does this by measuring the efficiency of the motor. When the efficiency falls to a certain point, the driver will indicate a stall. Since there are many sources of inefficiency, like wiring and motor design, the driver allows you to set the level where the stall is indicated.
+
+It does this by measuring the ratio of energy sent to the motor and energy returned. As the load on a motor increases, less energy is returned. When the returned energy falls to a certain point, the driver will indicate a stall. Since there are many sources of power loss, like wiring and motor design, the driver allows you to set the level where the stall is indicated.
 
 The method does not work at very low and very high speeds.  You must test your system to determine a good speed to for stall detection to avoid missed stalls or false indications.
 
@@ -37,7 +38,7 @@ This is what the values mean...
 - **Stallguard 0** This shows whether a stall has been detected. 1=stall detected.
 - **SG_Val: 0168** This is the current value of the Stallguard sensor. You want to get this to 0000
 - **Rate: 400** This is the current step rate Grbl_ESP32 is producing. This should be close to your **$HomingSeek** value, but will rise and lower due to acceleration and deceleration
-- **SG_Setting:5 **This is the current **$xStallGuard** setting.
+- **SG_Setting:5** This is the current **$xStallGuard** setting.
 
 Set the **$HomingSeek** to a mid range value like 400mm/min.
 
