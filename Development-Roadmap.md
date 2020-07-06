@@ -33,6 +33,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
 ## --Not on near term roadmap now--
  - Wired Ethernet:
  - Spindle synchronization
+ - Automatic Torch Height Control
 
 ## Recently Completed
 - Microstep pin control
