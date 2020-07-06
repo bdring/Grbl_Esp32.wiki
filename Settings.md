@@ -2,7 +2,9 @@
 
 Settings are options that affect the behavior of Grbl_Esp32.  They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles.  An example setting is "X steps per mm". Commands are actions that happen immediately, without affecting long-term behavior.  An example command is "start a homing cycle".
 
-### Without Values
+When you enter a line of text to Grbl_Esp32, if the line does not start with either $ or [, the line is handled by the GCode interpreter.  Otherwise the line is treated as a command or setting.
+
+### Commands and Settings without Values
 
 **$_name_**
 
@@ -24,7 +26,7 @@ $Z/Microsteps=16
 
 Sometimes you want to display some settings values but the partial name conflicts with a command name.  For example, **$X** is a command, so if you wanted to display every setting that contains "X" in the name, **$X** would execute the command instead of displaying the settings.  You can work around that by preceding the partial name with "*" - so $*x displays all settings whose names contain the letter X.  Alternatively, you could use a longer partial name, like **$x/**
 
-### With Values
+### Commands and Settings with Values
 
 **$_name_=_value_**
 
@@ -38,35 +40,47 @@ For backwards compatibility, instead of **$_name_** or **$_name_=_value_**, you 
 
 ## Commands
 
-| Name | Old Name | Value |Action|
-| -----|----------|-------|------|
-|$|$||Show brief help line|
-|$$|$$||Show list of GRBL numbered settings and their current values|
-|$+|$+||Show list of extended numbered settings and their current values.  Extended settings include those in classic GRBL plus numbered settings that were introduced by Grbl_ESP32 prior to the new settings framework|
-|$S|||Show list of all settings by textual name and their current values|
-|$L|||Show the correspondence between numbered settings and textual names|
-|$E||number|Show the error numbers and their descriptions.  If a value is provided, for example $e=5, show the description of only that error number.|
-|$J|$J|jogspec|Perform a jog operation. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands) and [Grbl Jog Specification](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging) |
-|$#|$#||Show the GCode parameters such as work offsets. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)
-|$G|$G||Show the GCode parser state. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)
-|$C|$C||Toggle GCode checking mode.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)| 
-|$X|$X||Disable the GRBL Alarm Lock.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|$NVX|||Erase non-volatile storage, returning all settings to the default values that were established when the firmware was compiled.|
-|$V|$V||Show non-volatile storage statistics - Used entries, free entries, and total entries|
-|$H|$H||Home all axes See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|$HX|||Home the X axis|
-|$HY|||Home the Y axis|
-|$HZ|||Home the Z axis|
-|$HA|||Home the A axis|
-|$HB|||Home the B axis|
-|$HC|||Home the C axis|
-|$SLP|$SLP||Enter sleep mode. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|$I||||
-|$N||||
-|$RST||subcommand|$/settings, #/gcode, */all, @/wifi|
+|Long Name|Short Name|Old Name|Value|Action|
+| -----|----------|-------|------|-----|
+|Help|$|$||Show brief help line|
+|GrblSettings/List|$$|$$||Show list of GRBL numbered settings and their current values|
+|ExtendedSettings/List|$+|$+||Show list of extended numbered settings and their current values.  Extended settings include those in classic GRBL plus numbered settings that were introduced by Grbl_ESP32 prior to the new settings framework|
+|Settings/List|$S|||Show list of all settings by textual name and their current values|
+|GrblNames/List|$L|||Show the correspondence between numbered settings and textual names|
+|ErrorCodes/List|$E||number|Show the error numbers and their descriptions.  If a value is provided, for example $e=5, show the description of only that error number.|
+|Jog|$J|$J|jogspec|Perform a jog operation. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands) and [Grbl Jog Specification](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging) |
+|GCode/Offsets|$#|$#||Show the GCode parameters such as work offsets. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|GCode/Modes|$G|$G||Show the GCode parser state. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|GCode/Check|$C|$C||Toggle GCode checking mode.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)| 
+|Alarm/Disable|$X|$X||Disable the GRBL Alarm Lock.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|Settings/Erase|$NVX|||Erase non-volatile storage, returning all settings to the default values that were established when the firmware was compiled.|
+|Settings/Stats|$V|$V||Show non-volatile storage statistics - Used entries, free entries, and total entries|
+|Home|$H|$H||Home all axes See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|Home/X|$HX|||Home the X axis|
+|Home/Y|$HY|||Home the Y axis|
+|Home/Z|$HZ|||Home the Z axis|
+|Home/A|$HA|||Home the A axis|
+|Home/B|$HB|||Home the B axis|
+|Home/C|$HC|||Home the C axis|
+|System/Sleep|$SLP|$SLP||Enter sleep mode. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|Build/Info|$I|||Display build information|
+|GCode/StartupLines|$N|||Display all GCode startup lines. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|Settings/Restore|$RST||subcommand|Restore saved information.  If subcommand is "$" or "settings", resets the named settings to their default values.  If subscommand is "#" or "gcode", resets the saved GCode offsets to zero.  If subcommand is "@" or "wifi", resets the WiFi/WebUI-related settings to their default values.  If subcommand is "*" or "all", resets everything previously mentioned.|
 
+### Web Commands
 
+TBS
 
+### Settings
+
+TBS
+
+### Authentication
+
+If authentication is enabled at compile time, some of the settings cannot be displayed without at least the "user level" password, and cannot be set without the "admin level" password.  To supply that password, include "pwd=<password>" at the end of the command line.  For example
+```
+$Sta/SSID=MySSID pwd=admin
+```
 ## Motivation for the New Settings
 
 In classic Grbl, settings had numerical names and values, for example $3=6 mean "invert the directions of the Y and Z axes".  Grbl_Esp32 now has an improved settings mechanism with these advantages:
@@ -82,9 +96,11 @@ In classic Grbl, settings had numerical names and values, for example $3=6 mean 
 * Classic Grbl has some "commands", for example $H, that have similar syntax as settings, but instead of storing persistent values, they perform some immediate action.  Those commands are integrated into the new scheme and additional ones are provided.
 * The code that manages settings and commands was rewritten from the ground up, using object-oriented techniques, so that it is much easier to maintain and to add new settings and commands.
 
-Syntax Details
+## Syntax Details
 
 * Any line that begins with $ or [ is interpreted as a setting or command.  Lines that do not begin with $ or [ are passed to the GCode interpreter.
 * Settings/commands are case-insensitive, except that string values can be case-sensitive for things like passwords.
 * If a setting/command line ends with "pwd=xxxxx", that is removed from the line and "xxxxx" is used as the password for authentication purposes.  If the "pwd" is preceded by a space, that space is removed too.
-* 
+* TBS
+
+
