@@ -1,6 +1,6 @@
 ## Getting Started
 
-Settings are options that affect the behavior of Grbl_Esp32.  They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles.  An example setting is "X steps per mm". Commands are actions that happen immediately, without affecting long-term behavior.  An example command is "start a homing cycle".
+Settings are options that affect the behavior of Grbl_Esp32.  They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles.  An example setting is "X steps per mm". Commands are actions that happen immediately, without affecting long-term behavior.  An example command is "start a homing cycle".  You can get a list of settings by typing **$settings/list** - or just **$s** - in a Grbl serial console.  You can get a list of commands with either **$commands/list** or **$cmd** .  The list that is displayed can depend on the build options.  For example, the number of axes that are configured in the build affects the presence of certain axis settings.
 
 When you enter a line of text to Grbl_Esp32, if the line does not start with either $ or [, the line is handled by the GCode interpreter.  Otherwise the line is treated as a command or setting.
 
@@ -38,7 +38,7 @@ If _name_ is a setting, that setting is changed to that _value_ (after checking 
 
 For backwards compatibility, instead of **$_name_** or **$_name_=_value_**, you can write **[_name_]** or **[_name_]_value_** .  Prior to the introduction of the new settings mechanism, **[_name_]** was used only for ESP3D_WebUI settings like **[ESP105]** ; now any setting or command name, whether textual, numerical, or ESPnnn, can be used with either **$_name_** or **[_name_]**.  **$_name_** is preferred; **[_name_]** is provided only for compatibility.
 
-## Commands
+## Grbl Commands
 
 |Long Name|Short Name|Old Name|Value|Action|
 | -----|----------|-------|------|-----|
@@ -67,11 +67,41 @@ For backwards compatibility, instead of **$_name_** or **$_name_=_value_**, you 
 |GCode/StartupLines|$N|||Display all GCode startup lines. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
 |Settings/Restore|$RST||subcommand|Restore saved information.  If subcommand is "$" or "settings", resets the named settings to their default values.  If subscommand is "#" or "gcode", resets the saved GCode offsets to zero.  If subcommand is "@" or "wifi", resets the WiFi/WebUI-related settings to their default values.  If subcommand is "*" or "all", resets everything previously mentioned.|
 
-### Web Commands
+### Grbl Settings
 
 TBS
 
-### Settings
+
+### WebUI Commands
+
+|Full Name|Old Name|Auth|Value|Description|
+|-|-|-|-|-|
+|WebUI/Help|ESP|||Show a WebUI help message|
+|WebUI/Help|ESP0|||Show a WebUI help message|
+|WebUI/List|ESP400|User||List all of the ESPxxx commands|
+|WebUI/Set|ESP401|Admin|params|Set a setting according to the value string P=fullname T=type V=value .  This is used by the WebUI internal code and is not intended for direct user user, as there are easier ways for users to do it.|
+|WebUI/SetUserPassword|ESP555|Admin|password|Set the administrator password|
+|System/Stats|ESP420|User||Show an extensive list of system information|
+|System/Control|ESP444|Admin|RESTART|Restart the Grbl controller.  Requires value = RESTART|
+|Firmware/Info|ESP800|||Show firmware information|
+|Sta/Setup|ESP103|Admin|params|Setup the WiFi station parameters on one line. The value is a string like IP=ipaddress MSK=netmask GW=gateway . You can also set these with individual settings.|
+|System/IP|ESP111|||Show the system's IP address|
+|WiFi/ListAPs|ESP410|User||List the WiFi access points that are reachable.|
+|Radio/State|ESP115|Admin|state|Set the radio state.  Value is STA for WiFi station mode, AP for WiFi Access Point mode, BT for Bluetooth, or OFF|
+|SD/Status|ESP200|User||Show the SD card insertion status.| 
+|SD/List|ESP210|User||List files on the SD card.|
+|SD/Delete|ESP215|User|path|Delete a file or directory from the SD card.  Value is the file or directory pathname.|
+|SD/Run|ESP220|User|path|Run a GCode program from the SD card.  Value is the file pathname.|
+|Notification/Send|ESP600|User|message|Send the value "message" as a notification.|
+|Notification/Setup|ESP610|Admin|params|Setup notifications.  The value is a string like TYPE=NONE|PUSHOVER|EMAIL|LINE T1=token1 T2=token2 TS=settings , which sets all the notification parameters in one line.  You can also set individual notification parameters with settings.|
+|LocalFS/ListJSON||User|path|List files in local filesystem in JSON format.  If a value is supplied, lists only that subdirectory.  JSON format is designed so a computer program can easily interpret the data.|
+|LocalFS/List||User|path|List files in local filesystem.  If a value is supplied, lists only that subdirectory.|
+|LocalFS/Run|ESP700|User|path|Run a GCode program from the local filesystem.  Value is the file pathname.|
+|LocalFS/Format|ESP710|Admin|FORMAT|Reformat the local filesystem.  Requires value = FORMAT|
+|LocalFS/Size|ESP720|User||Show used space and free space in local filesystem|
+
+
+### WebUI Settings
 
 TBS
 
