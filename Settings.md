@@ -105,8 +105,94 @@ The "LocalFS" commands refer to a file system that is implemented in storage tha
 
 ### Grbl Settings
 
-TBS
+The allowable values for these settings depends on the Type.  For Int and Float settings, Min and Max are the minimum and maximum values.  For String settings, Min and Max constrain the length of the string.
 
+Flag settings can be either ON (alternatively 1) or OFF (alternatively 1).
+
+AxisMask settings can be expressed either as a numerical sum of bits, where 1 represents the X axis, 2 is Y, 4 is Z, 8 is A, 16 is B, and 32 is C, or as a list of axis letters.  For example axes X and Z can be expressed either as the number 5 (1 + 4) or as the string "XZ". The numerical form is provided for backwards compatibility, while the letter form is easier to remember and type.
+
+Enum settings have a specified set of allowable values, that can be expressed either as a small integer or a name.
+
+|Full Name|GRBL #|Type|Units|Default|Min|Max|
+|-|-|-|-|-|-|-|
+|Stepper/Pulse|0|Int|usec|3|3|1000|
+|Stepper/IdleTime|1|Int|msec|250|0|255|
+|Stepper/StepInvert|2|AxisMask||0|||
+|Stepper/DirInvert|3|AxisMask||0|||
+|Stepper/EnableInvert|4|Flag||OFF|||
+|Limits/Invert|5|Flag||ON|||
+|Probe/Invert|6|Flag||OFF|||
+|Report/Status|10|Int||1|0|2|
+|GCode/JunctionDeviation|11|Float||0.01|0|10|
+|GCode/ArcTolerance|12|Float||0.002|0|1|
+|Report/Inches|13|Flag||OFF|||
+|Limits/Soft|20|Flag||OFF|||
+|Limits/Hard|21|Flag||OFF|||
+|Homing/Enable|22|Flag||OFF|||
+|Homing/DirInvert|23|AxisMask||3 (XY)|
+|Homing/Feed|24|Float|mm/min|200|0|10000|
+|Homing/Seek|25|Float|mm/min|2000|0|10000|
+|Homing/Debounce|26|Float||250|0|10000|
+|Homing/Pulloff|27|Float||1|0|1000|
+|GCode/MaxS|30|Float|arbitrary|1000|0|100000|
+|GCode/MinS|31|Float|arbitrary|0|0|100000|
+|GCode/LaserMode|32|Flag||OFF|
+|GCode/Line1|N1|String|||0|255|
+|GCode/Line0|N0|String|||0|255|
+|Spindle/PWM/Frequency|33|Float|cycles/sec|5000|0|100000|
+|Spindle/PWM/Off|34|Float|percent|0|0|100|
+|Spindle/PWM/Min|35|Float|percent|0|0|100|
+|Spindle/PWM/Max|36|Float|percent|100|0|100|
+|Report/StallGuard||AxisMask||0|||
+|Spindle/Type||Enum||NONE||NONE or PWM or RELAY or LASER or DAC or HUANYANG or BESC|
+|X/StepsPerMm|100|Float|steps/mm|100|1|100000|
+|X/MaxRate|110|Float|mm/min|1000|1|100000|
+|X/Acceleration|120|Float|mm/sec^2|200|1|100000|
+|X/MaxTravel|130|Float|mm|300|1|100000|
+|X/Current/Run|140|Float|amperes|0.25|0|20|
+|X/Current/Hold|150|Float|amperes|0.125|0.05|20|
+|X/Microsteps|160|Int|microsteps/step|16|0|256|
+|X/StallGuard|170|Int|register value|16|-64|63|
+|Y/StepsPerMm|101|Float|steps/mm|100|1|100000|
+|Y/MaxRate|111|Float|mm/min|1000|1|100000|
+|Y/Acceleration|121|Float|mm/sec^2|200|1|100000|
+|Y/MaxTravel|131|Float|mm|300|1|100000|
+|Y/Current/Run|141|Float|amperes|0.25|0|20|
+|Y/Current/Hold|151|Float|amperes|0.125|0.05|20|
+|Y/Microsteps|161|Int|microsteps/step|16|0|256|
+|Y/StallGuard|171|Int|register value|16|-64|63|
+|Z/StepsPerMm|102|Float|steps/mm|100|1|100000|
+|Z/MaxRate|112|Float|mm/min|1000|1|100000|
+|Z/Acceleration|122|Float|mm/sec^2|200|1|100000|
+|Z/MaxTravel|132|Float|mm|300|1|100000|
+|Z/Current/Run|142|Float|amperes|0.25|0|20|
+|Z/Current/Hold|152|Float|amperes|0.125|0.05|20|
+|Z/Microsteps|162|Int|microsteps/step|16|0|256|
+|Z/StallGuard|172|Int|register value|16|-64|63|
+|A/StepsPerMm|103|Float|steps/mm|100|1|100000|
+|A/MaxRate|113|Float|mm/min|1000|1|100000|
+|A/Acceleration|123|Float|mm/sec^2|200|1|100000|
+|A/MaxTravel|133|Float|mm|300|1|100000|
+|A/Current/Run|143|Float|amperes|0.25|0|20|
+|A/Current/Hold|153|Float|amperes|0.125|0.05|20|
+|A/Microsteps|163|Int|microsteps/step|16|0|256|
+|A/StallGuard|173|Int|register value|16|-64|63|
+|B/StepsPerMm|104|Float|steps/mm|100|1|100000|
+|B/MaxRate|114|Float|mm/min|1000|1|100000|
+|B/Acceleration|124|Float|mm/sec^2|200|1|100000|
+|B/MaxTravel|134|Float|mm|300|1|100000|
+|B/Current/Run|144|Float|amperes|0.25|0|20|
+|B/Current/Hold|154|Float|amperes|0.125|0.05|20|
+|B/Microsteps|164|Int|microsteps/step|16|0|256|
+|B/StallGuard|174|Int|register value|16|-64|63|
+|C/StepsPerMm|105|Float|steps/mm|100|1|100000|
+|C/MaxRate|115|Float|mm/min|1000|1|100000|
+|C/Acceleration|125|Float|mm/sec^2|200|1|100000|
+|C/MaxTravel|135|Float|mm|300|1|100000|
+|C/Current/Run|145|Float|amperes|0.25|0|20|
+|C/Current/Hold|155|Float|amperes|0.125|0.05|20|
+|C/Microsteps|165|Int|microsteps/step|16|0|256|
+|C/StallGuard|175|Int|register value|16|-64|63|
 
 ### WebUI Settings
 
