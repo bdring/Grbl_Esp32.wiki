@@ -15,6 +15,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Add option to turn off spindle enable in laser mode. This can be used to have a laser and spindle on the same machine.
  - Support more trinamic driver types (UART).
  - Backlash compensation
+ - Microstep level control via MS pins for stepstick drivers
 ## Suggested new settings to add(remove from config.h)
  - #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED
  - #define INVERT_SPINDLE_ENABLE_PIN
