@@ -19,7 +19,7 @@
   - [Axis Squaring and Ganging](https://github.com/bdring/Grbl_Esp32/wiki/Motor-Ganging-and-Axis-Squaring)
 
 - ### Using
-
+  - [Settings](https://github.com/bdring/Grbl_Esp32/wiki/Settings)
   - [SD Card](https://github.com/bdring/Grbl_Esp32/wiki/Using-the-SD-Card)
   - [Bluetooth](https://github.com/bdring/Grbl_Esp32/wiki/Using-Bluetooth)
   - [Wifi](https://github.com/bdring/Grbl_Esp32/wiki/Setting-up-the-Wifi-Network)
