@@ -55,7 +55,6 @@ For backwards compatibility, instead of **$_name_** or **$_name_=_value_**, you 
 |GCode/Modes|$G|$G||Show the GCode parser state. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
 |GCode/Check|$C|$C||Toggle GCode checking mode.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)| 
 |Alarm/Disable|$X|$X||Disable the GRBL Alarm Lock.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|Settings/Erase|$NVX|||Erase non-volatile storage, returning all settings to the default values that were established when the firmware was compiled.|
 |Settings/Stats|$V|$V||Show non-volatile storage statistics - Used entries, free entries, and total entries|
 |Home|$H|$H||Home all axes See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
 |Home/X|$HX|||Home the X axis|
@@ -67,7 +66,8 @@ For backwards compatibility, instead of **$_name_** or **$_name_=_value_**, you 
 |System/Sleep|$SLP|$SLP||Enter sleep mode. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
 |Build/Info|$I|||Display build information|
 |GCode/StartupLines|$N|||Display all GCode startup lines. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|Settings/Restore|$RST||subcommand|Restore saved information.  If subcommand is "$" or "settings", resets the named settings to their default values.  If subscommand is "#" or "gcode", resets the saved GCode offsets to zero.  If subcommand is "@" or "wifi", resets the WiFi/WebUI-related settings to their default values.  If subcommand is "*" or "all", resets everything previously mentioned.|
+|Settings/Erase|$NVX|||Erase non-volatile storage, returning all settings to the default values that were established when the firmware was compiled.  If authentication is enabled, this requires admin privileges.|
+|Settings/Restore|$RST||subcommand|Restore saved information.  If subcommand is "$" or "settings", resets the named settings to their default values.  If subscommand is "#" or "gcode", resets the saved GCode offsets to zero.  If subcommand is "@" or "wifi", resets the WiFi/WebUI-related settings to their default values.  If subcommand is "*" or "all", resets everything previously mentioned.  If authentication is enabled, this requires admin privileges.|
 
 ### Extended Commands
 
@@ -109,7 +109,7 @@ The allowable values for these settings depends on the Type.  For Int and Float 
 
 Flag settings can be either ON (alternatively 1) or OFF (alternatively 1).
 
-AxisMask settings can be expressed either as a numerical sum of bits, where 1 represents the X axis, 2 is Y, 4 is Z, 8 is A, 16 is B, and 32 is C, or as a list of axis letters.  For example axes X and Z can be expressed either as the number 5 (1 + 4) or as the string "XZ". The numerical form is provided for backwards compatibility, while the letter form is easier to remember and type.
+AxisMask settings can be expressed either as a numerical sum of bits, where 1 represents the X axis, 2 is Y, 4 is Z, 8 is A, 16 is B, and 32 is C, or as a list of axis letters.  For example axes X and Z can be expressed either as the number 5 (1 + 4) or as the string **XZ**. The numerical form is provided for backwards compatibility, while the letter form is easier to remember and type.  If you want to clear an axis mask, you can do it either by writing $**_name_=0** or simply **$_name_=**  (with nothing after the equals sign).
 
 Enum settings have a specified set of allowable values, that can be expressed either as a small integer or a name.
 
@@ -232,10 +232,12 @@ Some of the settings groups below can be set _en masse_ on a single line with a 
 
 ### Authentication
 
-If authentication is enabled at compile time, some of the settings cannot be displayed without at least the "user level" password, and cannot be set without the "admin level" password.  To supply that password, include "pwd=<password>" at the end of the command line.  For example
+If authentication is enabled, some of the settings cannot be displayed without at least the "user level" password, and cannot be set without the "admin level" password.  When commands and settings are managed via WebUI, a login procedure sets the password so it need only be supplied once.  If authentication is on and you need to execute a protected command from a serial monitor, include "pwd=<password>" at the end of the command line - separated from the value with a space, if necessary.  For example
 ```
 $Sta/SSID=MySSID pwd=admin
 ```
+
+At present, to enable authentication you must uncomment `#define ENABLE_AUTHENTICATION `in config.h and recompile.
 
 ## Motivation for the New Settings Mechanism
 
@@ -246,18 +248,8 @@ In classic Grbl, settings had numerical names and values, for example $3=6 mean 
 * The classic Grbl numbered settings are retained for compatibility with existing GCode senders.  You can use either the old form or the new form to display and modify the numbered settings.
 * The storage format for settings is designed to be stable across firmware updates.  Previously, some kinds of firmware changes could invalidate the settings store, requiring you to reestablish your machine configuration.
 * The naming scheme for settings is hierarchical so that related settings are easily discerned, and so that it is relatively easy to come up with names for newly invented settings.
-* A goal of the new scheme is to allow many aspects of the system to be controlled by settings - aspects that use to require recompilation.  The objective is to provide a single firmware build that can be configured for a wide variety of machines simply by changing settings.
 * The ESP3D_WebUI settings, of the form [ESP400], are incorporated into the new scheme.  Those settings now have textual names in addition to the ESPnnn names.  For backwards compatibility, the [...] format for expressing settings is provided in addition to the $...= format.
 * There is an extended syntax for displaying and changing settings.  The new syntax has partial matching so you can look at related groups of settings with a single command.
 * Classic Grbl has some "commands", for example $H, that have similar syntax as settings, but instead of storing persistent values, they perform some immediate action.  Those commands are integrated into the new scheme and additional ones are provided.
-* The code that manages settings and commands was rewritten from the ground up, using object-oriented techniques, so that it is much easier to maintain and to add new settings and commands.
-* Newly-invented settings will have only textual names; they will not be assigned setting numbers or ESPnnn names.  Numeric names have little mnemonic value and managing a numeric namespace becomes very difficult over time. 
-
-## Syntax Details
-
-* Any line that begins with $ or [ is interpreted as a setting or command.  Lines that do not begin with $ or [ are passed to the GCode interpreter.
-* Settings/commands are case-insensitive, except that string values can be case-sensitive for things like passwords.
-* If a setting/command line ends with "pwd=xxxxx", that is removed from the line and "xxxxx" is used as the password for authentication purposes.  If the "pwd" is preceded by a space, that space is removed too.
-* TBS
-
-
+* A goal of the new scheme is to allow many aspects of the system to be controlled by settings - aspects that use to require recompilation.  The objective is to provide a single firmware build that can be configured for a wide variety of machines simply by changing settings.  To support that goal, the code that manages settings and commands was rewritten from the ground up, using object-oriented techniques, so that it is much easier to maintain and to add new settings and commands.
+* Newly-invented settings will have only textual names; they will not be assigned setting numbers or ESPnnn names.  Numeric names have little mnemonic value, while managing a numeric namespace becomes very difficult over time. 
