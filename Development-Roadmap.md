@@ -16,6 +16,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Support more trinamic driver types (UART).
  - Backlash compensation
  - Microstep level control via MS pins for stepstick drivers
+ - Allow multiple limit switches for an axis for use with flexible controllers
 ## Suggested new settings to add(remove from config.h)
  - #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED
  - #define INVERT_SPINDLE_ENABLE_PIN
@@ -35,6 +36,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Wired Ethernet:
  - Spindle synchronization
  - Automatic Torch Height Control
+ - Allow multiple spindles and coolant pins. (Examples: Dual machining/laser type machines and M7 turns on multiple relays) 
 
 ## Recently Completed
 - Microstep pin control
