@@ -107,7 +107,7 @@ The "LocalFS" commands refer to a file system that is implemented in storage tha
 
 ### Grbl Settings
 
-Many of the numbered settings below are present in classic Grbl as defined in [Grbl Configuration](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The new ones are the Spindle/ settings (33-36), the A, B, and C axis settings (1x3, 1x4, 1x5), and the additional settings for driver modules (1x3, 1x4, 1x5, and 1x6).
+Many of the numbered settings below are present in classic Grbl and their meanings are as defined [Grbl Configuration](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The new ones are the Spindle/ settings (33-36), the A, B, and C axis settings (1x3, 1x4, 1x5), and the additional settings for driver modules (1x3, 1x4, 1x5, and 1x6).  The meaning of new settings can usually be inferred from the name, type, and units.
 
 The allowable values for a setting depends on its Type.  For Int and Float settings, Min and Max are the minimum and maximum values.  For String settings, Min and Max constrain the length of the string.
 
