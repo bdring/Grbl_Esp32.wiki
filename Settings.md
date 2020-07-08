@@ -1,6 +1,6 @@
 ## Getting Started
 
-Settings are options that affect the behavior of Grbl_Esp32.  They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles.  An example setting is "X steps per mm". Commands are actions that happen immediately, without affecting long-term behavior.  An example command is "start a homing cycle".  You can get a list of settings by typing **$settings/list** - or just **$s** - in a Grbl serial console.  You can get a list of commands with either **$commands/list** or **$cmd** .  The list that is displayed can depend on the build options.  For example, the number of axes that are configured in the build affects the presence of certain axis settings.
+Settings are options that affect the behavior of Grbl_Esp32.  They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles.  An example setting is "X/StepsPerMm". Commands are actions that happen immediately, without affecting long-term behavior.  An example command is "start a homing cycle".  You can get a list of settings by typing **$settings/list** - or just **$s** - in a Grbl serial console.  You can get a list of commands with either **$commands/list** or **$cmd** .  The list that is displayed depends on the build options that were used when Grbl_Esp32 was compiled.  For example, the number of axes that are configured in the build affects the presence of certain axis settings.
 
 When you enter a line of text to Grbl_Esp32, if the line does not start with either $ or [, the line is handled by the GCode interpreter.  Otherwise the line is treated as a command or setting.
 
@@ -42,11 +42,13 @@ For backwards compatibility, instead of **$_name_** or **$_name_=_value_**, you 
 
 ## Grbl Commands
 
-|Long Name|Short Name|Old Name|Value|Action|
+If there is an entry in the "Grbl Name" column, the command exists in "classic Grbl"; otherwise the command is specific to Grbl_Esp32.
+
+|Long Name|Short Name|Grbl Name|Value|Action|
 | -----|----------|-------|------|-----|
 |Help|$|$||Show brief help line|
 |GrblSettings/List|$$|$$||Show list of GRBL numbered settings and their current values|
-|ExtendedSettings/List|$+|$+||Show list of extended numbered settings and their current values.  Extended settings include those in classic GRBL plus numbered settings that were introduced by Grbl_ESP32 prior to the new settings framework|
+|ExtendedSettings/List|$+|||Show list of extended numbered settings and their current values.  Extended settings include those in classic GRBL plus numbered settings that were introduced by Grbl_ESP32 prior to the new settings framework|
 |Settings/List|$S|||Show list of all settings by textual name and their current values|
 |GrblNames/List|$L|||Show the correspondence between numbered settings and textual names|
 |ErrorCodes/List|$E||number|Show the error numbers and their descriptions.  If a value is provided, for example $e=5, show the description of only that error number.|
@@ -105,7 +107,9 @@ The "LocalFS" commands refer to a file system that is implemented in storage tha
 
 ### Grbl Settings
 
-The allowable values for these settings depends on the Type.  For Int and Float settings, Min and Max are the minimum and maximum values.  For String settings, Min and Max constrain the length of the string.
+Many of the numbered settings below are present in classic Grbl as defined in [Grbl Configuration](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration). The new ones are the Spindle/ settings (33-36), the A, B, and C axis settings (1x3, 1x4, 1x5), and the additional settings for driver modules (1x3, 1x4, 1x5, and 1x6).
+
+The allowable values for a setting depends on its Type.  For Int and Float settings, Min and Max are the minimum and maximum values.  For String settings, Min and Max constrain the length of the string.
 
 Flag settings can be either ON (alternatively 1) or OFF (alternatively 1).
 
