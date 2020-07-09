@@ -47,29 +47,29 @@ If there is an entry in the "Grbl Name" column, the command exists in "classic G
 |Long Name|Short Name|Grbl Name|Value|Action|
 | -----|----------|-------|------|-----|
 |Help|$|$||Show brief help line|
-|GrblSettings/List|$$|$$||Show list of GRBL numbered settings and their current values|
+|GrblSettings/List|$$|$$||[Show list of GRBL numbered settings and their current values](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#and-xval---view-and-write-grbl-settings) |
 |ExtendedSettings/List|$+|||Show list of extended numbered settings and their current values.  Extended settings include those in classic GRBL plus numbered settings that were introduced by Grbl_ESP32 prior to the new settings framework|
 |Settings/List|$S|||Show list of all settings by textual name and their current values|
 |GrblNames/List|$L|||Show the correspondence between numbered settings and textual names|
 |ErrorCodes/List|$E||number|Show the error numbers and their descriptions.  If a value is provided, for example $e=5, show the description of only that error number.|
-|Jog|$J|$J|jogspec|Perform a jog operation. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands) and [Grbl Jog Specification](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging) |
-|GCode/Offsets|$#|$#||Show the GCode parameters such as work offsets. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|GCode/Modes|$G|$G||Show the GCode parser state. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|GCode/Check|$C|$C||Toggle GCode checking mode.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)| 
-|Alarm/Disable|$X|$X||Disable the GRBL Alarm Lock.  See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
-|Settings/Stats|$V|$V||Show non-volatile storage statistics - Used entries, free entries, and total entries|
-|Home|$H|$H||Home all axes See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|Jog|$J|$J|jogspec|[Perform a jog operation](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#jline---run-jogging-motion).  See also [Grbl Jog Specification](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging) |
+|GCode/Offsets|$#|$#||[Show the GCode parameters such as work offsets](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#---view-gcode-parameters)|
+|GCode/Modes|$G|$G||[Show the GCode parser state](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#g---view-gcode-parser-state)|
+|GCode/Check|$C|$C||[Toggle GCode checking mode](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#c---check-gcode-mode)| 
+|Alarm/Disable|$X|$X||[Disable the GRBL Alarm Lock](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#x---kill-alarm-lock)|
+|Settings/Stats|$V|||Show non-volatile storage statistics - Used entries, free entries, and total entries|
+|Home|$H|$H||[Home all axes](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#h---run-homing-cycle)|
 |Home/X|$HX|||Home the X axis|
 |Home/Y|$HY|||Home the Y axis|
 |Home/Z|$HZ|||Home the Z axis|
 |Home/A|$HA|||Home the A axis|
 |Home/B|$HB|||Home the B axis|
 |Home/C|$HC|||Home the C axis|
-|System/Sleep|$SLP|$SLP||Enter sleep mode. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|System/Sleep|$SLP|$SLP||[Enter sleep mode](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#slp---enable-sleep-mode)|
 |Build/Info|$I|||Display build information|
-|GCode/StartupLines|$N|||Display all GCode startup lines. See [GRBL Commands](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands)|
+|GCode/StartupLines|$N|||[Display all GCode startup lines](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#n---view-startup-blocks)|
 |Settings/Erase|$NVX|||Erase non-volatile storage, returning all settings to the default values that were established when the firmware was compiled.  If authentication is enabled, this requires admin privileges.|
-|Settings/Restore|$RST||subcommand|Restore saved information.  If subcommand is "$" or "settings", resets the named settings to their default values.  If subscommand is "#" or "gcode", resets the saved GCode offsets to zero.  If subcommand is "@" or "wifi", resets the WiFi/WebUI-related settings to their default values.  If subcommand is "*" or "all", resets everything previously mentioned.  If authentication is enabled, this requires admin privileges.|
+|Settings/Restore|$RST||subcommand|[Restore saved information](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#rst-rst-and-rst--restore-grbl-settings-and-data-to-defaults)  If subcommand is "$" or "settings", resets the named settings to their default values.  If subscommand is "#" or "gcode", resets the saved GCode offsets to zero.  If subcommand is "@" or "wifi", resets the WiFi/WebUI-related settings to their default values.  If subcommand is "*" or "all", resets everything previously mentioned.  If authentication is enabled, this requires admin privileges.|
 
 ### Extended Commands
 
@@ -150,7 +150,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Spindle/PWM/Min|35|Float|percent|0|0|100|[Minimum value for running spindle](#spindlepwmmin-or-35---spindle-pwm-min-extended-setting)|
 |Spindle/PWM/Max|36|Float|percent|100|0|100|[Maximum value for running spindle](#spindlepwmmax-or-36---spindle-pwm-max--extended-setting)|
 |Report/StallGuard||AxisMask||0|||List of axes for reporting stallguard status|
-|Spindle/Type||Enum||NONE|||Spindle type - NONE or PWM or RELAY or LASER or DAC or HUANYANG or BESC|
+|Spindle/Type||Enum||NONE|||[Spindle type](spindletype---spindle-type)|
 |X/StepsPerMm|100|Float|steps/mm|100|1|100000|[Steps per mm for X axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
 |X/MaxRate|110|Float|mm/min|1000|1|100000|[Maximum speed for X axis](#xmaxrate-thru-cmaxrate--or-110-thru-115--xyzabc-max-rate-mmmin)|
 |X/Acceleration|120|Float|mm/sec^2|200|1|100000|[Acceleration for X axis](#xacceleration-thru-cacceleration-or-120-thru-125--xyzabc-acceleration-mmsec2)|
@@ -402,6 +402,17 @@ When laser mode is enabled, Grbl will move continuously through consecutive `G1`
 _**Lasers are very dangerous. They can instantly damage your vision permanently and cause fires. Grbl does not assume any responsibility for any issues the firmware may cause, as defined by its GPL license.**_
 
 When laser mode is disabled, Grbl will stop motion with every `S` spindle speed command. This is the default operation of a milling machine to allow a pause to let the spindle change speeds.
+
+#### $Spindle/Type - Spindle Type
+
+Grbl_ESP32 supports several different kinds of spindles.  The values for this setting include:
+* NONE - No spindle
+* RELAY - A spindle that can be turned on or off but not otherwise controlled
+* PWM - A spindle whose speed can be controlled via Pulse Width Modulation
+* LASER - A laser whose power level can be controlled via Pulse Width Modulation
+* DAC - A spindle whose speed can be controlled via an analog voltage driven by a Digital to Analog converter
+* HUANYANG - A VFD (Variable Frequency Drive) spindle controlled by RS485
+* BESC - A spindle driven by a brushless motor with an Electronic Speed Controller
 
 #### $Spindle/PWM/Frequency or $33 - Spindle PWM Frequency (extended setting)
 
