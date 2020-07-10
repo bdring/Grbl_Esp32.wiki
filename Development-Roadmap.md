@@ -24,6 +24,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - #define INVERT_SPINDLE_ENABLE_PIN
  - Individual Axis Disable
  - #define INVERT_LIMIT_PIN_MASK (we have $Limits/Invert=On/Off, but probably can't change that due to backward compatibility) 
+ - $Reset (Command...executes CMD_RESET ctrl-x which is hard from some consoles)
 
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
