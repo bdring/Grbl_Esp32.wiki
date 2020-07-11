@@ -125,7 +125,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Stepper/IdleTime|1|Int|msec|250|0|255|[Time before steppers are disabled when idle](#stepperidletime-or-1---step-idle-delay-milliseconds)|
 |Stepper/StepInvert|2|AxisMask||0|||[Axes whose step signals are inverted](#stepperstepinvert-or-2--step-port-invert-mask)|
 |Stepper/DirInvert|3|AxisMask||0|||[Axes whose direction signals are inverted](#stepperdirinvert-or-3--direction-port-invert-mask)|
-|Stepper/EnableInvert|4|Flag||OFF|||[Axes whose enable signals are inverted](#stepperenableinvert-or-4---step-enable-invert-boolean)|
+|Stepper/EnableInvert|4|Flag||OFF|||[Do not invert (off) or invert (on) all stepper enable signals](#stepperenableinvert-or-4---step-enable-invert-boolean)|
 |Limits/Invert|5|Flag||ON|||[Limit switch active high (off) or low (on)](#limitsinvert-or-5---limit-pins-invert-boolean)|
 |Probe/Invert|6|Flag||OFF|||[Probe switch active high (off) or low (on)](#probeinvert-or-6---probe-pin-invert-boolean)|
 |Report/Status|10|Int||1|0|2|[Fields to include in real-time reports](#reportstatus-or-10---status-report-mask)|
@@ -267,16 +267,28 @@ To set it the easy way, just list the axes that you want to invert.  For example
 
 For compatibility with classic Grbl, you can also use the numeric "bit mask" form. You really don't need to completely understand how it works. You simply need to enter the settings value for the axes you want to invert. For example, if you want to invert the X and Z axes, you'd send `$2=5` to Grbl and the setting should now read `$2=5 (step port invert mask:00000101)`.
 
-| Setting Value | Mask     | Invert X | Invert Y | Invert Z |
-| ------------- | -------- | -------- | -------- | -------- |
-| 0             | 00000000 | N        | N        | N        |
-| 1             | 00000001 | Y        | N        | N        |
-| 2             | 00000010 | N        | Y        | N        |
-| 3             | 00000011 | Y        | Y        | N        |
-| 4             | 00000100 | N        | N        | Y        |
-| 5             | 00000101 | Y        | N        | Y        |
-| 6             | 00000110 | N        | Y        | Y        |
-| 7             | 00000111 | Y        | Y        | Y        |
+In the table below, the "CBAZYX" field is the binary value for the `#define LIMIT_MASK Bxxxxxx` line in the machine configuration file.  Note that the "Y" entries in the Invert columns exactly correspond to the positions of the "1" bits in the "CBAZYX" column. The "Decimal" field is the decimal equivalent of that binary number.
+
+The table shows only the A, Z, Y, and X axes, for brevity (each axis doubles the number of rows, so the table would have 64 rows were C and B axes included).  To invert the B axis, simply put a 1 in the B-*---- bit - or add 16 to the decimal value.  To invert the C axis, put a 1 in the B*----- bit, or add 32 to the decimal value.
+
+| Decimal |  CBAZYX | Invert A | Invert Z | Invert Y | Invert X |
+| ------- | ------- | -------- | -------- | -------- | -------- |
+| 0       | B000000 | N        | N        | N        | N        |
+| 1       | B000001 | N        | N        | N        | Y        |
+| 2       | B000010 | N        | N        | Y        | N        |
+| 3       | B000011 | N        | N        | Y        | Y        |
+| 4       | B000100 | N        | Y        | N        | N        |
+| 5       | B000101 | N        | Y        | N        | Y        |
+| 6       | B000110 | N        | Y        | Y        | N        |
+| 7       | B000111 | N        | Y        | Y        | Y        |
+| 8       | B000000 | Y        | N        | N        | N        |
+| 9       | B000001 | Y        | N        | N        | Y        |
+| 10      | B000010 | Y        | N        | Y        | N        |
+| 11      | B000011 | Y        | N        | Y        | Y        |
+| 12      | B000100 | Y        | Y        | N        | N        |
+| 13      | B000101 | Y        | Y        | N        | Y        |
+| 14      | B000110 | Y        | Y        | Y        | N        |
+| 15      | B000111 | Y        | Y        | Y        | Y        |
 
 #### $Stepper/DirInvert or $3 – Direction port invert, mask
 
