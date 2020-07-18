@@ -108,7 +108,7 @@ This spindle mode talks to a Huanyang VFD (a very popular Chinese VFD) using an 
 
 This is a RC type brushless DC speed controller. It uses a special PWM signal to control the speed of a motor. The motors are very strong, and low cost. The actual speed might not be very accurate though.
 
-* Required `#define SPIDLE_TYPE SPINDLE_TYPE_LASER`
+* Required `#define SPINDLE_TYPE SPINDLE_TYPE_BESC`
 * Required `#define SPINDLE_PWM_PIN GPIO_NUM_nn` where nn is the pin number.
 * $30 and $31 See PWM Mode
 
