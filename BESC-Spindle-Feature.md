@@ -30,7 +30,7 @@ I strongly suggest getting a servo tester. One with a knob and a digital readout
 
 ### Adding the Feature 
 
-In addition to putting your machine definition file in [machine.h](https://github.com/bdring/Grbl_Esp32/blob/master/Grbl_Esp32/machine.h), you need to have **"#include "Machines/add_esc_spindle.h"**.
+[See this section of the spindles page](https://github.com/bdring/Grbl_Esp32/wiki/Spindle-Types#spindle_type_besc)
 
 ### ESC Wiring
 
@@ -39,8 +39,6 @@ You need to supply supply power to you ECS. Be aware that ESCs can draw a lot of
 The PWM signal is typically on a 3 pin connector. The PWM wire needs to go to the PWM output of the ESP32, per your cpu map.
 
 You also need to connect the ground pin to a ground on your ESP32. You should not connect the 5V wire to anything.
-
-
 
 ### Turn on sequence
 
