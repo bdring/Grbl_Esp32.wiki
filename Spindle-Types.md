@@ -108,6 +108,8 @@ This spindle mode talks to a Huanyang VFD (a very popular Chinese VFD) using an 
 
 This is a RC type brushless DC speed controller. It uses a special PWM signal to control the speed of a motor. The motors are very strong, and low cost. The actual speed might not be very accurate though.
 
+[See this page for more details](https://github.com/bdring/Grbl_Esp32/wiki/BESC-Spindle-Feature)
+
 * Required `#define SPINDLE_TYPE SPINDLE_TYPE_BESC`
 * Required `#define SPINDLE_PWM_PIN GPIO_NUM_nn` where nn is the pin number.
 * $30 and $31 See PWM Mode
