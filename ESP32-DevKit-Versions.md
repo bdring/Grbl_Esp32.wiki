@@ -23,9 +23,9 @@ In the following I will refer to "chips", "modules", "devkits", and "boards".  F
 
 There are quite a few different devkits from different companies, such as "Adafruit Huzzah", "Sparkfun Thing", "Lilygo TTGO", "D1 Mini ESP32", "Geekworm EasyKit", "Nodemcu-S32", and others.  Unfortunately they are not all compatible.  They have different widths and different numbers of pins.  I have even seen EBay listings for low-priced (about $4) "NodeMCU ESP32" devices that, based on the pictures, actually have ESP8266 (a much less powerful chip) instead of ESP32.
 
-Bart's boards are laid out with parallel rows of socket pins so they can accept devkit widths (between the pin rows) of 1", 1.1", and in some cases 1.2".  The number of pins must be 40, i.e. 2 rows of 20 pins.
+Bart's boards are laid out with parallel rows of socket pins so they can accept devkit widths (between the pin rows) of 1", 1.1", and in some cases 1.2".  The number of pins must be 38, i.e. 2 rows of 19 pins.
 
-If you have an existing ESP32 devkit with 40 pins and a width that is compatible with the board you want to use, yit will probably work.  If you are going to buy a new devkit, it is best to get an Espressif DevKitC so you know what you are getting.  They are of good quality, readily available from reputable distributors (e.g. Mouser, DigiKey), known to work with Bart's boards, and reasonably priced - currently $US10 from DigiKey.  The Espressif ESP32 DevKitC is available with different modules, as described below.
+If you have an existing ESP32 devkit with 38 pins and a width that is compatible with the board you want to use, it will probably work.  If you are going to buy a new devkit, it is best to get an Espressif DevKitC so you know what you are getting.  They are of good quality, readily available from reputable distributors (e.g. Mouser, DigiKey), known to work with Bart's boards, and reasonably priced - currently $US10 from DigiKey.  The Espressif ESP32 DevKitC is available with different modules, as described below.
 
 ## Which Module?
 
