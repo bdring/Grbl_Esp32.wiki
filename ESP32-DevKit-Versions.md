@@ -13,7 +13,7 @@ In the following I will refer to "chips", "modules", "devkits", and "boards".  F
 
 "Devkit" means a small PCB, approximately 2" x 1", that carries an ESP32 module.  It has header pins along two sides so it can plug into header sockets.  It has a 5V to 3.3V voltage regulator to power the ESP32 module and a USB-serial converter with a micro-USB connector, so you can plug it into a USB port on a computer.  Various different companies make devkits, ranging in cost from around $US8 to $US20.  This is a devkit from Espressif Systems:
 
-![ESP32-DevKitC](https://www.espressif.com/sites/default/files/dev-board/ESP32-DevKitC-32D-F_01-2.png)
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/04/esp32_1.png" width="250">
 
 "Board" means the PCB that interfaces to the outside world; it has stepper driver sockets or connections to external steppers, a voltage regulator to drop motor voltage (typically 12-24V) down to 5V, and various connectors for things like limit switches and spindles.  There are some board designs on the internet.  Bart sells a [variety of nicely-designed, well-supported boards on Tindie](https://www.tindie.com/stores/33366583/), such as this one:
 
@@ -23,7 +23,7 @@ In the following I will refer to "chips", "modules", "devkits", and "boards".  F
 
 There are quite a few different devkits from different companies, such as "Adafruit Huzzah", "Sparkfun Thing", "Lilygo TTGO", "D1 Mini ESP32", "Geekworm EasyKit", "Nodemcu-S32", and others.  Unfortunately they are not all compatible.  They have different widths and different numbers of pins.  I have even seen EBay listings for low-priced (about $4) "NodeMCU ESP32" devices that, based on the pictures, actually have ESP8266 (a much less powerful chip) instead of ESP32.
 
-Bart's boards are laid out with parallel rows of socket pins so they can accept devkit widths (between the pin rows) of 1", 1.1", and in some cases 1.2".  The number of pins must be 38, i.e. 2 rows of 19 pins.
+Bart's boards are laid out with parallel rows of socket pins so they can accept devkit widths (between the pin rows) of 1", 1.1", and in some cases 1.2".  The number of pins must be 38, i.e. 2 rows of 19 male pins on the bottom side.
 
 If you have an existing ESP32 devkit with 38 pins and a width that is compatible with the board you want to use, it will probably work.  If you are going to buy a new devkit, it is best to get an Espressif DevKitC so you know what you are getting.  They are of good quality, readily available from reputable distributors (e.g. Mouser, DigiKey), known to work with Bart's boards, and reasonably priced - currently $US10 from DigiKey.  The Espressif ESP32 DevKitC is available with different modules, as described below.
 
