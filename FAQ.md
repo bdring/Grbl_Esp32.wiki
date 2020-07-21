@@ -20,7 +20,7 @@ Some ESP32 dev modules use a different flash memory type. You may need to set th
 
 <img src="http://www.buildlog.net/blog/wp-content/uploads/2020/07/qio_dio.png" width="350">
 
-If you are using PlatformIO, you can change a line in your platformio.ini file from...
+If you are using PlatformIO, you can change a line in your [platformio.ini](https://github.com/bdring/Grbl_Esp32/blob/master/platformio.ini) file from...
 
 ```board_build.flash_mode = qio```
 
