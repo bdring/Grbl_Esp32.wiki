@@ -14,8 +14,13 @@ This error is due to improper installation of required libraries. See the [Copy 
 
 This is due to a corrupt SPIFFS. It can happen when switching partition sizes. You can reformat the SPIFFS with the **[ESP710]FORMAT** command sent from a serial terminal.
 
-### Trying to access WebUI crashes ESP32
+### After loading the program the ESP32 constantly resets with a (SW_RESET)
 
+Some ESP32 dev modules use a different flash memory type. You may need to set the **Flash Mode** to DIO instead of the default QIO when programming. We have seen this in some older NodeMCU-32 modules.
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/07/qio_dio.png" width="350">
+
+### Trying to access WebUI crashes ESP32
 If there is a chance you tried to upload some firmware with a different partition size, you may have corrupted your SPIFFS (SPI Flash File System). This is where the WebUI is stored. Try reformatting and re-uploading the WebUI. Follow the instructions below
 
 - Using a serial terminal, reformat the SPIFFS by sending **[ESP710]FORMAT pwd=admin** (only add pwd=admin if you have ENABLE_AUTHENTICATION, which is not the default)
