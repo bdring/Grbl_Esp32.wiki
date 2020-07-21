@@ -20,6 +20,14 @@ Some ESP32 dev modules use a different flash memory type. You may need to set th
 
 <img src="http://www.buildlog.net/blog/wp-content/uploads/2020/07/qio_dio.png" width="350">
 
+If you are using PlatformIO, you can change a line in your platformio.ini file from...
+
+```board_build.flash_mode = qio```
+
+to
+
+```board_build.flash_mode = dio```
+
 ### Trying to access WebUI crashes ESP32
 If there is a chance you tried to upload some firmware with a different partition size, you may have corrupted your SPIFFS (SPI Flash File System). This is where the WebUI is stored. Try reformatting and re-uploading the WebUI. Follow the instructions below
 
