@@ -4,6 +4,10 @@ Settings are options that affect the behavior of Grbl_Esp32.  They maintain thei
 
 When you enter a line of text to Grbl_Esp32, if the line does not start with either $ or [, the line is handled by the GCode interpreter.  Otherwise the line is treated as a command or setting.
 
+#### Note:
+
+The number settings is not dependent on your machine definition. If your machine does not have a spindle, for example, you will still see and be able to set spindle settings. They will not be used, until you define a spindle.
+
 ### Commands and Settings without Values
 
 **$_name_**
