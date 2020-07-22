@@ -53,6 +53,10 @@ There is more information about the machine definition files [this wiki page.](h
 
 Check the wiring. If a motor stutters, moves in random directions or is very weak, that is the classic symptom for one of the 4 motor wires not having a good connection. Only one of the 2 coils is being used.
 
+### Spindle does not turn on.
+
+Be sure you are not in laser mode. Send **$GCode/LaserMode=Off**. Laser mode prevents the spindle from turning on unless the machine is in G1 motion mode. This turns off the laser during rapid moves between cuts.
+
 ### Submitting Bug Information
 
 If you need help it is very important to give us information regarding your configuration. Most of this information is only available on the USB/Serial serial port. The information is sent to the serial port because it is the only connection that is available during startup and during a crash. WiFi and Bluetooth run in firmware, so they will not be on at startup and will be lost during a crash.
