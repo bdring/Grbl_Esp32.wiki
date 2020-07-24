@@ -20,19 +20,26 @@ more...
 
 ### Settings
 
-Send $+ via the serial terminal to get all of your settings. The settings look like this.
+Send $S via the serial terminal to get all of your settings. The settings look like this.
 
 ```
-$0=3
-$1=200
-$2=0
-$3=0
-$4=0
-$5=1
-$6=0
-$10=3
-$11=0.010
-$12=0.002
+$Sta/SSID=Barts-WLAN
+$Sta/Password=******
+$Sta/IPMode=DHCP    
+$Sta/IP=0.0.0.0     
+$Sta/Gateway=0.0.0.0
+$Sta/Netmask=0.0.0.0
+$AP/SSID=GRBL_ESP   
+$AP/Password=****** 
+$AP/IP=192.168.0.1  
+$AP/Channel=1
+$System/Hostname=grblesp
+$Http/Enable=ON
+$Http/Port=80
+$Telnet/Enable=ON
+$Telnet/Port=23
+$Radio/Mode=STA
+$Bluetooth/Name=btgrblesp
 more....
 ```
 
