@@ -24,7 +24,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - #define INVERT_SPINDLE_ENABLE_PIN
  - Individual Axis Disable
  - #define INVERT_LIMIT_PIN_MASK (we have $Limits/Invert=On/Off, but probably can't change that due to backward compatibility) 
- - $Reset (Command...executes CMD_RESET ctrl-x which is hard from some consoles)
+ - $Reset (Command...executes CMD_RESET ctrl-x which is hard from some consoles) _(Mitch says: this would be really difficult to implement because the $ command interpreter is blocked when in alarm state - only single-character realtime commands are processed then.  It might be better just to add an additional printable character as an alternative to ctrl-x, say '^'.  The down side of that is the possibility that '^' is already present in some GCode programs, in comments.  To avoid that problem, '^' could be recognized only at the beginning of a line.  That would require some extra logic in the realtime character recognition code, but that would be easier than making $ commands work in alarm state.)_
 
 ## Bluetooth
  - **Add Password Support** Apparently this is now in the ESP-IDF. What does it take to get into the Arduino Core version.
