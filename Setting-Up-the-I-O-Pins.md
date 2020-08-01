@@ -40,8 +40,8 @@ _Note: All ESP32 I/O pins are 3.3V, not 5V tolerant, and the current capability 
 - GPIO_NUM_34
 - GPIO_NUM_35
 - GPIO_NUM_36
-- GPIO_NUM_37
-- GPIO_NUM_38
+- GPIO_NUM_37 (not typically available)
+- GPIO_NUM_38 (not typically available)
 - GPIO_NUM_39
 
 ### Don't Use (or not recommended)
