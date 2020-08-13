@@ -19,6 +19,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Allow multiple limit switches for an axis for use with flexible controllers
  - Have the relay spindle refuse to operate in laser mode to prevent damage. 
  - Add external fault inputs for stepper drivers, etc.
+ - Add extended diagnostics to Trinamic motors
 ## Suggested new settings to add(remove from config.h)
  - #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED
  - #define INVERT_SPINDLE_ENABLE_PIN
