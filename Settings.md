@@ -153,6 +153,9 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Spindle/PWM/Off|34|Float|percent|0|0|100|[Value to turn spindle off](#spindlepwmoff-or-34---spindle-pwm-off--extended-setting)|
 |Spindle/PWM/Min|35|Float|percent|0|0|100|[Minimum value for running spindle](#spindlepwmmin-or-35---spindle-pwm-min-extended-setting)|
 |Spindle/PWM/Max|36|Float|percent|100|0|100|[Maximum value for running spindle](#spindlepwmmax-or-36---spindle-pwm-max--extended-setting)|
+|Spindle/Enable/Invert | |Flag||Off|||Inverts the spindle enable output|
+|Spindle/PWM/Invert | |Flag||Off|||Inverts the spindle output|
+|Spindle/Enable/OffWithSpeed | |Flag||Off|||Enable will be off at 0 RPM Regardless of M3/M4/M5|
 |Report/StallGuard||AxisMask||0|||List of axes for reporting stallguard status|
 |Spindle/Type||Enum||NONE|||[Spindle type](spindletype---spindle-type)|
 |X/StepsPerMm|100|Float|steps/mm|100|1|100000|[Steps per mm for X axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
