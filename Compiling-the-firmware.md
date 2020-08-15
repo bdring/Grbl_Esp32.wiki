@@ -87,7 +87,7 @@ Instead of using the serial interface and a GCode sender program, you can contro
 
 ## Other Firmware Upload Errors
 
-It is common on some dev boards to fail to connected and give a message like "Connecting........_____....._____...." The Arduino IDE is having trouble putting the ESP32 in bootloader mode. Try holding down the boot button until it gets past the "Connecting..." phase. Be careful not to touch any of the pins near the button. That could interfere with the flash memory during upload.
+It is common on some dev boards to fail to connected and give a message like "Connecting........_____....._____...." The Arduino IDE is having trouble putting the ESP32 in bootloader mode. Try holding down the boot button until it gets past the "Connecting..." phase. Be careful not to touch any of the pins near the button. That could interfere with the flash memory during upload. Adding a 2.2uF to 10uF cap from ESP32 RST to ground can eliminate the problem (no guarantees or support here).
 
 There are also a lot of I/O restrictions regarding the bootloader. [See this reference.](https://github.com/espressif/esptool/wiki/ESP32-Boot-Mode-Selection)
 
