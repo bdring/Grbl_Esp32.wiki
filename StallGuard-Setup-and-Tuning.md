@@ -1,7 +1,5 @@
 # StallGuard Setup and Tuning
 
-(Currently in the Devt branch only)
-
 ## Overview
 
 Trinamic drivers have 2 basic modes. **SteathChop** is the super quiet mode and **CoolStep** is a mode where the driver can dynamically increase the current when the motor is under load. Since **CoolStep** can determine the load, in many cases it can sense when the motor is about to stall or has already stalled. For further reading, Trinamic has an [app note about StallGuard](https://www.trinamic.com/fileadmin/assets/Support/Appnotes/AN002-stallGuard2.pdf).
