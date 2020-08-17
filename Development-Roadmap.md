@@ -20,7 +20,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Have the relay spindle refuse to operate in laser mode to prevent damage. 
  - Add external fault inputs for stepper drivers, etc.
  - Add extended diagnostics to Trinamic motors
- - Look at TLO and reset (shouldn't lose it)
+ - Look at TLO and reset (shouldn't lose it) [gnea/grbl Thread](https://github.com/gnea/grbl/issues/623#issuecomment-520244340)
 ## Suggested new settings to add(remove from config.h)
  - #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED
  - #define INVERT_SPINDLE_ENABLE_PIN
