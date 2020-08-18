@@ -42,15 +42,15 @@ When everything is set, click the red power icon on the WebUI. During the startu
 
 ## Method #2: Using a serial terminal
 
-You can use the [ESPxxx] protocol to change the network settings. This is handy if you cannot connect and open the WebUI. [All commands are documented here](https://github.com/bdring/Grbl_Esp32/blob/master/doc/Commands.txt).
+You can use [Settings](https://github.com/bdring/Grbl_Esp32/wiki/Settings) to change the network settings. This is handy if you cannot connect and open the WebUI. [The network commands are documented here](https://github.com/bdring/Grbl_Esp32/wiki/Settings#webui-settings).
 
 Note: If you have authentication enabled, you will need to supply a password. These examples assume it is off.
 
-Here are the steps required to put it on your nework
+Here are the steps required to put it on your network
 
-- [ESP100]YourSSID
-- [ESP101]YourPassword
-- [ESP110]STA
+- $Sta/SSID=YourSSID
+- $Sta/Password=YourPassword
+- $Radio/Mode=STA
 
 Now reboot the system.
 
