@@ -45,6 +45,11 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Allow multiple spindles and coolant pins. (Examples: Dual machining/laser type machines and M7 turns on multiple relays) 
 
 ## Recently Completed
+- Combined RS485 spindle code
+- Added H2A spindle VFD protocol (new Huanyang) 
+- Added Visual Studio support 
+- Added addition testing to Trinamic motors during startup
+- Axis squaring is now a runtime setting $Homing/Squared=XY
 - Spindle alarms. Misbehaving spindle will stop a job.
 - Spindle SpinUp and Spindown delay with settings and disabled for laser mode
 - Automatically generate #define LIMIT_MASK from defined pins.
