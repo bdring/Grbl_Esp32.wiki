@@ -14,7 +14,11 @@ This is very convenient if you are just getting started or there is no existing 
 
 ### Determining Current Settings
 
-If you want to determine your current settings, you can connect a USB cable. Open the created serial port at 115200 baud in a serial terminal. Send **$I** with a carriage return to get the information that includes the network information. It will not tell you any passwords. If you loose the password, you will need to reset it or reload the firmware.
+Here are some methods to determine your current [settings](https://github.com/bdring/Grbl_Esp32/wiki/Settings) via the [USB/Serial port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage). It will not tell you any passwords. If you loose the password, you will need to reload the firmware.
+
+- **$I** This will list the basic connection information
+- **$System/Stats** This list Wifi stuff as well as a lot of system information 
+- **$WiFi/ListAPs** This list all of the Wifi access points found and the signal strength
 
 **Note:** By default authentication is off in firmware. If you have it enabled a second level of authentication is required to access the machine. The default user is "admin" with password "admin". This is control via **#define ENABLE_AUTHENTICATION** in config.h
 
