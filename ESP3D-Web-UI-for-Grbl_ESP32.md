@@ -140,3 +140,7 @@ This is an easy to use interface to the Grbl $$ settings menu.
 ![](http://www.buildlog.net/blog/wp-content/uploads/2018/09/esp32_file_system.png)
 
 These are files that are stored on the ESP32 SPIFFS (SPI Flash File System).  These files are part of the ESP3D WEBUI. Do not store gcode files here.
+
+## OTA (Over The Air) Firmware Uploads
+
+You can upload new firmware via WiFi. With the WebUI open ,click on the ESP3D tab. Now click on the yellow cloud icon. 
