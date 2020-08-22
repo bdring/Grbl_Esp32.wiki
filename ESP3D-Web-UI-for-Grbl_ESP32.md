@@ -143,4 +143,6 @@ These are files that are stored on the ESP32 SPIFFS (SPI Flash File System).  Th
 
 ## OTA (Over The Air) Firmware Uploads
 
-You can upload new firmware via WiFi. With the WebUI open ,click on the ESP3D tab. Now click on the yellow cloud icon. 
+You can upload new firmware via WiFi. With the WebUI open, click on the ESP3D tab. Now click on the yellow cloud icon. The upload the compiled .bin file.
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/08/ota.png" width="600">
