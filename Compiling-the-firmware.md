@@ -14,9 +14,9 @@ Use these settings
 
 ### <a name="libraries">Copy Libraries 
 
-</a>Some libraries must be added to the Arduino IDE. Copy the folders in the [Libraries](https://github.com/bdring/Grbl_Esp32/tree/master/libraries) folder to the libraries folder in your Arduino folder on your computer. Typically some folder like "...\Documents\Arduino\libraries" (Windows computer).
+</a>Some libraries must be added to the Arduino IDE. Copy the folders in the [Libraries](https://github.com/bdring/Grbl_Esp32/tree/main/libraries) folder to the libraries folder in your Arduino folder on your computer. Typically some folder like "...\Documents\Arduino\libraries" (Windows computer).
 
-**Note:** Even if you are compiling a branch, it is best to copy the libraries from the master branch. The master branch is updated frequently to track changes in the latest Espressif Arduino Core.
+**Note:** Even if you are compiling a branch, it is best to copy the libraries from the main branch. The main branch is updated frequently to track changes in the latest Espressif Arduino Core.
 
 **TMCStepper library**: Add the [TMCStepper](https://github.com/teemuatlut/TMCStepper) library to the Arduino IDE. Do this with the following menu clicks **sketch...include libraries...manage libraries**. Then search for TMCStepper and add the library. You need it even if you are not using Trinamic stepper drivers.
 
