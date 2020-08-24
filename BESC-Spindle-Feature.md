@@ -24,7 +24,7 @@ The ESC needs to learn what you want to use for your PWM max and PWM off values.
 
 Your BESC might be a little different, but a common startup sequence is a s follows. Set the PWM to max, apply power to the ESC, wait for some beeps, set PWM to minimum, wait for more beeps. There may be more steps to set other values. You need to do this manually via gcode commands when using the ESC feature of Grbl_ESP32. See more on this below.
 
-I strongly suggest getting a servo tester. One with a knob and a digital readout is best. Make sure you can control your ESC with this before you try with Grbl_ESP32. It is much easier to master the turn on sequence with the knob. I bought this one many years ago, it cost less than $10.
+I strongly suggest getting a servo tester. One with a knob and a digital readout is best. Make sure you can control your ESC with this before you try with Grbl_ESP32. It is much easier to learn the turn on sequence with the knob. I bought this one many years ago, it cost less than $10.
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/10/servo_tested.png)
 
