@@ -6,9 +6,9 @@ Please create an issue for general discuss regarding the changes in the pull req
 
 ### Branches
 
-Please target the devt branch with your pull requests. All new changes and features are staged in the devt branch before merging to the master branch. 
+Please target the devt branch with your pull requests. All new changes and features are staged in the devt branch before merging to the mainbranch. 
 
-For experimental features, it is also acceptible to target other, non master, branches.
+For experimental features, it is also acceptible to target other, non main, branches.
 
 ### Build Date
 
