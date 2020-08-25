@@ -14,13 +14,18 @@ The word **spindle** in Grbl can mean many things. Standard gcode does not suppo
 
  Spindles are defined in your machine definition file. The I/O pins you need to define depends on the spindle type you choose. The spindle type is selected by a `#define SPINDLE_TYPE xxxx` statement.  Grbl_ESP32 will default to `#define SPINDLE_TYPE SPINDLE_TYPE_PWM` which is the most common type. Here are the current types allowed.
 
-* \#define SPINDLE_TYPE SPINDLE_TYPE_NONE 
-* #define SPINDLE_TYPE SPINDLE_TYPE_PWM
-* #define SPINDLE_TYPE SPINDLE_TYPE_RELAY
-* #define SPINDLE_TYPE SPINDLE_TYPE_LASER 
-* \#define SPINDLE_TYPE SPINDLE_TYPE_DAC   
-* \#define SPINDLE_TYPE SPINDLE_TYPE_HUANYANG 
-* \#define SPINDLE_TYPE SPINDLE_TYPE_BESC
+```
+#define SPINDLE_TYPE     SPINDLE_TYPE_NONE 
+#define SPINDLE_TYPE     SPINDLE_TYPE_PWM
+#define SPINDLE_TYPE     SPINDLE_TYPE_RELAY
+#define SPINDLE_TYPE     SPINDLE_TYPE_LASER 
+#define SPINDLE_TYPE     SPINDLE_TYPE_DAC   
+#define SPINDLE_TYPE     SPINDLE_TYPE_HUANYANG
+#define SPINDLE_TYPE     SPINDLE_TYPE_BESC
+$define SPINDLE_TYPE     SPINDLE_TYPE_H2A 
+```
+
+SPINDLE_TYPE defines you default spindle type. It can be changed with a command like $Spindle/Type=PWM. 
 
 When Grbl_ESP32 boots, it will send some messages to the USB/Serial port. It will tell you what spindle type was defined. If there are any pin definitions missing from from your machine definition file, it will send error messages about that too.
 
@@ -40,12 +45,12 @@ Many speed control circuits for spindles use a PWM signal to set the speed. Here
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the PWM input on the speed controller.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want a spindle enable signal.
 * Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
-* $30 Maximum spindle speed. This value is used to match a PWM duty to the RPM you want. If you set this to 1000 and send S500, it will set the duty to 50%. If you send S1500, it will change clip your value to 1000.
-* $31 This is the the minimum RPM. If your spindle does not work well below 200 RPM, set $31=200. If you send an S value below 200, it will set the speed to 200.
-* $33 Spindle PWM Freq. This sets the frequency of the PWM signal.
-* $34 Spindle PWM Off Value. Typically set to 0. The PWM values are set in percentage of duty cycle. 
-* $35 Spindle PWM Min Value  Typically set to 0.
-* $36 Spindle PWM Max Value. Typically set to 100.
+* $GCode/MaxS Maximum spindle speed. This value is used to match a PWM duty to the RPM you want. If you set this to 1000 and send S500, it will set the duty to 50%. If you send S1500, it will change clip your value to 1000.
+* $GCode/MinS This is the the minimum RPM. If your spindle does not work well below 200 RPM, set $31=200. If you send an S value below 200, it will set the speed to 200.
+* $Spindle/PWM/Frequency Spindle PWM Freq. This sets the frequency of the PWM signal.
+* $Spindle/PWM/Off Spindle PWM Off Value. Typically set to 0. The PWM values are set in percentage of duty cycle. 
+* $Spindle/PWM/Min Spindle PWM Min Value  Typically set to 0.
+* $Spindle/PWM/Max Spindle PWM Max Value. Typically set to 100.
 
 ### SPINDLE_TYPE_RELAY
 
@@ -69,8 +74,8 @@ A laser is basically a PWM spindle with a few extra features. You want it to tur
 * Required `#define SPIDLE_TYPE SPINDLE_TYPE_LASER`
 * Required `#define SPINDLE_PWM_PIN GPIO_NUM_nn` where nn is the pin number. 
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
-* $30, $31,$33, $34 $35, $36 See PWM spindle 
-* $32 Laser mode. Set $32=1 for [laser mode](https://github.com/bdring/Grbl_Esp32/wiki/Laser-Mode)
+* Most PWM Settings also apply 
+* $GCode/LaserMode Set $GCode/LaserMode=1 for [laser mode](https://github.com/bdring/Grbl_Esp32/wiki/Laser-Mode)
 
 ### SPINDLE_TYPE_DAC
 
@@ -82,8 +87,8 @@ Some spindle speed controller have an analog input. This mode uses the DAC (digi
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the relay circuit.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
 * Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
-* $30, $31 See PWM mode
-* $33,$34 and $35 Do not apply.
+* $GCode/MaxS, $GCode/MinS See PWM mode
+* $Spindle/PWM/Frequency,$Spindle/PWM/Off and $Spindle/PWM/Min, Spindle/PWM/Max Do not apply.
 
 Here an a typical opamp circuit that can boost the 3.3v to a higher voltage. The gain on this circuit is 3.2. There are a lot of opamp resources including calculators that can be fond on the Internet.
 
@@ -99,7 +104,7 @@ This spindle mode talks to a Huanyang VFD (a very popular Chinese VFD) using an 
 * Required `#define HUANYANG_TXD_PIN GPIO_NUM_nn` This is the transmit data pin.
 * Optional `#define SPINDLE_RXD_PIN GPIO_NUM_nn` This is the receive data pin.
 * Optional `#define HUANYANG_RTS_PIN GPIO_NUM_nn` This pin controls whether data is being transmit or received.
-* $30 and $31. See PWM mode
+* $GCode/MaxS, $GCode/MinS. See PWM mode
 
 ### SPINDLE_TYPE_BESC
 
