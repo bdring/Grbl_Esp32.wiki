@@ -37,6 +37,18 @@ Here are the steps required to put it on your network
 - $Sta/Password=YourPassword
 - $Radio/Mode=STA
 
+### Method #3 Compiling your network settings.
+
+Find these values in config.h
+
+```
+//Connect to your local AP with these credentials
+//#define CONNECT_TO_SSID  "your SSID"
+//#define SSID_PASSWORD  "your SSID password"
+```
+
+Change them to your settings before compiling. Be sure to send $Radio/Mode=STA
+
 Now reboot the system.
 
 
