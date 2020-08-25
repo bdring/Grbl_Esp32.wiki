@@ -56,7 +56,9 @@ Consecutive macros should be aligned in header files, like this...
 #define SERVO_Z_MPOS            false   // will not use mpos, uses work coordinates
 ```
 
+### The Wiki
 
+There is no good way to issue pull requests against the wiki. If you have a suggested change to the wiki, please create a new issue. Issues are formatted with markdown, just like the wiki. Put your changes and any images in that issue. We will edit the wiki with those changes.
 
 
 
