@@ -47,13 +47,3 @@ Example
 #define Y_DIRECTION_PIN         GPIO_NUM_26
 #define Y2_DIRECTION_PIN        GPIO_NUM_2   // optional 
 ```
-
-#### Other needed #defines 
-
-`#define USE_GANGED_AXES`
-
-This gangs the motors (required)
-
-`#define Y_AXIS_SQUARING`
-
-This is optional if you want the squaring function. If you don't have it, the axis will home with a single switch in one step.
