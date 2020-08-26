@@ -125,7 +125,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 
 |Full Name|GRBL #|Type|Units|Default|Min|Max|Description|
 |-|-|-|-|-|-|-|-|
-|Stepper/Pulse|0|Int|usec|3|3|1000|[Set the stepper motor pulse time](stepperPulse-or-0-–-step-pulse-microseconds)|
+|Stepper/Pulse|0|Int|usec|3|3|1000|[Set the stepper motor pulse time](#stepperPulse-or-0-–-step-pulse-microseconds)|
 |Stepper/IdleTime|1|Int|msec|250|0|255|[Time before steppers are disabled when idle](#stepperidletime-or-1---step-idle-delay-milliseconds)|
 |Stepper/StepInvert|2|AxisMask||0|||[Axes whose step signals are inverted](#stepperstepinvert-or-2--step-port-invert-mask)|
 |Stepper/DirInvert|3|AxisMask||0|||[Axes whose direction signals are inverted](#stepperdirinvert-or-3--direction-port-invert-mask)|
@@ -144,7 +144,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Homing/Seek|25|Float|mm/min|2000|0|10000|[Faster rate for homing](#homingseek-or-25---homing-seek-mmmin)|
 |Homing/Debounce|26|Float|msec|250|0|10000|[Homing switch debounce time](#homingdebounce-or-26---homing-debounce-milliseconds)|
 |Homing/Pulloff|27|Float|mm|1|0|1000|[Homing pulloff distance](#homingpulloff-or-27---homing-pull-off-mm)|
-|Homing/Squared||AxisMask||0|||Axes that use squaring during homing|
+|Homing/Squared||AxisMask||0|||[Axes that are squared during homing](#homingsquaring---axes-that-are-squared-during-homing)|
 |GCode/MaxS|30|Float|depends|1000|0|100000|[Max value for GCode S word](#gcodemaxs-or-30---max-spindle-speed-rpm)|
 |GCode/MinS|31|Float|depends|0|0|100000|[Minimum value for GCode S word](#gcodemins-or-31---min-spindle-speed-rpm)|
 |GCode/LaserMode|32|Flag||OFF|||[Disable (off) or enable (on) Laser Mode](#gcodelasermode-or-32---laser-mode-boolean)|
@@ -402,6 +402,10 @@ Whenever a switch triggers, some of them can have electrical/mechanical noise th
 #### $Homing/Pulloff or $27 - Homing pull-off, mm
 
 To play nice with the hard limits feature, where homing can share the same limit switches, the homing cycle will move off all of the limit switches by this pull-off travel after it completes. In other words, it helps to prevent accidental triggering of the hard limit after a homing cycle. Make sure this value is large enough to clear the limit switch. If not, Grbl will throw an alarm error for failing to clear it.
+
+#### $Homing/Squaring - Axes that are squared during homing
+
+See [Motor Ganging and Axis Squaring](Motor-Ganging-and-Axis-Squaring).  Under certain conditions, axes that have two motors can be automatically "squared" while homing, so the gantry is perpendicular to its orthogonal axis.  This setting lists the axes that should be squared in this way.
 
 #### $GCode/MaxS or $30 - Max spindle speed, RPM
 
