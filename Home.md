@@ -16,6 +16,7 @@
   - [Home/Limit Switches](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-Limit-Homing-Switch)
   - [Stepper Motor Drivers](https://github.com/bdring/Grbl_Esp32/wiki/Stepper-Motor-Drivers)
   - [Trinamic Drivers](https://github.com/bdring/Grbl_Esp32/wiki/Trinamic-Driver-Usage)
+    - [StallGuard Use and Tuning](https://github.com/bdring/Grbl_Esp32/wiki/StallGuard-Setup-and-Tuning)
   - [Axis Squaring and Ganging](https://github.com/bdring/Grbl_Esp32/wiki/Motor-Ganging-and-Axis-Squaring)
 
 - ### Using
