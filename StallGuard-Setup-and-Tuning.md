@@ -21,7 +21,7 @@ The drivers must be in **StallGuard** mode during homing. Make sure you have  th
 
 ## Testing and Tuning
 
-Turn on the display of StallGuard data with **$StallGuardDebugMask=X**. This will cause StallGuard data to be output to the USB/Serial port. The data will look like this. These are 4 readings directly before a stall was detected.
+Turn on the display of StallGuard data with **$Report/StallGuard=X**. This will cause StallGuard data to be output to the USB/Serial port. The data will look like this. These are 4 readings directly before a stall was detected.
 
 ```
 [MSG:X Stallguard 0   SG_Val: 0168   Rate: 00352 mm/min SG_Setting:5]
