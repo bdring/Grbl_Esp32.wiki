@@ -12,17 +12,18 @@ The word **spindle** in Grbl can mean many things. Standard gcode does not suppo
 
 **Note:** Currently when you see RPM anywhere, it is referring to the gcode Snnnnn value. When used for lasers, etc it might mean something different. Just think of it as the proportional power power of the tool you are using.
 
- Spindles are defined in your machine definition file. The I/O pins you need to define depends on the spindle type you choose. The spindle type is selected by a `#define SPINDLE_TYPE xxxx` statement.  Grbl_ESP32 will default to `#define SPINDLE_TYPE SPINDLE_TYPE_PWM` which is the most common type. Here are the current types allowed.
+ Spindles are defined in your machine definition file. The I/O pins you need to define depends on the spindle type you choose. The spindle type is selected by a `#define SPINDLE_TYPE xxxx` statement.  Grbl_ESP32 will default to `#define SPINDLE_TYPE  SpindleType::PWM` which is the most common type. Here are the current types allowed.
 
 ```
-#define SPINDLE_TYPE     SPINDLE_TYPE_NONE 
-#define SPINDLE_TYPE     SPINDLE_TYPE_PWM
-#define SPINDLE_TYPE     SPINDLE_TYPE_RELAY
-#define SPINDLE_TYPE     SPINDLE_TYPE_LASER 
-#define SPINDLE_TYPE     SPINDLE_TYPE_DAC   
-#define SPINDLE_TYPE     SPINDLE_TYPE_HUANYANG
-#define SPINDLE_TYPE     SPINDLE_TYPE_BESC
-$define SPINDLE_TYPE     SPINDLE_TYPE_H2A 
+#define SPINDLE_TYPE     SpindleType::NONE 
+#define SPINDLE_TYPE     SpindleType::PWM
+#define SPINDLE_TYPE     SpindleType::RELAY
+#define SPINDLE_TYPE     SpindleType::LASER 
+#define SPINDLE_TYPE     SpindleType::DAC   
+#define SPINDLE_TYPE     SpindleType::HUANYANG
+#define SPINDLE_TYPE     SpindleType::BESC
+#define SPINDLE_TYPE     SpindleType::_10V
+#define SPINDLE_TYPE     SpindleType::H2A 
 ```
 
 SPINDLE_TYPE defines you default spindle type. It can be changed with a command like $Spindle/Type=PWM. 
@@ -31,11 +32,11 @@ When Grbl_ESP32 boots, it will send some messages to the USB/Serial port. It wil
 
 Below are the details for each spindle type.
 
-### SPINDLE_TYPE_NONE 
+### SpindleType::NONE 
 
 If your machine does not require a spindle, like a pen plotter,  choose this type. `#define SPINDLE_TYPE SPINDLE_TYPE_NONE` It will not use any I/O.
 
-### SPINDLE_TYPE_PWM
+### SpindleType::PWM
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_pwm.png)
 
@@ -52,7 +53,7 @@ Many speed control circuits for spindles use a PWM signal to set the speed. Here
 * $Spindle/PWM/Min Spindle PWM Min Value  Typically set to 0.
 * $Spindle/PWM/Max Spindle PWM Max Value. Typically set to 100.
 
-### SPINDLE_TYPE_RELAY
+### SpindleType::RELAY
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_relay.png)
 
@@ -65,7 +66,7 @@ If you are using a relay to turn on your spindle, you only want an on/off signal
 
 Because it is an on/off signal most of the $$ spindle settings will be ignored.
 
-### SPINDLE_TYPE_LASER
+### SpindleType::LASER
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_laser.png)
 
@@ -77,7 +78,7 @@ A laser is basically a PWM spindle with a few extra features. You want it to tur
 * Most PWM Settings also apply 
 * $GCode/LaserMode Set $GCode/LaserMode=1 for [laser mode](https://github.com/bdring/Grbl_Esp32/wiki/Laser-Mode)
 
-### SPINDLE_TYPE_DAC
+### SpindleType::DAC
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_pwm.png)
 
@@ -94,7 +95,7 @@ Here an a typical opamp circuit that can boost the 3.3v to a higher voltage. The
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/05/opamp.png)
 
-### SPINDLE_TYPE_HUANYANG
+### SpindleType::HUANYANG
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_huanyang.png)
 
@@ -106,7 +107,7 @@ This spindle mode talks to a Huanyang VFD (a very popular Chinese VFD) using an 
 * Optional `#define HUANYANG_RTS_PIN GPIO_NUM_nn` This pin controls whether data is being transmit or received.
 * $GCode/MaxS, $GCode/MinS. See PWM mode
 
-### SPINDLE_TYPE_BESC
+### SpindleType::BESC
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/besc_spindle.jpg)
 [Photo Credit](http://www.mycncuk.com/threads/3793-Diy-Brushless-Spindle)
@@ -118,7 +119,7 @@ This is a RC type brushless DC speed controller. It uses a special PWM signal to
 Example machine definition 
 
 ```C++
-#define SPINDLE_TYPE            SPINDLE_TYPE_BESC
+#define SPINDLE_TYPE            SpindleType::BESC
 #define SPINDLE_OUTPUT_PIN      GPIO_NUM_26
 ```
 
