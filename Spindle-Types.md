@@ -12,7 +12,7 @@ The word **spindle** in Grbl can mean many things. Standard gcode does not suppo
 
 **Note:** Currently when you see RPM anywhere, it is referring to the gcode Snnnnn value. When used for lasers, etc it might mean something different. Just think of it as the proportional power power of the tool you are using.
 
- Spindles are defined in your machine definition file. The I/O pins you need to define depends on the spindle type you choose. The spindle type is selected by a `#define SPINDLE_TYPE xxxx` statement.  Grbl_ESP32 will default to `#define SPINDLE_TYPE  SpindleType::PWM` which is the most common type. Here are the current types allowed.
+ Spindles are defined in your machine definition file. The I/O pins you need to define depends on the spindle type you choose. The spindle type is selected by a `#define SPINDLE_TYPE xxxx` statement.  Grbl_ESP32 will default to `SpindleType::NONE` which is the most common type. Here are the current types allowed.
 
 ```
 #define SPINDLE_TYPE     SpindleType::NONE 
