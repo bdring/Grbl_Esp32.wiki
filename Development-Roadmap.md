@@ -45,6 +45,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Allow multiple spindles and coolant pins. (Examples: Dual machining/laser type machines and M7 turns on multiple relays) 
 
 ## Recently Completed
+- Created $\<axis\>/MPos setting. This enables the old HOMING_FORCE_SET_ORIGIN and HOMING_FORCE_POSITIVE_SPACE features. [See wiki](https://github.com/bdring/Grbl_Esp32/wiki/Machine-Space-and-Homing)
 - Added [Dynamixel Servo](https://github.com/bdring/Grbl_Esp32/wiki/Dynamixel-Servos) Support
 - Update M62 and M63. Added M64, M65, & M67 
 - Combined RS485 spindle code
