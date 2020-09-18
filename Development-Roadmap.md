@@ -45,6 +45,8 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Allow multiple spindles and coolant pins. (Examples: Dual machining/laser type machines and M7 turns on multiple relays) 
 
 ## Recently Completed
+- Added Dynamixel Servo Support
+- Update M62 and M63. Added M64, M65, & M67 
 - Combined RS485 spindle code
 - Added H2A spindle VFD protocol (new Huanyang) 
 - Added Visual Studio support 
