@@ -31,4 +31,8 @@ You can invert individual limit switch pins with `#define INVERT_LIMIT_PIN_MASK 
 
 Note: a few I/O pins (34 through 39) require external pull ups (or down) resistors. If you do not have resistors on these pins, the I/O pin will "float" and not have a deterministic" state. Most ESP32 controller PCBs, that use these pins have a pull up installed already.
 
+### Homing FAQ
+
+- **Why does the axis move a little them give an ALARM 8?** This is normal behavior if switch is active before the homing starts. Grbl tries to clear the switch by moving away by the $Homing/Pulloff amount. Check the switch before homing. Is it touched? Does the status show it as touched? What is the status if you touch it?  
+
 
