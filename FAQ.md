@@ -61,7 +61,7 @@ Be sure you are not in laser mode. Send **$GCode/LaserMode=Off**. Laser mode pre
 
 If you need help it is very important to give us information regarding your configuration. Most of this information is only available on the USB/Serial serial port. The information is sent to the serial port because it is the only connection that is available during startup and during a crash. WiFi and Bluetooth run in firmware, so they will not be on at startup and will be lost during a crash.
 
-**Startup messages.**
+#### Startup messages.
 
 Grbl_ESP32 outputs messages at startup on the USB/Serial port. You can get the firmware to restart at any time by clicking the reset button on the module or by sending [ESP444]RESTART on the USB/Serial port. The message information looks something like this.
 
