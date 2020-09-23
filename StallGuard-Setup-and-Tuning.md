@@ -38,7 +38,7 @@ This is what the values mean...
 - **Rate: 400** This is the current step rate Grbl_ESP32 is producing. This should be close to your **$HomingSeek** value, but will rise and lower due to acceleration and deceleration
 - **SG_Setting:5** This is the current **$xStallGuard** setting.
 
-Set the **$HomingSeek** to a mid range value like 400mm/min.
+Set the **$HomingSeek** and **$Homing/Feed** to a mid range value like 400mm/min. They should be set the same when using StallGuard.
 
 Set the **$StallGuardTuning** to a typical value of 10.
 
@@ -52,6 +52,6 @@ Lower values = **$xStallGuard**  lower make it more sensitive.
 
 Try adjusting **$xStallGuard** up and down until you get a the best sensitivity without false triggers. Record your result. 
 
-Try different **$HomingSeek** values with the same process.
+Try different homing speed values with the same process.
 
 Use the best combination of values you find.
