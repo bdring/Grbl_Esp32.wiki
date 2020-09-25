@@ -81,7 +81,7 @@ Newbie, please initially stay away from these option
 ...partial list
 
 - **#define HOMING_INIT_LOCK** If defined Grbl will start in alarm mode until home or the alarm is cleared with **$X**
-- **#define HOMING_CYCLE_0** (0 through 5) This tells Grbl the order of axes to home and how many to home in each cycle. 
+- **$Homing/Cycle0** (0 through 5) This Setting tells Grbl the order of axes to home and how many to home in each cycle. Examples: $Homing/Cycle0=Z to home Z on the first cycle and $Homing/Cycle1=XY to home X and Y on the second cycle.
 - **#define N_HOMING_LOCATE_CYCLE 1** This is the count of pull off re-homes it does for improved accuracy. Typically a value of 1 is used. You can do up to 128. You can also change it to 0 if you just want the initial search to set the home position
 - **#define HOMING_SINGLE_AXIS_COMMANDS** This enables the $HX, $HY single access homing commands. Grbl_ESP32 has this enabled by default. If you have a machine like a delta, you may want to disable this.
 - **#define HOMING_FORCE_SET_ORIGIN** Normally Grbl sets it's machine work area in negative space (not defined), so if you have a 300mm X axis max travel and that axis homes in the negative direction. After homing your position will be -300 (plus whatever you pull off value is). This throws off a lot of newbies. They want their machine to be zero'd after homing. In reality you don't zero in machine space you zero work spaces like G54.  ([watch the video](https://www.youtube.com/watch?v=fGtbkVJBXyE))
