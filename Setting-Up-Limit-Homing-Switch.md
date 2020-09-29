@@ -59,6 +59,18 @@ You could enable software debouncing. This causes the firmware to ignore very sh
 
 Optional: Change to normally closed (N.C.) switches. Normally closed switches normally have low impedance connection to ground, which is harder to impart noise to. You could still have a noise issue when they open. You need to change the $5 setting for this. You can use N.C. switches when you use more than one switch per axis by putting them in a single wire loop through those switch. This loop may be more susceptible to noise though.
 
+#### Machine Definition
+
+You need to map switches to ESP32 pin numbers. You can map up to 2 switches per axis on up to 6 axes. Here are some examples.
+
+```C++
+#define X_LIMIT_PIN             GPIO_NUM_17
+#define Y_LIMIT_PIN             GPIO_NUM_4
+#define Y2_LIMIT_PIN            GPIO_NUM_2
+#define Z_LIMIT_PIN             GPIO_NUM_32
+
+```
+
 #### Settings
 
 There is more on the use of these settings in the text below.
