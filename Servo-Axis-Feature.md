@@ -2,6 +2,8 @@
 
 The servo axis feature allows you to use a hobby servo as an axis that is fully coordinated with stepper motors. Here is a link to a short video about the feature. You can use this feature on any and all axes.
 
+**Note:** If you have a simpler use for a servo, the [M67 & M68, analog output commands](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands) can quickly send a servo to a position.
+
 https://www.youtube.com/watch?v=mBn_ktAaM_M
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/02/20190219_095155.jpg)
