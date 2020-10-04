@@ -8,75 +8,30 @@ https://www.youtube.com/watch?v=mBn_ktAaM_M
 
 ## Setup
 
-**Step 1:** Add **#define USE_SERVO_AXES** to your machine definition file.
-
-**Step 2:** In your machine definition file you need to define the I/O pins you want to use for the PWM and the  millimeter range you want to map to the servo range. An example is shown below.  follow the same format for each axis you want. 
+In your machine definition file you need to define the I/O pins you want to use for the PWM and the  millimeter range you want to map to the servo range. An example is shown below.  Follow the same format for each axis you want. **Note:** the Z axis is used in all examples, but you can use this feature for any axis.
 
 ```
         // Required
-	#define SERVO_Z_PIN 		GPIO_NUM_14
-	#define SERVO_Z_RANGE_MIN	0.0
-	#define SERVO_Z_RANGE_MAX	30.0
-
-       // advanced options (see below)
-       #define SERVO_Z_HOMING_TYPE            SERVO_HOMING_TARGET // during homing it will instantly move to a target value
-       #define SERVO_Z_HOME_POS               SERVO_Z_RANGE_MAX // move to max during homing
-       #define SERVO_Z_MPOS                   false           // will not use mpos, uses work coordinates
-       #define SERVO_Z_DISABLE_ON_ALARM       true;
-       #define SERVO_Z_DISABLE_WITH_STEPPERS  true;
-		
+	#define SERVO_Z_PIN 		      GPIO_NUM_14
+        #define DEFAULT_Z_MAX_TRAVEL          5.0   // Range of travel is 5mm
+        #define DEFAULT_Z_HOMING_MPOS         5.0   // MPos will be set to 5mm after homing
+        #define Z_SERVO_CAL_MIN               1.0   // calibration factor for the minimum PWM duty
+        #define Z_SERVO_CAL_MAX               1.0   // calibration factor for the maximum PWM duty
 ```
 
 ### Direction Reversal
 
-You can reverse the direction of the servo just like you do with a stepper motor using the $3 setting.
+You can reverse the direction of the servo just like you do with a stepper motor by adding the axis letter to the $Stepper/DirInvert= setting.
 
 ### Calibration
 
-Calibration of the end points can be done with existing Grbl settings. This can help with servos that work outside the default PWM pulse range of 0.001sec to 0.002sec or if you need to tweak the range of the servo.
-
-The \$10x settings are used for stepper motor resolution which does not apply to servo motors, so this is used to calibrate the PWM signal for the low end of the travel range. It is used like a percentage. \$102=95 would apply 95% to the lower pulse length and change it from the default of 0.001 to 0.00095.
-
-The $13x settings are used for the upper end of the pulse range. This is normally used for max travel, but that is applied to servos in a different way. It applies a percentage to the upper end of the pulse range, just like the lower end example.
-
-You can only use the range of 20% to 180%. If you get errors like **[MSG:Servo cal ($132) Error: 300.0000 s/b between 20.00 and 180.00]**, it means you are outside that range. To fix this error send $102=100 to reset it to 100%
+Normally the PWM range is 1ms to 2ms. If your servo uses a wider range you can adjust the Z_SERVO_CAL_MIN and Z_SERVO_CAL_MAX values. They are multiplied by the default values. If Z_SERVO_CAL_MAX is 1.15, the maximum PWM would be 2.3ms (2ms x 1.15)/
 
 **Note:** Be careful, that your calibration values do not cause the servo to push against the physical range of the servo. It will damage the servo. If it is pushing against the physical stop, the servo will vibrate and get warm. Eventually it will overheat and fail. 
 
-Z Axis Example
+### Homing
 
-Start with $103=100 and $132=100. This would be 100% (no change) for both ends of travel. Use $102 to the lower end of travel and $132 to adjust the upper end of travel.
-
-### Optional behaviors
-
-These are set in the the machine definition file.
-
-**Homing:**
-
-```
-#define SERVO_Z_HOMING_TYPE SERVO_HOMING_OFF  // default ... nothing happen during homing
-// or
-#define SERVO_Z_HOMING_TYPE SERVO_HOMING_TARGET // goes to a specific location during homing
-#define SERVO_Y_HOME_POS 5.0 // this is the location```
-```
-
-**Alarms:** You can have the servo disable (manually movable) when the system is in alarm mode.
-
-```
-#define SERVO_Z_MPOS            false   // will not use mpos, uses work coordinates
-```
-
-**Stepper Disable:** You can have the servos hold position or disable during alarm and stepper disable states
-```
-#ifdef SERVO_Z_DISABLE_ON_ALARM        true;
-#define SERVO_Z_DISABLE_WITH_STEPPERS  true;
-```
-
-### Usage
-
-The range of the servo is mapped across the minimum and maximum axis positions given to the servo. If you go above or below the min and max on the axis, the servo will only go to the min or max. For example if you map an axis to 0mm to 25mm, the servo will never move less than the 0mm position. If you send it to -10mm, Grbl will say the axis is at -10mm, but the servo will only go as far as you set it up to go. If you then move it to 10mm, the servo will not move until the axis gets above 0mm.
-
-These positions are in the current work coordinate system. If you set an offset by zeroing an axis (or other methods) the servo will move if required. If you have no offset with the servo at 10mm and zero the axis, the servo will immediately move to the 0mm position. This is a method you can use to have the servos move to a specific location at turn on.
+If there is a homing cycle that includes an axis with a servo. The servo will rapidly move to the end of travel that is specified by the homing direction ($Homing/DirInver=)
 
 ### Setting Speed
 
