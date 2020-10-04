@@ -21,8 +21,16 @@
 
 * [Website](https://github.com/Denvi/Candle)
 
-## cncjs
+## CNCJS
+
+After connecting, click the reset button to sync Grbl_ESP32 and CNCJS
 
 <img src="https://cloud.githubusercontent.com/assets/447801/24392019/aa2d725e-13c4-11e7-9538-fd5f746a2130.png" width="400">
 
 * [Website](https://cnc.js.org/) 
+
+## Grbl-Plotter
+
+<img src="https://github.com/svenhb/GRBL-Plotter/raw/master/doc/GRBLPlotter_GUI.png" width="400">
+
+* [Website](https://github.com/svenhb/GRBL-Plotter)
