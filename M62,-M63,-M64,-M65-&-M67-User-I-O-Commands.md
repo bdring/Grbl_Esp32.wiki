@@ -30,8 +30,8 @@ Use P word to indicate digital output number (0-3)
 **Examples:**
 
 ```
-M62 P0
-M63 P0
+M62 P0  // turn digital pin 0 on
+M63 P0  // turn digital pin 0 off
 ```
 
 #### M67 - M68 Digital Output Control 
@@ -80,13 +80,13 @@ There are 4 pins for each type, numbered 0 to 3. The numbers for the digital and
 
 ### Analog Frequency
 
-Defining a frequency is optional. If you do not define one for a pin the default of 5000 will be used.
+Defining a frequency is optional. If you do not define one for a pin the default of 5000Hz will be used.
 
 ### Analog Resolution
 
 The resolution is dependent on the frequency used. The PWM is based on a 80MHz timer. If you have a 10KHz frequency, 80,000,000 / 10,000 gives you a maximum of an 8,000 count resolution. The resolution is based on bits, so you need to round down to the nearest bit value which would be 12 bit or 4096. The highest bit value allowed is 13 bits.
 
-This is all done behind the scenes, you only have to provide the frequency and duty.
+This is all done behind the scenes to give the highest resolution, you only have to provide the frequency (optional) and duty.
 
 ### Analog Duty
 
