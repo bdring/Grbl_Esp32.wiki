@@ -101,3 +101,5 @@ The standard pulse range for RC servos is 1ms to 2ms. Some servos have a wider r
 With a 50Hz frequency the period is 20ms. Therefore a 1ms pulse is 5.00% duty and a 2ms pulse is 10.00% duty. Use the 2 values to to go from one end of travel to the other. You can use values in between to go to other positions. You can experiment with a little less or more if you servos have a bigger range.  Servos do not have great resolution, so small changes in the duty may not affect position.
 
 You can also set the duty to 0%. This generally turns a servo off and allows it to free wheel and not draw much power.
+
+The servo will move as fast as it can to the target. The next gcode will occur right away. If you need to wait for the servo to move, you should add a [G4 Px.xx](https://linuxcnc.org/docs/2.6/html/gcode/gcode.html#sec:G4-Dwell) command.
