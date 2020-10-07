@@ -12,7 +12,7 @@ The word **spindle** in Grbl can mean many things. Standard gcode does not suppo
 
 **Note:** Currently when you see RPM anywhere, it is referring to the gcode Snnnnn value. When used for lasers, etc it might mean something different. Just think of it as the proportional power power of the tool you are using.
 
- Spindles are defined in your machine definition file. The I/O pins you need to define depends on the spindle type you choose. The spindle type is selected by a `#define SPINDLE_TYPE xxxx` statement.  Grbl_ESP32 will default to `SpindleType::NONE` which is the most common type. Here are the current types allowed.
+ Spindles are defined in your machine definition file. The I/O pins you need to define depends on the spindle type you choose. The spindle type is selected by a `#define SPINDLE_TYPE SpindleType::XXXXX` statement.  Grbl_ESP32 will default to `SpindleType::NONE` which is the most common type. Here are the current types allowed.
 
 ```
 #define SPINDLE_TYPE     SpindleType::NONE 
@@ -34,7 +34,7 @@ Below are the details for each spindle type.
 
 ### SpindleType::NONE 
 
-If your machine does not require a spindle, like a pen plotter,  choose this type. `#define SPINDLE_TYPE SPINDLE_TYPE_NONE` It will not use any I/O.
+If your machine does not require a spindle, like a pen plotter,  choose this type. `#define SPINDLE_TYPE SpindleType::NONE` It will not use any I/O.
 
 ### SpindleType::PWM
 
@@ -42,7 +42,7 @@ If your machine does not require a spindle, like a pen plotter,  choose this typ
 
 Many speed control circuits for spindles use a PWM signal to set the speed. Here are the things you need in your machine definition file.
 
-* Required `#define SPIDLE_TYPE SPINDLE_TYPE_RELAY` 
+* Required `#define SPIDLE_TYPE SpindleType::PWM` 
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the PWM input on the speed controller.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want a spindle enable signal.
 * Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
@@ -59,7 +59,7 @@ Many speed control circuits for spindles use a PWM signal to set the speed. Here
 
 If you are using a relay to turn on your spindle, you only want an on/off signal. an accidental PWM signal could destroy the relay. The ESP32 does not have enough current to directly drive a relay. You should use a driver circuit for that. Here are the settings you need in your machine definition file.
 
-* Required `#define SPIDLE_TYPE SPINDLE_TYPE_PWM 
+* Required `#define SPIDLE_TYPE SpindleType::RELAY
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the relay circuit.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
 * Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
@@ -72,7 +72,7 @@ Because it is an on/off signal most of the $$ spindle settings will be ignored.
 
 A laser is basically a PWM spindle with a few extra features. You want it to turn off when the machine is doing a rapid move or is paused. It can also do a speed compensation feature. If you are engraving you want the laser to proportionally reduce the power when it is accelerating or decelerating. Use the M4 command, normally used for counter clockwise rotation, to enable this feature.
 
-* Required `#define SPIDLE_TYPE SPINDLE_TYPE_LASER`
+* Required `#define SPIDLE_TYPE SpindleType::LASER`
 * Required `#define SPINDLE_PWM_PIN GPIO_NUM_nn` where nn is the pin number. 
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
 * Most PWM Settings also apply 
@@ -84,7 +84,7 @@ A laser is basically a PWM spindle with a few extra features. You want it to tur
 
 Some spindle speed controller have an analog input. This mode uses the DAC (digital to analog) on the ESP32 to output an analog signal. You will probably need to run the output through an opamp to amplify the ESP32's 0-3.3V  range to the 0-5V or 0-10V range the speed controller needs.
 
-* Required `#define SPIDLE_TYPE SPINDLE_TYPE_DAC` 
+* Required `#define SPIDLE_TYPE SpindleType::DAC` 
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the relay circuit.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
 * Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
@@ -101,7 +101,7 @@ Here an a typical opamp circuit that can boost the 3.3v to a higher voltage. The
 
 This spindle mode talks to a Huanyang VFD (a very popular Chinese VFD) using an RS485 serial connection. It can control the speed and which direction the spindle should turn. The ESP32 can create the signals, but not the differential voltages required for the RS485. A 3.3V TTL to RS485 needs to be used. The MAX485CSA works well for this.
 
-* Required `#define SPIDLE_TYPE SPINDLE_TYPE_PWM` 
+* Required `#define SPIDLE_TYPE SpindleType::HUANYANG` 
 * Required `#define HUANYANG_TXD_PIN GPIO_NUM_nn` This is the transmit data pin.
 * Optional `#define SPINDLE_RXD_PIN GPIO_NUM_nn` This is the receive data pin.
 * Optional `#define HUANYANG_RTS_PIN GPIO_NUM_nn` This pin controls whether data is being transmit or received.
