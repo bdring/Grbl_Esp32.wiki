@@ -12,7 +12,7 @@ Grbl allows up to 4 basic control switches These switches these are
 Feed Hold, also known as hold or pause is used to stop a job quickly without loosing your position. This might be used if you see the spindle is headed for a clamp. It should not be used as a replacement for an E-Stop. The hold state can be resumed with the start button. You can quit the job in the hold state with the reset button. You define the I/O for the hold button with...
 
 ```C++
-#define #define CONTROL_FEED_HOLD_PIN   GPIO_NUM_XX
+#define CONTROL_FEED_HOLD_PIN   GPIO_NUM_XX
 ```
 
 ### Cycle Start
