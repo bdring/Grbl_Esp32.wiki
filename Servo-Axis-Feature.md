@@ -37,9 +37,13 @@ If there is a homing cycle that includes an axis with a servo. The servo will ra
 
 ### Setting Speed
 
-You can control the speed and acceleration of a servo, just like you can a stepper motor. The $110-$115 settings will control the max speed and the $120-$125 will control the acceleration. You can then control its speed (feedrate) though gcode, like any other axis.
+You can control the speed and acceleration of a servo, just like you can a stepper motor. The $<axis>/MaxRate ($110-$115) settings will control the max speed and the $<axis>/Acceleration ($120-$125) settings will control the acceleration. You can then control its speed (feedrate) though gcode, like any other axis.
 
 It is a little trickier to tune the max speed and acceleration than a stepper motor. The servo will have its own max speed and acceleration. If you try to go faster, the servo will still work, but won't be able to keep up with the speed Grbl expects it to be running at. If the feedrate is slower than the servo's natural max. speed, the servo will follow that slower speed. The best approach is to slowly increase the speed until the servo does not appear to go any faster than the previous setting.
+
+### Enable / Disable
+
+When motors disable due to the $Stepper/IdleTime setting or other reasons, the PWM signal will be turned off. Most servos will not hold position in this mode and can be moved by had. When they are enabled, the PWM will be set to the current axis position. If you manually moved the servo, you will see a quick move to the correct position.
 
 ### Important Things to Consider
 
