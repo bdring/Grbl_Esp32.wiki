@@ -11,7 +11,7 @@
  * [G38.2, G38.3, G38.4, G38.5](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g38): Probing
  * [G40](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g40): Cutter Radius Compensation Modes OFF (Only)
  * [G43.1, G49](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g43): Dynamic Tool Length Offsets
- * [G53](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g53): Move in Absolute Coordinates
+ * [G53](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g53): Move in Machine Coordinates
  * [G54, G55, G56, G57, G58, G59](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g54-g59.3): Work Coordinate Systems
  * [G61](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g61-g61.1): Path Control Modes
  * [G80](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g80): Motion Mode Cancel
@@ -22,9 +22,11 @@
  * [G93, G94](http://www.linuxcnc.org/docs/html/gcode/g-code.html#gcode:g93-g94-g95): Feedrate Modes
  * [M0, M2, M30](http://www.linuxcnc.org/docs/html/gcode/m-code.html#mcode:m2-m30): Program Pause and End
  * [M3, M4, M5](http://www.linuxcnc.org/docs/html/gcode/m-code.html#mcode:m3-m4-m5): Spindle Control
+ * [M6](http://linuxcnc.org/docs/html/gcode/m-code.html#mcode:m6) Tool changing
  * [M7 , M8, M9](http://www.linuxcnc.org/docs/html/gcode/m-code.html#mcode:m7-m8-m9): Coolant Control
  * M56 : Parking Motion Override Control
- * [M62, M63](http://www.linuxcnc.org/docs/html/gcode/m-code.html#mcode:m62-m65) Digital Output Control ([Grbl_ESP32 wiki](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands))
+ * [M62, M63, M64, M65](http://www.linuxcnc.org/docs/html/gcode/m-code.html#mcode:m62-m65) Digital Output Control ([Grbl_ESP32 wiki](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands))
+ * [M67](http://linuxcnc.org/docs/html/gcode/m-code.html#mcode:m67) Analog Pin Control
 
 ### Comments
 
