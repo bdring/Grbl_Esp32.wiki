@@ -14,7 +14,7 @@ In your machine definition file you need to define the I/O pins you want to use 
 
 ```
         // Required
-	#define SERVO_Z_PIN 		      GPIO_NUM_14
+	#define Z_SERVO_PIN 		      GPIO_NUM_14
         #define DEFAULT_Z_MAX_TRAVEL          5.0   // Range of travel is 5mm
         #define DEFAULT_Z_HOMING_MPOS         5.0   // MPos will be set to 5mm after homing
         #define Z_SERVO_CAL_MIN               1.0   // calibration factor for the minimum PWM duty
