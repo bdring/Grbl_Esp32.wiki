@@ -62,6 +62,15 @@ either the serial port is no longer connected via the USB cable, or that serial 
 
 For solutions to some other possible upload problems, refer to [Other Firmware Upload Errors](#Other_Firmware_Upload_Errors) below.
 
+### Compiler Warnings
+
+You may see several warnings during the compile. Most of them come from libraries and should be ignored.
+
+- WARNING: library TMCStepper claims to run on avr architecture(s)
+- Multiple libraries were found for "SD.h"
+- Multiple libraries were found for "WiFi.h"
+- ..and some others
+
 ### Startup Info
 
 After you have uploaded the firmware, connect to the serial port with the Arduino Serial Monitor (you can use any terminal emulator or GCode Sender program if you prefer).  Press the ESP32 reset button, then you should see a startup message like this
