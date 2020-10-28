@@ -55,7 +55,8 @@ If there is an entry in the "Grbl Name" column, the command exists in "classic G
 |ExtendedSettings/List|$+|||Show list of extended numbered settings and their current values.  Extended settings include those in classic GRBL plus numbered settings that were introduced by Grbl_ESP32 prior to the new settings framework|
 |Settings/List|$S|||Show list of all settings by textual name and their current values|
 |GrblNames/List|$L|||Show the correspondence between numbered settings and textual names|
-|ErrorCodes/List|$E||number|Show the error numbers and their descriptions.  If a value is provided, for example $e=5, show the description of only that error number.|
+|Errors/List|$E||number|Show the error numbers and their descriptions.  If a value is provided, for example $e=5, show the description of only that error number.|
+|Alarms/List|$A||number|Show the alarm numbers and their descriptions.  If a value is provided, for example $A=5, show the description of only that error number.|
 |Jog|$J|$J|jogspec|[Perform a jog operation](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#jline---run-jogging-motion).  See also [Grbl Jog Specification](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging) |
 |GCode/Offsets|$#|$#||[Show the GCode parameters such as work offsets](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#---view-gcode-parameters)|
 |GCode/Modes|$G|$G||[Show the GCode parser state](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#g---view-gcode-parser-state)|
