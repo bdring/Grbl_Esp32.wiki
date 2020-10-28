@@ -10,13 +10,10 @@ This project requires a lot of work and often expensive items for testing. Pleas
 
 
 ## Grbl (Note: Donations help get roadmap items done)
- - Fix COREXY midTbot resolution issue. Currently x asix resolution needs to be 2x actual. Verify feed rate during fix.
- - Add M67 command to control analog (PWM) output to user defined pins
  - Add option to turn off spindle enable in laser mode. This can be used to have a laser and spindle on the same machine.
  - Support more trinamic driver types (UART).
  - Backlash compensation
  - Microstep level control via MS pins for stepstick drivers
- - Allow multiple limit switches for an axis for use with flexible controllers
  - Have the relay spindle refuse to operate in laser mode to prevent damage. 
  - Add external fault inputs for stepper drivers, etc.
  - Add extended diagnostics to Trinamic motors
@@ -45,6 +42,7 @@ This project requires a lot of work and often expensive items for testing. Pleas
  - Allow multiple spindles and coolant pins. (Examples: Dual machining/laser type machines and M7 turns on multiple relays) 
 
 ## Recently Completed
+- Fixed COREXY midTbot feedrate and resolution issue.
 - Created $\<axis\>/MPos setting. This enables the old HOMING_FORCE_SET_ORIGIN and HOMING_FORCE_POSITIVE_SPACE features. [See wiki](https://github.com/bdring/Grbl_Esp32/wiki/Machine-Space-and-Homing)
 - Added [Dynamixel Servo](https://github.com/bdring/Grbl_Esp32/wiki/Dynamixel-Servos) Support
 - Update M62 and M63. Added M64, M65, & M67 
