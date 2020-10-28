@@ -105,8 +105,11 @@ Decoding stack results
 0x4008a165: vPortTaskWrapper at /home/runner/work/esp32-arduino-lib-builder/esp32-arduino-lib-builder/esp-idf/components/freertos/port.c line 143
 ```
 
+### Can the serial port baud rate be change from 115200
 
+Yes, there is a defined value in the Config.h file that can be changed. It is limited by the USB/Serial chip on your ESP32 module, but typically these can go quite high. We have regularly tested it at 2000000 without any issues.
 
+We chose the default to be 115200, because that is the default rate of regular Grbl and the default of most senders. Typically only really fast laser engraving can benefit from a higher baud rate.
 
 
 
