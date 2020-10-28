@@ -133,6 +133,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Limits/Invert|5|Flag||ON|||[Limit switch active high (off) or low (on)](#limitsinvert-or-5---limit-pins-invert-boolean)|
 |Probe/Invert|6|Flag||OFF|||[Probe switch active high (off) or low (on)](#probeinvert-or-6---probe-pin-invert-boolean)|
 |Report/Status|10|Int||1|0|2|[Fields to include in real-time reports](#reportstatus-or-10---status-report-mask)|
+|Errors/Verbose||Flag||OFF |||[Text verses numbers for errors](#$Errors/Verbose---Show-error-test-or-error-number)|
 |GCode/JunctionDeviation|11|Float||0.01|0|10|[Controls motion around sharp corners](#gcodejunctiondeviation-or-11---junction-deviation-mm)|
 |GCode/ArcTolerance|12|Float||0.002|0|1|[Controls accuracy of arc tracing](#arctolerance-or-12--arc-tolerance-mm)|
 |Report/Inches|13|Flag||OFF|||[Report in mm (off) or inches (on)](#reportinches-or-13---report-inches-boolean)|
@@ -345,6 +346,10 @@ Use the table below enables and disable reporting options. Simply add the values
 | Position Type | 0     | Enable `WPos:` Disable `MPos:`.                              |
 | Position Type | 1     | Enable `MPos:`. Disable `WPos:`.                             |
 | Buffer Data   | 2     | Enabled `Buf:` field appears with planner and serial RX available buffer. |
+
+#### $Errors/Verbose - Show error test or error number
+
+Set $Errors/Verbose=On if you want to see a text description of the error, rather than a number. This is a Grbl 0.9 type behavior. Grbl 1.0 changed to numbers to make room for other features. Some senders do not care, but some may have problems with the Grbl 0.9 error reporting.
 
 #### $GCode/JunctionDeviation or $11 - Junction deviation, mm
 
