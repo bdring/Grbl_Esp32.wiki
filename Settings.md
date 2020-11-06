@@ -163,6 +163,8 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Spindle/PWM/Off|34|Float|percent|0|0|100|[Value to turn spindle off](#spindlepwmoff-or-34---spindle-pwm-off--extended-setting)|
 |Spindle/PWM/Min|35|Float|percent|0|0|100|[Minimum value for running spindle](#spindlepwmmin-or-35---spindle-pwm-min-extended-setting)|
 |Spindle/PWM/Max|36|Float|percent|100|0|100|[Maximum value for running spindle](#spindlepwmmax-or-36---spindle-pwm-max--extended-setting)|
+|Spindle/Delay/SpinUp||Float|percent|0|0|30|[Time in seconds]|
+|Spindle/Delay/SpinDown||Float|percent|0|0|30|[Time is seconds]|
 |Spindle/Enable/Invert | |Flag||Off|||Inverts the spindle enable output|
 |Spindle/PWM/Invert | |Flag||Off|||Inverts the spindle output|
 |Spindle/Enable/OffWithSpeed | |Flag||Off|||Enable will be off at 0 RPM Regardless of M3/M4/M5|
