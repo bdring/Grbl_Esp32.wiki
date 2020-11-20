@@ -27,7 +27,7 @@ You can reverse the direction of the servo just like you do with a stepper motor
 
 ### Calibration
 
-Normally the PWM range is 1ms to 2ms. If your servo uses a wider range or you want to restrict the travel, you can adjust the Z_SERVO_CAL_MIN and Z_SERVO_CAL_MAX values. They are multiplied by the default values. If Z_SERVO_CAL_MAX is 1.15, the maximum PWM would be 2.3ms (2ms x 1.15). These are settings that can be adjusted live. Go the the end you want to adjust and tweak the $<axis>/RcServo/Cal/Min or $<axis>/RcServo/Cal/Max values depending on the end you are at.
+Normally the PWM range is 1ms to 2ms. If your servo uses a wider range or you want to restrict the travel, you can adjust the Z_SERVO_CAL_MIN and Z_SERVO_CAL_MAX values. They are multiplied by the default values. If Z_SERVO_CAL_MAX is 1.15, the maximum PWM would be 2.3ms (2ms x 1.15). These are settings that can be adjusted live. Go the the end you want to adjust and tweak the $X/RcServo/Cal/Min or $X/RcServo/Cal/Max values depending on the end you are at.
 
 **Note:** Be careful, that your calibration values do not cause the servo to push against the physical range of the servo. It will damage the servo. If it is pushing against the physical stop, the servo will vibrate and get warm. Eventually it will overheat and fail. 
 
