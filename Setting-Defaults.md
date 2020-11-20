@@ -124,3 +124,15 @@ Note: You can see all the values that you have changed from the defaults by send
 | $B/StallGuard                | DEFAULT_B_STALLGUARD                       | 
 | $C/StallGuard                | DEFAULT_C_STALLGUARD                       | 
 | $Errors/Verbose              | DEFAULT_VERBOSE_ERRORS                     | 
+| $X/RcServo/Cal/Min | X_SERVO_CAL_MIN | 
+| $Y/RcServo/Cal/Min | Y_SERVO_CAL_MIN | 
+| $Z/RcServo/Cal/Min | Z_SERVO_CAL_MIN | 
+| $A/RcServo/Cal/Min | A_SERVO_CAL_MIN | 
+| $B/RcServo/Cal/Min | B_SERVO_CAL_MIN | 
+| $C/RcServo/Cal/Min | C_SERVO_CAL_MIN | 
+| $X/RcServo/Cal/Max | X_SERVO_CAL_MAX | 
+| $Y/RcServo/Cal/Max | Y_SERVO_CAL_MAX | 
+| $Z/RcServo/Cal/Max | Z_SERVO_CAL_MAX | 
+| $A/RcServo/Cal/Max | A_SERVO_CAL_MAX | 
+| $B/RcServo/Cal/Max | B_SERVO_CAL_MAX | 
+| $C/RcServo/Cal/Max | C_SERVO_CAL_MAX | 
