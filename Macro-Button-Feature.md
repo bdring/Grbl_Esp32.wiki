@@ -55,11 +55,9 @@ Basic macros are implemented using settings. **$User/Macro0=** assigns a macro t
 
 - **Single Command**: This can be any command or gcode. Example:**$User/Macro0=$H**
 - **Multiple commands**: Place and ampersand "&" between commands (limit 250 chars). Example: **$User/Macro0=G90&G53G0Z-1&G0X0Y0**
-- **File from SD Card: Example**: Use the $SD/Run command and a filename Example: **$User/Macro0=$SD/Run=/foo.nc**
-- **File from ESP32 Flash File System**:  Use the $LocalFS/Run command and a filename. Example: **$User/Macro0=$LocalFS/Run=/bar.nc**
-
-**Note:** Do a **$SD/List** or **$LocalFS/List** command to see the exact format of the filename to use (slashes, etc) when specifying files.  
-
+- **File from SD Card: Example**: Use the $SD/Run command and a filename Example: **$User/Macro0=$SD/Run=foo.nc**
+- **File from ESP32 Flash File System**:  Use the $LocalFS/Run command and a filename. Example: **$User/Macro0=$LocalFS/Run=bar.nc**
+  
 A file can be gcode, most Grbl_ESP32 commands and settings or a mixture of both. 
 
 You must be in the idle state to execute button macros.
