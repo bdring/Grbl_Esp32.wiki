@@ -315,7 +315,8 @@ This setting inverts the direction signal for each axis. By default, Grbl assume
 
 As with Stepper/StepInvert, you can either list the axes by letter, or use the numeric bit mask form with the table above.
 
-For example, to invert the Y axis direction only, send either `$Stepper/DirInvert=y` or `$3=2`.
+For example, to invert the Y axis direction only, send either `$Stepper/DirInvert=Y` or `$3=2`.
+To invert both Y and Z, send either $Stepper/DirInvert=YZ or $3=6.
 
 #### $Stepper/EnableInvert or $4 - Step enable invert, boolean
 
