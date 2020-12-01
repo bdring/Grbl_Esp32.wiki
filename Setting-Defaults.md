@@ -26,7 +26,7 @@ Note: You can see all the values that you have changed from the defaults by send
 | $Notification/Type           | DEFAULT_NOTIFICATION_TYPE                  | 
 | $Notification/T1             | DEFAULT_TOKEN                              | 
 | $Notification/T2             | DEFAULT_TOKEN                              | 
-| $Notification/TS=            | DEFAULT_TOKEN                              | 
+| $Notification/TS             | DEFAULT_TOKEN                              | 
 | $Homing/Cycle5               | DEFAULT_HOMING_CYCLE_5                     | 
 | $Homing/Cycle4               | DEFAULT_HOMING_CYCLE_4                     | 
 | $Homing/Cycle3               | DEFAULT_HOMING_CYCLE_3                     | 
@@ -46,20 +46,20 @@ Note: You can see all the values that you have changed from the defaults by send
 | $GCode/JunctionDeviation     | DEFAULT_JUNCTION_DEVIATION                 | 
 | $GCode/ArcTolerance          | DEFAULT_ARC_TOLERANCE                      | 
 | $Report/Inches               | DEFAULT_REPORT_INCHES                      | 
-| $Limits/Soft=Off             | DEFAULT_SOFT_LIMIT_ENABLE                  | 
-| $Limits/Hard=Off             | DEFAULT_HARD_LIMIT_ENABLE                  | 
-| $Homing/Enable=On            | DEFAULT_HOMING_ENABLE                      | 
-| $Homing/DirInvert=XY         | DEFAULT_HOMING_DIR_MASK                    | 
-| $Homing/Squared=             | DEFAULT_HOMING_SQUARED_AXES                | 
-| $Homing/Feed=200.000         | DEFAULT_HOMING_FEED_RATE                   | 
-| $Homing/Seek=3500.000        | DEFAULT_HOMING_SEEK_RATE                   | 
-| $Homing/Debounce=250.000     | DEFAULT_HOMING_DEBOUNCE_DELAY              | 
-| $Homing/Pulloff=1.000        | DEFAULT_HOMING_PULLOFF                     | 
-| $GCode/MaxS=1000.000         | DEFAULT_SPINDLE_RPM_MAX                    | 
-| $GCode/MinS=0.000            | DEFAULT_SPINDLE_RPM_MIN                    | 
-| $GCode/LaserMode=Off         | DEFAULT_LASER_MODE                         | 
-| $GCode/Line1=                |                                            | 
-| $GCode/Line0=                |                                            | 
+| $Limits/Soft                 | DEFAULT_SOFT_LIMIT_ENABLE                  | 
+| $Limits/Hard                 | DEFAULT_HARD_LIMIT_ENABLE                  | 
+| $Homing/Enable               | DEFAULT_HOMING_ENABLE                      | 
+| $Homing/DirInvert            | DEFAULT_HOMING_DIR_MASK                    | 
+| $Homing/Squared              | DEFAULT_HOMING_SQUARED_AXES                | 
+| $Homing/Feed                 | DEFAULT_HOMING_FEED_RATE                   | 
+| $Homing/Seek                 | DEFAULT_HOMING_SEEK_RATE                   | 
+| $Homing/Debounce             | DEFAULT_HOMING_DEBOUNCE_DELAY              | 
+| $Homing/Pulloff              | DEFAULT_HOMING_PULLOFF                     | 
+| $GCode/MaxS                  | DEFAULT_SPINDLE_RPM_MAX                    | 
+| $GCode/MinS                  | DEFAULT_SPINDLE_RPM_MIN                    | 
+| $GCode/LaserMode             | DEFAULT_LASER_MODE                         | 
+| $GCode/Line1                 |                                            | 
+| $GCode/Line0                 |                                            | 
 | $Spindle/Enable/Invert       | DEFAULT_INVERT_SPINDLE_ENABLE_PIN          | 
 | $Spindle/Enable/OffWithSpeed | DEFAULT_SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED | 
 | $Spindle/Delay/SpinDown      | DEFAULT_SPINDLE_DELAY_SPINDOWN             | 
@@ -106,9 +106,9 @@ Note: You can see all the values that you have changed from the defaults by send
 | $B/Current/Run               | DEFAULT_B_CURRENT                          | 
 | $C/Current/Run               | DEFAULT_C_CURRENT                          | 
 | $X/Current/Hold              | DEFAULT_X_HOLD_CURRENT                     | 
-| $Y/Current/Hold=             | DEFAULT_Y_HOLD_CURRENT                     | 
+| $Y/Current/Hold              | DEFAULT_Y_HOLD_CURRENT                     | 
 | $Z/Current/Hold              | DEFAULT_Z_HOLD_CURRENT                     | 
-| $A/Current/Hold\\            | DEFAULT_A_HOLD_CURRENT                     | 
+| $A/Current/Hold              | DEFAULT_A_HOLD_CURRENT                     | 
 | $B/Current/Hold              | DEFAULT_B_HOLD_CURRENT                     | 
 | $C/Current/Hold              | DEFAULT_C_HOLD_CURRENT                     | 
 | $X/Microsteps                | DEFAULT_X_MICROSTEPS                       | 
