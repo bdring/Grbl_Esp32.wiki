@@ -73,7 +73,7 @@ You may see several warnings during the compile. Most of them come from librarie
 
 ### Startup Info
 
-After you have uploaded the firmware, connect to the serial port with the Arduino Serial Monitor (you can use any terminal emulator or GCode Sender program if you prefer).  Press the ESP32 reset button, then you should see a startup message like this
+After you have uploaded the firmware, connect to the serial port with the Arduino Serial Monitor at 115200 baud (you can use any terminal emulator or GCode Sender program if you prefer).  Press the ESP32 reset button, then you should see a startup message like this
 
 ![SerialMonitorStartupInfo](https://user-images.githubusercontent.com/4861133/74613020-bdf98780-50ae-11ea-9ba5-c92a7a16ec9c.png)
 
