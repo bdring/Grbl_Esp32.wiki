@@ -289,3 +289,6 @@ A better approach is for controllers to provide a mechanism whereby
 the sender can inquire about the set of configuration options, with
 the results returned in a self-describing human-understandable format.
 (This might become the topic of a future proposal.)
+
+**Author:**
+The author of this proposal, Mitch Bradley, is a developer/contributor to the CNCjs sender, the Grbl_Esp32 controller firmware, and the g2core controller firmware.
