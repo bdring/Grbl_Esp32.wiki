@@ -26,5 +26,41 @@ Typically the position is reported in the new system. On a polar machine, for ex
 
 Right now all gcode must be G0 and G1 lines. Arcs are not supported. Many CAM programs do this anyway or at least have a method to output only lines.
 
+## CoreXY
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/12/corexy.jpg" width="300">
+
+CoreXY is a type of machine where 2 motors cooperate to create motion in the XY plane. This is usually done to simplify the machine and can move the heavy motors off of the moving parts to increase performance.
+
+Traditional Grbl had this built in to the main code. It did that because it was the only exotic motion type it supported and CoreXY is relatively simple implementation. When Grbl_ESP32 added the capability to add any type of kinematic, it made no sense to leave one in the main code.
+
+#### Setup
+
+You need to place the following lines in your machine definition.
+
+```
+#define CUSTOM_CODE_FILENAME    "../Custom/CoreXY.cpp" // This file has the function needed for CoreXY
+ 
+#define USE_KINEMATICS      // there are kinematic equations for this machine
+#define USE_FWD_KINEMATICS  // Report in cartesian, not the actual motor positions
+#define USE_MACHINE_INIT    // This machine requires custom initialization
+#define USE_CUSTOM_HOMING   // Special 2 motor motion is required to home each axis 
+```
+
+#### Other items
+
+The homing is complicated by having to use two motors for each homing direction. Only use 1 axis homing cycle ($Homing/Cycle1=X not $Homing/Cycle1=XY) 
+
+#### MidTbot
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/12/midtbot.jpg" width="300">
+
+This is very close to a CoreXY, but the motors move. Since the motors move in the X axis, the resolution and speed of moves with some X direction are effected. Add the following line to the group above and correction factors will be applied.
+
+```
+#define MIDTBOT             // Apply the midTbot compensation
+```
+
+
 
 
