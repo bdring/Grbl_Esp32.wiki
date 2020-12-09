@@ -2,7 +2,7 @@
 
 ### ---- For Discussion and Comment (not implemented yet) ---
 
-Grbl has a standard for [non queried feedback](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Interface#message-summary). It uses the use a **[MSG: xxxx]** format. Senders can do what they want with these messages, but must be able to deal with or ignore any that are in this format. The primary reader of these is human eyes. It is not a protocol.
+Grbl has a standard for [non queried feedback](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Interface#message-summary). It uses the use a **[MSG: xxxx]** format. Senders can do what they want with these messages, but must be able to deal with or ignore any that are in this format. The primary reader of these messages is human eyes. It is not a protocol.
 
 ### Grbl ESP32
 
@@ -24,7 +24,7 @@ Use the **grbl_msg_sendf(...)** function.
 
 - Start with axis letter or item number if applicable. Do not include the word axis if it is obvious from the letter.
 - Descriptions shall have first word capitalized only
-- Each parameter should be capitalized followed by a colon
+- Each parameter should be capitalized followed by a colon. No space after the colon
 - Use the GPIO formatting function for consistency
 
 The messages below are formatted correctly 
