@@ -34,32 +34,51 @@ CoreXY is a type of machine where 2 motors cooperate to create motion in the XY 
 
 Traditional Grbl had this built in to the main code. It did that because it was the only exotic motion type it supported and CoreXY is relatively simple implementation. When Grbl_ESP32 added the capability to add any type of kinematic, it made no sense to leave one in the main code.
 
-#### Setup
+Restrictions
 
-You need to place the following lines in your machine definition.
+- Only XY and can use the CoreXY
+- 3 Axes max (no ABC axes)
+- You cannot put more than one axis on a homing cycle
+- You cannot have any dual motor (ganged) axes.
+
+### Machine Definition
+
+Add the following lines to your machine definition
 
 ```
-#define CUSTOM_CODE_FILENAME    "../Custom/CoreXY.cpp" // This file has the function needed for CoreXY
- 
+#define CUSTOM_CODE_FILENAME    "../Custom/CoreXY.cpp"
+
 #define USE_KINEMATICS      // there are kinematic equations for this machine
-#define USE_FWD_KINEMATICS  // Report in cartesian, not the actual motor positions
-#define USE_MACHINE_INIT    // This machine requires custom initialization
-#define USE_CUSTOM_HOMING   // Special 2 motor motion is required to home each axis 
+#define USE_FWD_KINEMATICS  // report in cartesian
+#define USE_MACHINE_INIT    // There is some custom initialization for this machine
+#define USE_CUSTOM_HOMING
 ```
 
-#### Other items
-
-The homing is complicated by having to use two motors for each homing direction. Only use 1 axis homing cycle ($Homing/Cycle1=X not $Homing/Cycle1=XY) 
-
-#### MidTbot
-
-<img src="http://www.buildlog.net/blog/wp-content/uploads/2020/12/midtbot.jpg" width="300">
-
-This is very close to a CoreXY, but the motors move. Since the motors move in the X axis, the resolution and speed of moves with some X direction are effected. Add the following line to the group above and correction factors will be applied.
+  If you are using a midTbot style machine add this line too.
 
 ```
-#define MIDTBOT             // Apply the midTbot compensation
+#define MIDTBOT             // applies the geometry correction to the kinematics 
 ```
+
+
+
+### Setting up the motors
+
+CoreXY coordinates 2 motors to move an end effector in XY. Even a move only in the X direction requires both motors to move. This is done through some kinematic equations. Internally Grbl_ESP32 applies things like resolution and direction to individual motors. 
+
+If the direction needs to be corrected you need to keep this in mind. The process below should be followed to get the direction working properly.
+
+Completely build the XY assembly. Manually hold one motor still and turn the other by hand in the clockwise direction. Find the motor that moves the end effector in the positive X and positive Y direction at the same time while the other is held still. This motor will be connected to the X motor driver on your controller. The other will be connected to the Y motor on your controller.
+
+The next step is to check that the motors are moving in the right direction. Check the current mode with a **?** command. If it is in Alarm mode, clear it by sending **$X**. Then send **G91G0**. This will put Grbl into incremental mode, so it is easy to move. Send **$Stepper/DirInvert=** to clear any direction inverts.
+
+### Checking X Motor.
+
+Send **X5Y5**. The X motor should spin clockwise and the end effector should move in positive X and Y. You can do this multiple times if you need to. If it does not move in the right direction, send **$Stepper/DirInvert=X**. This should reverse the X axis. Test by sending **X5Y5 again**. The motor and axes should not be moving in the correct direction. 
+
+### Checking the Y motor.
+
+Send **X5Y-5**. The Y  motor should spin clockwise. If it does not add the Y axis to **$Stepper/DirInvert=**. So it would be **=XY** if both need inverting or **=Y** to change the Y only.
 
 
 
