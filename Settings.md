@@ -131,6 +131,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Stepper/StepInvert|2|AxisMask||0|||[Axes whose step signals are inverted](#stepperstepinvert-or-2--step-port-invert-mask)|
 |Stepper/DirInvert|3|AxisMask||0|||[Axes whose direction signals are inverted](#stepperdirinvert-or-3--direction-port-invert-mask)|
 |Stepper/EnableInvert|4|Flag||OFF|||[Do not invert (off) or invert (on) all stepper enable signals](#stepperenableinvert-or-4---step-enable-invert-boolean)|
+|Motor/Disable or MD| |AxisMask|| |||[Temporarily disables motors](#motordisable-or-md)|
 |Limits/Invert|5|Flag||ON|||[Limit switch active high (off) or low (on)](#limitsinvert-or-5---limit-pins-invert-boolean)|
 |Probe/Invert|6|Flag||OFF|||[Probe switch active high (off) or low (on)](#probeinvert-or-6---probe-pin-invert-boolean)|
 |Report/Status|10|Int||1|0|2|[Fields to include in real-time reports](#reportstatus-or-10---status-report-mask)|
@@ -319,6 +320,9 @@ For example, to invert the Y axis direction only, send either `$Stepper/DirInver
 To invert both Y and Z, send either $Stepper/DirInvert=YZ or $3=6.
 
 #### $Stepper/EnableInvert or $4 - Step enable invert, boolean
+
+#### $Motor/Disable or $MD
+This will temporarily disable the motor(s) on an axis. $MD disables all. $MD=XZ disables X and Z. Motors resume at the next move command.
 
 By default, the stepper enable pin is high to disable and low to enable. If your setup needs the opposite, just invert the stepper enable pin by sending `$Stepper/EnableInvert=on` or `$4=1`. Disable with `$Stepper/EnableInvert=off` or `$4=0`. You may need a power cycle to load the change.
 
