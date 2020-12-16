@@ -321,10 +321,10 @@ To invert both Y and Z, send either $Stepper/DirInvert=YZ or $3=6.
 
 #### $Stepper/EnableInvert or $4 - Step enable invert, boolean
 
+By default, the stepper enable pin is high to disable and low to enable. If your setup needs the opposite, just invert the stepper enable pin by sending `$Stepper/EnableInvert=on` or `$4=1`. Disable with `$Stepper/EnableInvert=off` or `$4=0`. You may need a power cycle to load the change.
+
 #### $Motor/Disable or $MD
 This will temporarily disable the motor(s) on an axis. $MD disables all. $MD=XZ disables X and Z. Motors resume at the next move command.
-
-By default, the stepper enable pin is high to disable and low to enable. If your setup needs the opposite, just invert the stepper enable pin by sending `$Stepper/EnableInvert=on` or `$4=1`. Disable with `$Stepper/EnableInvert=off` or `$4=0`. You may need a power cycle to load the change.
 
 #### $Limits/Invert or $5 - Limit pins invert, boolean
 
