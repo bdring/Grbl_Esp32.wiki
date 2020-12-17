@@ -46,9 +46,10 @@ Use Q word for analog value in percent duty.
 
 **Examples** 
 
+```
 M67 E1 Q23.87 (set set output#1 to 23.87% duty)
-
 M67 E1 Q0 (to turn off the pin. 0% duty)
+```
 
 ### Pin Numbering
 
