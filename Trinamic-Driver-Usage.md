@@ -2,6 +2,8 @@
 
 ### Basic Trinamic Driver Support
 
+**Note:** If you are planning on using TMC5160 drivers, [see this page first](https://github.com/bdring/Grbl_Esp32/wiki/Trinamic-TMC5160-Issues)
+
 First add **#define USE_TRINAMIC** to your machine definition file This allows Trinamic drivers to be setup. For each Trinamic driver you  use, you need to add a **#define X_TRINAMIC** for each axis. This tells Grbl that the X axis driver is a Trinamic driver. Next you need to tell it what driver it is with a statement like **#define X_DRIVER_TMC2130**. You then need to assign a chip select pin like **#define X_CS_PIN GPIO_NUM_17**. 
 
 The rest of the stuff like step. direction, etc are the same as normal motor drivers.
