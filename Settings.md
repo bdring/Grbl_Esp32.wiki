@@ -16,29 +16,19 @@ If _name_ is a command, that command is executed.  For example, **$H** runs a ho
 
 If _name_ is a setting, the current value of that setting is displayed.  For example, **$X/Microsteps**  displays `$X/Microsteps=16` - or whatever the current value happens to be.
 
-Case does not matter; you could write **$x/microsteps** instead of **$X/Microsteps** .
 
-_name_ can also be a "classic Grbl" setting number or an ESP3D_WebUI "ESPnnn" name. For example, **$110** displays something like `$110=1000.000`, while **$esp105** displays something like `$ESP105=GRBL_ESP`
+### Settings Search Filtering
 
-When displaying settings, you can supply a partial name and every setting whose name contains that substring will be displayed.  For example, **$micros** displays
+There are so many settings, that sending **$S** to find a setting value is not very productive. There are ways to filter the output to help with that. Here are some tips. 
 
-```
-$X/Microsteps=16
-$Y/Microsteps=16
-$Z/Microsteps=16
-```
-
-Sometimes you want to use a partial name that conflicts with a command name.  For example, **$X** is a command, so if you wanted to display every setting that contains "X", **$X** would execute the command instead of displaying the settings.  You can work around that by preceding the partial name with "*" - so $*x displays all settings whose names contain the letter X.  Alternatively, you could use a longer partial name, like **$x/**
-
-### Commands and Settings with Values
-
-**$_name_=_value_**
-
-If _name_ is a command that accepts an additional parameter, that command is executed with _value_ as the parameter.  For example, **$J=X10.0** performs a jog to X coordinate 10.0
-
-If _name_ is a setting, the setting is changed to that _value_ (after checking that the value is valid).  _name_ can either be a textual name, a classic Grbl setting number, or an ESP32_WebUI "ESPnnn" name.
-
-Partial names do not work when a value is present.
+- When filtering, make sure you don't send  $ commands like **$H** (homing) or **$X** (Reset). You can see all the $ commands by sending **$cmd**.
+- Always start with a **$** to tell Grbl_ESP32 that you are searching for a setting
+- Are searches are case-insensitive.
+- All characters act as a filter. **$X/** will list all settings with **X/** in them.
+- Use the **^** character to force characters to be at the beginning. **$^Y/** will return **$Y/MaxTravel**, but not **$Spindle/Delay/SpinUp**.
+- Use the **$** character to indicate the end of the setting. **$steps$** would return **$X/Microsteps** but not  **$X/StepsPerMm**
+- Use the ***** as a wildcard between search characters. **X/*h** would return setting with **X/** and **h** like **$X/Home/Mpos** and **$X/Current/Hold**
+- To avoid a search triggering a Grbl command like **$X**, place a ***** in front. **$*X** will return all settings with an **X**. 
 
 ### Alternate Form
 
