@@ -33,10 +33,10 @@ Note: a few I/O pins (34 through 39) require external pull ups (or down) resisto
 
 ### Homing
 
-Homing is controlled by a lot of settings. Don't expect a home all to work as soon as you hook up the motors. If you reduce the homing and switch features, you are more likely to have success and understand any problems. You can add features after basic homing works.
+Homing is controlled by a lot of settings. Don't expect a home all **$H** to work as soon as you hook up the motors. If you reduce the homing and switch features, you are more likely to have success and understand any problems. You can add features after basic homing works. Use a [standard serial port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage) rather than a gcode sender if you can.
 
 * Turn off hard and soft limits **$Limits/Soft=Off** and **$Limits/Hard=Off**
-* Make sure all axes move in the right direction when jogging and move in both directions. Do small moves. Make sure axes with dual motors are working properly. Also, measure the movement to make sure it is moving the amount it should. If not adjust the resolution, like **$X/StepsPerMm=nnn.nn** for the X axis
+* Make sure all axes move in the right direction when jogging and move in both directions. A simple way to jog is by sending **$J=G91 X5 F200**. Change X5 to X-5 to change direction. Change X to Y to use the Y axis. Make sure axes with dual motors are working properly. Also, measure the movement to make sure it is moving the amount it should. If not adjust the resolution, like **$X/StepsPerMm=nnn.nn** for the X axis
 * Make sure the switches correctly report when switch is activated and not activated (see above)
 * Set the axis travel to the length of your axis, like **$X/MaxTravel=nnn.nn** for the X axis.
 * Make sure you turn homing on with **$Homing/Enable=On**
