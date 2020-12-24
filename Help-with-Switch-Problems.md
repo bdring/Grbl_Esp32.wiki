@@ -31,6 +31,20 @@ You can invert individual limit switch pins with `#define INVERT_LIMIT_PIN_MASK 
 
 Note: a few I/O pins (34 through 39) require external pull ups (or down) resistors. If you do not have resistors on these pins, the I/O pin will "float" and not have a deterministic" state. Most ESP32 controller PCBs, that use these pins have a pull up installed already.
 
+### Homing
+
+Homing is controlled by a lot of settings. Don't expect a home all to work as soon as you hook up the motors. If you reduce the homing and switch features, you are more likely to have success and understand any problems. You can add features after basic homing works.
+
+* Turn off hard and soft limits **$Limits/Soft=Off** and **$Limits/Hard=Off**
+* Make sure all axes move in the right direction when jogging and move in both directions. Do small moves. Make sure axes with dual motors are working properly. Also, measure the movement to make sure it is moving the amount it should. If not adjust the resolution, like **$X/StepsPerMm=nnn.nn** for the X axis
+* Make sure the switches correctly report when switch is activated and not activated (see above)
+* Set the axis travel to the length of your axis, like **$X/MaxTravel=nnn.nn** for the X axis.
+* Put each axis on its own homing cycle like **$Homing/Cycle0=Z**, **$Homing/Cycle1=X**, **$Homing/Cycle2=Y**, etc.
+* Turn off axis squaring with **$Homing/Squared=**. Don't worry you can turn it on later.
+* Set the homing direction. The default is to home in the positive direction. If any axis homes towards the negative direction add it to **$Homing/DirInvert**, like **$Homing/DirInvert=XY** to make X and Y home in the negative direction.
+* Try homing one axis at a time with **$HZ** to home the Z axis. Be ready to kill the power or click the reset button if it does something wrong.
+
+
 ### Homing FAQ
 
 - **Why does the axis move a little them give an ALARM 8?** This is normal behavior if switch is active before the homing starts. Grbl tries to clear the switch by moving away by the $Homing/Pulloff amount. Check the switch before homing. Is it touched? Does the status show it as touched? What is the status if you touch it?  
