@@ -27,8 +27,8 @@ There are so many settings, that sending **$S** to find a setting value is not v
 - All characters act as a filter. **$X/** will list all settings with **X/** in them.
 - Use the **^** character to force characters to be at the beginning. **$^Y/** will return **$Y/MaxTravel**, but not **$Spindle/Delay/SpinUp**.
 - Use the **$** character to indicate the end of the setting. **$steps$** would return **$X/Microsteps** but not  **$X/StepsPerMm**
-- Use the ***** as a wildcard between search characters. **X/*h** would return setting with **X/** and **h** like **$X/Home/Mpos** and **$X/Current/Hold**
-- To avoid a search triggering a Grbl command like **$X**, place a ***** in front. **$*X** will return all settings with an **X**. 
+- Use the **\*** as a wildcard between search characters. **$X/\*h** would return setting with **X/** and **h** like **$X/Home/Mpos** and **$X/Current/Hold**
+- To avoid a search triggering a Grbl command like **$X**, place a **\*** after it. **$X\*** will return all settings with an **X**. 
 
 ### Alternate Form
 
