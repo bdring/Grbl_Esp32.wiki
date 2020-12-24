@@ -43,6 +43,7 @@ Homing is controlled by a lot of settings. Don't expect a home all to work as so
 * Turn off axis squaring with **$Homing/Squared=**. Don't worry you can turn it on later.
 * Set the homing direction. The default is to home in the positive direction. If any axis homes towards the negative direction add it to **$Homing/DirInvert**, like **$Homing/DirInvert=XY** to make X and Y home in the negative direction.
 * Try homing one axis at a time with **$HZ** to home the Z axis. Be ready to kill the power or click the reset button if it does something wrong.
+* If you get an alarm or error number, you can send **$E** to see all the error descriptions or **$E=<the number>** to see a specific error.
 
 
 ### Homing FAQ
