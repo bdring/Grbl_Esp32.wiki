@@ -33,9 +33,9 @@ Note: a few I/O pins (34 through 39) require external pull ups (or down) resisto
 
 ### Homing
 
-Homing is controlled by a lot of settings. Don't expect a home all **$H** to work as soon as you hook up the motors. If you reduce the homing and switch features, you are more likely to have success and understand any problems. You can add features after basic homing works. Use a [standard serial port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage) rather than a gcode sender if you can.
+Homing is controlled by a lot of settings. Don't expect a home all (**$H**) to work as soon as you hook up the motors. If you reduce the homing and switch features, you are more likely to have success and understand any problems. You can add features after basic homing works. Use a [standard serial port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage) rather than a gcode sender if you can.
 
-Here is how the basic homing cycle works. It first looks at the state of the switch. If the switch is not active it starts moving towards the switch. If the switch was active it assumes it is touching the switch and it will attempt to pull off the switch (opposite off the intended homing direction). If it still has not de-activated the switch after the full pull off, it issues an  alarm 8: (Homing Fail Pulloff). If the switch was not active at the beginning the machine will move towards the switch until it touches. It then backs off to clear the switch and does a second approach and back off at a slower speed.
+Here is how the basic homing cycle works. It first looks at the state of the switch. If the switch is not active it starts moving towards the switch. If the switch is active, it assumes it is touching the switch and it will attempt to pull off the switch (opposite off the intended homing direction). If it still has not de-activated the switch after the full pull off, it issues an  alarm 8: (Homing Fail Pulloff). If the switch was not active at the beginning the machine will move towards the switch until it touches. It then backs off to clear the switch and does a second approach and back off at a slower speed.
 
 * Turn off hard and soft limits by sending **$Limits/Soft=Off** and **$Limits/Hard=Off**
 * Make sure all axes move in the right direction when jogging and move in both directions. A simple way to jog is by sending **$J=G91 X5 F200**. Change X5 to X-5 to change direction. Change X to Y to use the Y axis. Make sure axes with dual motors are working properly. Also, measure the movement to make sure it is moving the amount it should. If not, adjust the resolution, like **$X/StepsPerMm=nnn.nn** for the X axis
@@ -43,10 +43,10 @@ Here is how the basic homing cycle works. It first looks at the state of the swi
 * Set the axis travel to the length of your axis, like **$X/MaxTravel=nnn.nn** for the X axis.
 * Make sure you turn homing on with **$Homing/Enable=On**
 * Put each axis on its own homing cycle like **$Homing/Cycle0=Z**, **$Homing/Cycle1=X**, **$Homing/Cycle2=Y**, etc.
-* Turn off axis squaring with **$Homing/Squared=**. Don't worry you can turn it on later.
+* Turn off axis squaring with **$Homing/Squared=**. Don't worry you can turn it on later and dual motor axes home fine without it.
 * Set the switch pull off high so it is easier to see what is going on. like **$Homing/PullOff=10**
 * Set the speed a little slow like **$Homing/Seek=800** and **$Homing/Feed=100**
-* Set the homing direction. The default is to home in the positive direction. If any axis homes towards the negative direction add it to **$Homing/DirInvert**, like **$Homing/DirInvert=XY** to make X and Y home in the negative direction.
+* Set the homing direction. The default is to home in the positive direction. If any axis needs to home towards the negative direction, add it to **$Homing/DirInvert**, like **$Homing/DirInvert=XY** to make X and Y home in the negative direction.
 * Try homing one axis at a time with **$HZ** to home the Z axis. Be ready to kill the power or click the reset button if it does something wrong.
 * If you get an alarm or error number, you can send **$E** to see all the error descriptions or **$E=n** to see a specific error. The same applies to alarms with **$A**
 
