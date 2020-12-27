@@ -50,9 +50,9 @@ Example
 
 ### Settings
 
-The homing is done in cycles. Each cycle can home one or more axes. You could home Z first, then do X and Y at the same time. You can use up to (6) cycles. You setup a cycle with the **$Homing/Cycle0** through **$Homing/Cycle5** settings. **$Homing/Cycle0=Z** would home the Z axis. **$Homing/Cycle1=XY** would home X and Y at the same time on the 2nd cycle. Leave the value blank to have a cycle do nothing.
+The homing is done in cycles. You can use up to (6) cycles. You setup a cycle with the **$Homing/Cycle0** through **$Homing/Cycle5** settings. **$Homing/Cycle0=Z** would home the Z axis. Leave the value blank to have a cycle do nothing.
 
-**Note:** You cannot do axis squaring with a multi-axis cycle. It will home the axis normally. If you want squaring, put that axis on its own cycle.
+**Note:** You cannot do axis squaring with a multi-axis cycle (like $Homing/Clycle1=XY). It will home the axis normally. If you want squaring, put that axis on its own cycle.
 
 Add the axis you want squared to the **$Homing/Squared=** setting. **$Homing/Squared=Y** would have Y do auto squaring while homing. Do not add any axis without a second motor.
 
