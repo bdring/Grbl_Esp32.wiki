@@ -27,7 +27,7 @@ You can reverse the direction of the servo just like you do with a stepper motor
 
 ### Calibration
 
-Normally the PWM range is 1ms to 2ms. If your servo uses a wider range or you want to restrict the travel, you can adjust the Z_SERVO_CAL_MIN and Z_SERVO_CAL_MAX values. They are multiplied by the default values. If Z_SERVO_CAL_MAX is 1.15, the maximum PWM would be 2.3ms (2ms x 1.15). These are settings that can be adjusted live. Go the the end you want to adjust and tweak the $X/RcServo/Cal/Min or $X/RcServo/Cal/Max values depending on the end you are at.
+Normally the PWM range is 1ms to 2ms. If your servo uses a wider range or you want to restrict the travel, you can adjust the Z_SERVO_CAL_MIN and Z_SERVO_CAL_MAX values. They are multiplied by the default values. If Z_SERVO_CAL_MAX is 1.15, the maximum PWM would be 2.3ms (2ms x 1.15). These are settings that can be adjusted live. Go the the end you want to adjust and tweak the $Z/RcServo/Cal/Min or $Z/RcServo/Cal/Max values depending on the end you are at.
 
 **Note:** Be careful, that your calibration values do not cause the servo to push against the physical range of the servo. It will damage the servo. If it is pushing against the physical stop, the servo will vibrate and get warm. Eventually it will overheat and fail. 
 
@@ -37,7 +37,7 @@ If there is a homing cycle that includes an axis with a servo. The servo will ra
 
 ### Setting Speed
 
-You can control the speed and acceleration of a servo, just like you can a stepper motor. The $<axis>/MaxRate ($110-$115) settings will control the max speed and the $<axis>/Acceleration ($120-$125) settings will control the acceleration. You can then control its speed (feedrate) though gcode, like any other axis.
+You can control the speed and acceleration of a servo, just like you can a stepper motor. The $Z/MaxRate ($110-$115) settings will control the max speed and the $Z/Acceleration ($120-$125) settings will control the acceleration. You can then control its speed (feedrate) though gcode, like any other axis.
 
 It is a little trickier to tune the max speed and acceleration than a stepper motor. The servo will have its own max speed and acceleration. If you try to go faster, the servo will still work, but won't be able to keep up with the speed Grbl expects it to be running at. If the feedrate is slower than the servo's natural max. speed, the servo will follow that slower speed. The best approach is to slowly increase the speed until the servo does not appear to go any faster than the previous setting.
 
