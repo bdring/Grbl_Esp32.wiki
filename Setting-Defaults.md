@@ -31,7 +31,7 @@ Note: You can see all the values that you have changed from the defaults by send
 | $Homing/Cycle4               | DEFAULT_HOMING_CYCLE_4                     | 
 | $Homing/Cycle3               | DEFAULT_HOMING_CYCLE_3                     | 
 | $Homing/Cycle2               | DEFAULT_HOMING_CYCLE_2                     | 
-| $Homing/Cycle1               | DEFAULT_HOMING_CYCLE_2                     | 
+| $Homing/Cycle1               | DEFAULT_HOMING_CYCLE_1                     | 
 | $Homing/Cycle0               | DEFAULT_HOMING_CYCLE_0                     | 
 | $Report/StallGuard           |                                            | 
 | $Spindle/Type                | SPINDLE_TYPE                               | 
