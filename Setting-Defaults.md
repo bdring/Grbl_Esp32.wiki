@@ -32,7 +32,7 @@ Note: You can see all the values that you have changed from the defaults by send
 | $Homing/Cycle3               | DEFAULT_HOMING_CYCLE_3                     | 
 | $Homing/Cycle2               | DEFAULT_HOMING_CYCLE_2                     | 
 | $Homing/Cycle1               | DEFAULT_HOMING_CYCLE_1                     | 
-| $Homing/Cycle0               | DEFAULT_HOMING_CYCLE_0                     | 
+| $Homing/Cycle0               | DEFAULT_HOMING_CYCLE_0 (use numeric mask)  | 
 | $Report/StallGuard           |                                            | 
 | $Spindle/Type                | SPINDLE_TYPE                               | 
 | $Stepper/Pulse               | DEFAULT_STEP_PULSE_MICROSECONDS            | 
