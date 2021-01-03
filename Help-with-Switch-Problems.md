@@ -25,7 +25,7 @@ If your switches are reporting inverted from what you expect, this can be correc
 
 You can invert the control pins (DRHS) by flipping the appropriate bits `#define INVERT_CONTROL_PIN_MASK   B1111` mask in **config.h**
 
-You can invert individual limit switch pins with `#define INVERT_LIMIT_PIN_MASK ((1<<X_LIMIT_BIT)|(1<<Y_LIMIT_BIT))` in **config.h**
+You can invert individual limit switch pins with ` #define INVERT_LIMIT_PIN_MASK (bit(X_AXIS)|bit(Y_AXIS))` in **config.h**
 
 ### Switch Pull Ups
 
