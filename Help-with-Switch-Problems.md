@@ -21,7 +21,7 @@ Check all your switches in in the active and inactive states and make sure the s
 
 ### Inverted States
 
-If your switches are reporting inverted from what you expect, this can be corrected in firmware. You can invert all limit switch pins with the **$5*8 setting. You can invert the probe pin with the **$6** setting.
+If your switches are reporting inverted from what you expect, this can be corrected in firmware. You can invert all limit switch pins with the **$Limits/Invert=On** setting. You can invert the probe pin with the **$Probe/Invert=On** setting.
 
 You can invert the control pins (DRHS) by flipping the appropriate bits `#define INVERT_CONTROL_PIN_MASK   B1111` mask in **config.h**
 
