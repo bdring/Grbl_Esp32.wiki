@@ -17,7 +17,7 @@ Grbl_ESP32 will setup the drivers to send the stall signal to the **Diag1** pin 
 
 The drivers must be in **StallGuard** mode during homing. Make sure you have  this in your machine definition.
 
-`#define TRINAMIC_HOMING_MODE        TRINAMIC_MODE_STALLGUARD` 
+`#define TRINAMIC_HOMING_MODE           TrinamicMode :: StallGuard` 
 
 ## Testing and Tuning
 
