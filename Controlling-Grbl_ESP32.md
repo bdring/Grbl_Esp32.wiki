@@ -34,3 +34,9 @@ After connecting, click the reset button to sync Grbl_ESP32 and CNCJS
 <img src="https://github.com/svenhb/GRBL-Plotter/raw/master/doc/GRBLPlotter_GUI.png" width="400">
 
 * [Website](https://github.com/svenhb/GRBL-Plotter)
+
+## LightBurn (Lasers)
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2021/01/lightburn.png" width="600">
+
+* [Website](https://lightburnsoftware.com/)
