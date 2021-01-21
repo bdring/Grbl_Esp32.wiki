@@ -12,6 +12,10 @@ Use these settings
 
 ![IDE Settings](http://www.buildlog.net/blog/wp-content/uploads/2020/02/ide_ss.png)
 
+### Get the Source Files
+
+Download the [main branch](https://github.com/bdring/Grbl_Esp32) as a zip file or with Git (preferred). Do not alter the folder structure at all. The files must be in the proper folders. 
+
 ### <a name="libraries">Copy Libraries 
 
 </a>Some libraries must be added to the Arduino IDE. Copy the folders in the [Libraries](https://github.com/bdring/Grbl_Esp32/tree/main/libraries) folder to the libraries folder in your Arduino folder on your computer. Typically some folder like "...\Documents\Arduino\libraries" (Windows computer).
