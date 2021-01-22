@@ -29,7 +29,7 @@ You can invert individual limit switch pins with ` #define INVERT_LIMIT_PIN_MASK
 
 ### Switch Pull Ups
 
-Note: a few I/O pins (34 through 39) require external pull ups (or down) resistors. If you do not have resistors on these pins, the I/O pin will "float" and not have a deterministic" state. Most ESP32 controller PCBs, that use these pins have a pull up installed already.
+Note: a few I/O pins (34 through 39) require external pull ups (or down) resistors. If you do not have resistors on these pins, the I/O pin will "float" and not have a deterministic" state when the switch contacts are open. Most ESP32 controller PCBs, that use these pins have a pull up installed already.
 
 ### Homing
 
