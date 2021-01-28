@@ -62,3 +62,12 @@ Here are some methods to determine your current [settings](https://github.com/bd
 
 **Note:** By default authentication is off in firmware. If you have it enabled a second level of authentication is required to access the machine. The default user is "admin" with password "admin". This is control via **#define ENABLE_AUTHENTICATION** in config.h
 
+### Using Smartphones.
+
+If you try to connect a phone to the access point created by Grbl_ESP32, the phone will probably tell you that the network does not have Internet access. The phone does not like this and may try to compensate by using the mobile network as well. This can create issues with the browser in your phone not liking the ESP32 address.
+
+The best solution is to connect the ESP32 to your home WiFi and use the phone to connect through that. This allows the phone to connect to the eSP32 and the Internet.
+
+You can also put your phone in airplane mode with Wifi on. This helps some people.
+
+With some advanced fiddling around, beyond the scope of this Wiki, so should be able to get any mode to work. Try the methods above first to make sure the basic connection is good. 
