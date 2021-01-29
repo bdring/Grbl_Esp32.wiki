@@ -12,3 +12,4 @@ There have been a few separate projects started by others to add this capability
 
 - [MPCNC-TFT35-V2.0](https://github.com/BlomsD/MPCNC-TFT35-V2.0) 
 - [BigTreeTech](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware)
+- [MakerFr](https://www.makerfr.com/en/cnc/grbl-32-bits-board/presentation-grbl-32bits-board/)
