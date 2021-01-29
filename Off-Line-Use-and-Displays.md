@@ -8,3 +8,7 @@ We often get questions about the use of local displays for off line use. There i
 
 There have been a few separate projects started by others to add this capability, but none have been completed yet. It would not be difficult to add a wired or wireless display. You can discuss this on our [Discord server](https://discord.gg/UqMUQzdX3D), but be respectful of the Grbl_ESP32 developers working on higher priority features. 
 
+### Existing reference projects
+
+- [MPCNC-TFT35-V2.0](https://github.com/BlomsD/MPCNC-TFT35-V2.0) 
+- [BigTreeTech](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware)
