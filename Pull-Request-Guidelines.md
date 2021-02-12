@@ -25,6 +25,10 @@ If files need to be renamed from standard grbl file names due to conflicts with 
 
 [See this doc for our coding style](https://github.com/bdring/Grbl_Esp32/blob/main/CodingStyle.md)
 
+### Important Code Guidelines.
+
+- **ISRs:** The ISRs have to be very fast. They block all processing, including RTOS tasks. The ESP32 has a [floating point bug](https://esp32.com/viewtopic.php?t=1292) related to ISRs and the FPU. Do not use floats in ISRs or anything that could be called by an ISR. Doubles can be used. They bypass the FPU, but require a lot of time to process.  
+
 ### The Wiki
 
 There is no good way to issue pull requests against the wiki. If you have a suggested change to the wiki, please create a new issue. Issues are formatted with markdown, just like the wiki. Put your changes and any images in that issue. We will edit the wiki with those changes.
