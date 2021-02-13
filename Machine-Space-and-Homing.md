@@ -26,28 +26,28 @@ Here are the settings that affect machine coordinate space and homing.
 - $X/MaxTravel=300
 - $X/Home/Mpos=0
 - $Homing/DirInvert=   (all axes home positive)
-- $/Homing/Pulloff=1
+- $Homing/Pulloff=1
 
 The machine will home in the positive direction. It will set positive end to 0. It sets the negative end to -300, so your range is -300 to 0. The actual machine position after homing will be -1, due to the pulloff.
 
 - $X/MaxTravel=300
 - $X/Home/Mpos=0
 - $Homing/DirInvert= X
-- $/Homing/Pulloff=1
+- $Homing/Pulloff=1
 
 The machine will home in the negative direction. It will set the negative end to 0. It sets the positive end to 300, so your range is 0 to 300. The actual machine position after homing will be 1, due to the pulloff.
 
 - $X/MaxTravel=300
 - $X/Home/Mpos=150
 - $Homing/DirInvert=X
-- $/Homing/Pulloff=1
+- $Homing/Pulloff=1
 
  The machine will home in the negative direction. It will set the negative end to -150. It sets the positive end to 150, so your range is -150 to 150. The actual machine position after homing will be -149, due to the pulloff.
 
 - $X/MaxTravel=300
 - $X/Home/Mpos=10
 - $Homing/DirInvert=
-- $/Homing/Pulloff=1
+- $Homing/Pulloff=1
 
 The machine will home in the positive direction. It will set positive end to 10. It sets the negative end to -290, so your range is -290 to 10. The actual machine position after homing will be -289, due to the pulloff.
 
