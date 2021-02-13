@@ -157,6 +157,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 |Spindle/Delay/SpinUp||Float|percent|0|0|30|[Time in seconds]|
 |Spindle/Delay/SpinDown||Float|percent|0|0|30|[Time is seconds]|
 |Spindle/Enable/Invert | |Flag||Off|||Inverts the spindle enable output|
+|Stepper/Enable/Delay |  | Int | microseconds | 0 | 0 | 1000 | | 
 |Spindle/PWM/Invert | |Flag||Off|||Inverts the spindle output|
 |Spindle/Enable/OffWithSpeed | |Flag||Off|||Enable will be off at 0 RPM Regardless of M3/M4/M5|
 |Report/StallGuard||AxisMask||0|||List of axes for reporting stallguard status|
