@@ -40,6 +40,7 @@ Note: You can see all the values that you have changed from the defaults by send
 | $Stepper/StepInvert          | DEFAULT_STEPPING_INVERT_MASK               | 
 | $Stepper/DirInvert           | DEFAULT_DIRECTION_INVERT_MASK              | 
 | $Stepper/EnableInvert        | DEFAULT_INVERT_ST_ENABLE                   | 
+| $Stepper/Enable/Delay        | DEFAULT_STEP_ENABLE_DELAY                  |
 | $Limits/Invert               | DEFAULT_INVERT_LIMIT_PINS                  | 
 | $Probe/Invert                | DEFAULT_INVERT_PROBE_PIN                   | 
 | $Report/Status               | DEFAULT_STATUS_REPORT_MASK                 | 
