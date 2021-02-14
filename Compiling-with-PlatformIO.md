@@ -102,7 +102,7 @@ The regular procedure when working with Git repositories is
 Click on **PlatformIO::clean** icon in the blue ribbon (the trash bin symbol).
 
 Now start your first **build** process. All standard(!) parameters, which might/might not fit to your board, will be compiled into a file.
-Just click on the **PlatformUI:Build** button (The white hook in the blue ribbon below, mouse-over to verify).
+Just click on the **PlatformIO:Build** button (The white hook in the blue ribbon below, mouse-over to verify).
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PlatformIO-Build.png" width="75%">
 
 ## Upload via USB
