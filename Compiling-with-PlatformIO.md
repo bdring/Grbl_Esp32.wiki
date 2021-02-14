@@ -43,11 +43,11 @@ The VSCode version control system is based on [Git](https://en.wikipedia.org/wik
 
 ## 2. VSCode
 Install [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide) by following the [documentation](https://docs.platformio.org/en/latest/integration/ide/vscode.html). A fresh installation of VSCode, here in Windows, looks like this.</p>
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/VSCode.png" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/VSCode.png" width="75%">
 
 ## 3. PlatformIO extension
 Go to the VSCode extensions tab (the one at the bottom left corner) to search for the **extension PlatformIO** and install it.
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/PlatformIO.png" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/PlatformIO.png" width="75%">
 
 ## 4. GitLens extension (optional)
 **Extension GitLens** offers code comparison and the whole functionality of git for VSCode. Search for the extension "GitLens" and install it. See picture below.
@@ -58,7 +58,7 @@ It´s a matter of personal preference, which one you take. The author uses VSCod
 
 ## 6. Final overview of installed extensions
 
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/OtherExtensions.png" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/OtherExtensions.png" width="75%">
 
 If you made it up here, the installation is finished and we´ll start over with project setup.
 
@@ -76,7 +76,7 @@ In this example, the following parameters apply:
   The author makes use of a chip "Espressif ESP32-WROOM-32U" on "ESP32-DevKitC 4" [board](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html).
 
 * Framework "Arduino". Luckily, this is integrated into PlatformIO. You could also install the Espressif framework, which is -for this example- too much effort and overhead with no benefit for basic introduction.
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/PlatformIO-ProjectWizard.png" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/PlatformIO-ProjectWizard.png" width="75%">
 
 # Customize "src/machines/test_drive.h"
 Each CNC machine requires some specific machine setup. Grbl_ESP32 compiles with "test_drive.h" as the machine definition. You eventually need to set the machine definition file in folder "machine.h".
@@ -87,7 +87,7 @@ To use with actual hardware, you must use one of the existing machine definition
 
 # How to compile Grbl_Esp32 (USB, over the air, Web UI)
 Open VScode and move to the **source control** tab. We´re now cloning the **main** git branch of repository https://github.com/bdring/Grbl_Esp32. Say, we´ll download all the source codes into a new folder on our machine. That takes a minute and you´ll be asked where to store the files.
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/CloneRepo.png" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/CloneRepo.png" width="75%">
 
 Done.
 
@@ -103,7 +103,7 @@ Click on **PlatformIO::clean** icon in the blue ribbon (the trash bin symbol).
 
 Now start your first **build** process. All standard(!) parameters, which might/might not fit to your board, will be compiled into a file.
 Just click on the **PlatformUI:Build** button (The white hook in the blue ribbon below, mouse-over to verify).
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/PlatformIO-Build.png" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/PlatformIO-Build.png" width="75%">
 
 ## Upload via USB
 Now connect your ESP32 board via USB to your PC.
@@ -113,7 +113,7 @@ Remember, this basic procedure is related to the chip, not the board. In other w
 <img src="https://cdn.tindiemedia.com/images/resize/9qjItWZzKMC55M--S2gzUgs3BY0=/p/full-fit-in/1200x800/i/05128/products/2018-10-07T20%3A50%3A44.596Z-20181007_153758.jpg?1606306133" width="75%">
 
 * Your own board
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/ESP32BoardJens.jpg" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/ESP32BoardJens.jpg" width="75%">
 
 ### Hints
 * some ESP32 boards require to press the EN button to initiate programming. This could be compensated by adding a [capacitor](https://randomnerdtutorials.com/solved-failed-to-connect-to-esp32-timed-out-waiting-for-packet-header/)
@@ -155,7 +155,7 @@ Uploading: [============================================================] 100% D
 ## Upload via ESP32 Web UI
 Once the ESP32 Web UI is working, you can also upload the generated **firmware.bin** file [via Web UI](https://github.com/bdring/Grbl_Esp32/wiki/ESP3D-Web-UI-for-Grbl_ESP32#ota-over-the-air-firmware-uploads).
 
-<img src="https://github.com/JensHauser/Grbl_Esp32_JH/wiki/images/WindowsExplorerFirmware.png" width="75%">
+<img src="https://github.com/JensHauser/Grbl_Esp32/wiki/images/WindowsExplorerFirmware.png" width="75%">
 
 ### Hints
 * Potentially adjust your PCs firewall to allow incoming traffic ([issue](https://github.com/bdring/Grbl_Esp32/issues/767))
