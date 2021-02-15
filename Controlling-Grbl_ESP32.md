@@ -8,7 +8,7 @@
 
 ## LaserGRBL
 
-* [Website](http://lasergrbl.com/en/)
+* [Website](https://lasergrbl.com/)
 
 ## LaserWeb4
 
