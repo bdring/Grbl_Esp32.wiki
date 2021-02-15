@@ -38,6 +38,7 @@ Install [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName
 
 ## 3. PlatformIO extension
 Open the VSCode extensions tab by clicking the "gear" icon at the bottom left corner and choosing Extensions.  In the "Search Extension in Marketplace" box at the top, type "platformio", choose the "PlatformIO IDE" extension, then install it with the blue "Install" button.
+
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PlatformIO.png" width="75%">
 
 ## 4. GitLens extension (optional)
@@ -62,12 +63,22 @@ PlatformIO uses a "project" for each microcontroller software development task.
 
 Grbl_Esp32 contains a "platformio.ini" file that tells PlatformIO how to compile it.  If you already have the Grbl_Esp32 source code on your computer, just go to File>Open Folder from the top menu bar, and select the folder with Grbl_Esp32.
 
-If you do not already have the source code, there is a very easy way to get it.  In the VSCode sidebar, click on the "alien" icon for PlatformIO to bring up the "PLATFORMIO: QUICK ACCESS" panel, then select Clone Git Project. At the top, you will then see a box that says "Provide repository URL or pick a repository source".  Paste https://github.com/bdring/Grbl_Esp32 in that box and click on the Clone from URL ... line that appears below it. 
-<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/CloneURL..png" width="75%">
-That will bring up a file selector dialog where you can choose the directory that will contain the new "Grbl_Esp32" subdirectory.  Then you will see 
-<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/CloneProgress.png" width="75%">
-followed by
-<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/OpenRepository.png" width="75%">
+If you do not already have the source code, there is a very easy way to get it.  In the VSCode sidebar, click on the "alien" icon for PlatformIO to bring up the "PLATFORMIO: QUICK ACCESS" panel, then select Clone Git Project.
+
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PIO_Git_Clone.png" width="50%">
+
+At the top, you will then see a box that says "Provide repository URL or pick a repository source".  Paste https://github.com/bdring/Grbl_Esp32 in that box and click on the Clone from URL ... line that appears below it. 
+
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/CloneURL.png" width="75%">
+
+That will bring up a file selector dialog where you can choose the directory that will contain the new "Grbl_Esp32" subdirectory.  Then you will see
+ 
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/CloneProgress.png" width="50%">
+
+then
+
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/OpenRepository.png" width="50%">
+
 Click Open and VSCode will connect to the Grbl_Esp32 source code.
 
 # Customize "Grbl_Esp32/src/Machine.h"
