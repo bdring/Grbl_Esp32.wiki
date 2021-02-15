@@ -10,7 +10,11 @@ Grbl_ESP32 supports many types of stepper motor drivers. A stepper motor driver 
 
 [StepStick](https://reprap.org/wiki/StepStick) or [Pololu](https://www.pololu.com/category/120/stepper-motor-drivers) style drivers use a standard 2 column, 8 row format of the pins. They all share the same basic pinout so they can generally be swapped with each other. Most of these are 3.3V compatible and can be used with the ESP32. Some have an on board 5V Vcc source and therefore are generally not compatible. The motor current and microstepping for each may be different, so you may need to adjust something related to that when swapping.
 
-You typically adjust the motor current with a potentiometer. You adjust the microstepping level with some jumpers on the pins labeled MS1, MS2 and MS3. The ESP32 can handle very high high step rates, so some controller eliminate the microstepping jumpers and hardwire them to the finest microstepping level.
+You typically adjust the motor current with a potentiometer. You adjust the microstepping level with some jumpers on the pins labeled MS1, MS2 and MS3. The ESP32 can handle very high high step rates, so some controllers eliminate the microstepping jumpers and hardwire them to the finest microstepping level.
+
+You can set an enable pin for these drivers by defining STEPPERS_DISABLE_PIN to your enable pin (e.g. GPIO_NUM_2). To invert the enable signal, you can define DEFAULT_INVERT_ST_ENABLE to 1, but these drivers usually require the enable signal to not be inverted.
+
+To keep your drivers enabled for longer than the motion, you can set $Stepper/IdleTime to some timeout in milliseconds. A timeout of 255 is the maximum, and means that the drivers will always remain enabled.
 
 Here are a few common StepStick style drivers 
 
