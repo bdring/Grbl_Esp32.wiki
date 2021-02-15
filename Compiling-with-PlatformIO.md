@@ -1,109 +1,105 @@
 # Intro
 
-This page basically describes a walk through to compile Grbl_Esp32 with VSCode/PlatformIO.
+This page explains how to compile Grbl_Esp32 with PlatformIO and VSCode.
 
 Your starting point
 * Mandatory
-    * Experience in C programming, e.g. in Arduino IDE
+    * Some experience in C++ programming
     * Basic CNC know how
-    * ESP32 DevKit board
-    * USB cable
+    * ESP32 DevKit board with USB cable
 
 * Optional
     * A complete hardware like [Bart´s Tindie board](https://www.tindie.com/products/33366583/grbl_esp32-cnc-development-board-v41/)
-    * Preferrable the CNC machine (incl. motor driver, steppers, buttons, etc.) should be basically up and running
-
-Having said this, let´s concentrate on making this project work in order to be prepared to transfer Grbl style G code into movements for your machine.
+    * A working CNC machine (incl. motor driver, steppers, buttons, etc.)
 
 # PlatformIO vs. Arduino ID
 
-**Arduino IDE** is a quite simple entry point for microcontroller development, like the whole Arduino hardware.
-It´s stable, well documented and the first "Hello world!" event hopefully takes a small portion of time. Board, USB cable and an example sketch are enough. The sketches are locally stored in your filesystem, new feature means new compilation, upload and there you go.
+**Arduino IDE** is an easy-to-use "Integrated Development Environment" (IDE) for microcontroller software development.  IDE means that code editing, program compilation, downloading the compiled code to a microprocessor, and testing can all be done in one environment.  It was originally intended for Arduino hardware but now has been adapted to many different microcontrollers including ESP32.  It is stable, well documented, and very easy to use for small projects.  For larger projects, its simplicity can become limiting.
 
-A project like Grbl_Esp32 has some more requirements like
-* version control
-* multiple programmers working in parallel
-* code review
-* different stages (called branches) from development -> testing -> stable releases
-* documentation needs like this wiki, issue tracking, etc.
+Grbl_Esp32 is a relatively large project that pushes the limits of Arduino IDE.  One primary annoyance is that, if you change anything, Arduino IDE recompiles all the code, even parts that did not change.  The time that takes impedes development, where you often need to make a series of small changes and test them rapidly.  Furthermore, Arduino IDE does not have good support for professional code management practices like version control, code review, cooperation among multiple programmers, and issue tracking.
 
-Core programmers decided to make use of a professional environment to reflect these needs
-1. [Visual Studio Code](https://code.visualstudio.com/), an open source environment with focus on code editing and version control. Available for Windows, macOS and Linux. Be aware of potential misunderstanding. **Visual Studio Code** (open source and used here) is not Visual Studio, both are Microsofts products. We´ll call it **VSCode** from here on.
-2. [PlatformIO](https://platformio.org/). It "knows" the ESP32 and can build, compile and upload new programs encapsuled in a comfortable context. To be specific, PlatformIO is an [extension](https://code.visualstudio.com/docs/editor/extension-gallery) to VS Code.
+To overcome these limitations, the Grbl_Esp32 core developers instead use the [PlatformIO](https://platformio.org/) microcontroller compilation system, coupled with the [Visual Studio Code](https://code.visualstudio.com/) (VSCode) editing system.  PlatformIO handles the details of setting up the microcontroller's compiler, development framewors, libraries and board configurations, loading code onto the microcontroller, and testing.  VSCode has extensive tools for editing and managing source code, with point-and-click integration to PlatformIO and source code management systems like git and GitHub.  The combination of PlatformIO and VSCode provides an alternate to Arduino IDE that is much faster (after the initial setup) and much more capable.
 
-  We´ll get to known other extensions to make programming comfortable. PlatformIO is a system for compiling code for many different kinds of microcontrollers, including ESP32.  It automates the processes of setting up compiler toolchains, development frameworks, and library packages. Arduino IDE also does those things, but PlatformIO works faster - a lot faster in many cases - and can handle many advanced coding situations where Arduino IDE struggles.  PlatformIO does not have a built-in code editor, so PlatformIO is not an "IDE" (Intgrated Development Environment).  You cannot directly edit code with PlatformIO itself, like you can with Arduino IDE.  But that is not a problem because PlatformIO works together well with many other code editors; the combination of another editor and PlatformIO forms the IDE.
+(PlatformIO also works well with other editing systems like Atom, Sublime Text, EMACS, Visual Studio, and vi.  If you prefer one of those other editors, search the web for instructions about using PlatformIO with your editor.  For simplicity, this document describes only the VSCode case.)
 
-  VSCode is a full-featured code editing and maintenance system that is very popular.  VSCode has many extensions to give it extra capabilities.  One such extension makes it very easy to use PlatformIO within VSCode.  If you are an experienced programmer who is familiar with a different editor like Atom, Visual Studio, vi, or EMACS, you can probably find instructions for using PlatformIO with that editor.  Otherwise, we recommend that you use VSCode according to the instructions here.
+VSCode has many extensions for handling common programming situations.  In addition to the PlatformIO extension, this document suggests a few others that are particularly convenient for use with Grbl_Esp32.
 
 Let´s take a walk through a fresh installation and finally upload Grbl_Esp32 onto the ESP32 for first testing.
 
 # Installation of VSCode & PlatformIO
 ## 1. Git
-The VSCode version control system is based on [Git](https://en.wikipedia.org/wiki/Git). There are several Git clients available in the market, just make sure you take one being suitable for your operating system and it should offer the regular git executable. This allows operations like cloning, merging, syncing to/from GitHub repositories. The author uses [git-scm](http://www.git-scm.com), also available for Windows, macOS and Linux. Just accept all standard preferences during installation. Now you have git functionality on your operating system level.
+The Grbl_ESP32 project uses the [Git](https://en.wikipedia.org/wiki/Git) version control systems to track changes to the code, in conjunction with the GitHub web service for storing code in the cloud.  Using git is not strictly necessary - you could just download a .zip file with a given version of the source code - but git has many advantages.  You can easily track different versions of the code, switch back and forth between released and experimental code, send proposed changes back to the core developers, etc.
+
+If you already have git on your machine, VSCode will use the existing installation.  If not, first [install git](https://git-scm.com/download) .  More information about Git can be found at [Git documentation](https://git-scm.com/doc).
 
 ## 2. VSCode
 Install [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide) by following the [documentation](https://docs.platformio.org/en/latest/integration/ide/vscode.html). A fresh installation of VSCode, here in Windows, looks like this.</p>
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/VSCode.png" width="75%">
 
 ## 3. PlatformIO extension
-Go to the VSCode extensions tab (the one at the bottom left corner) to search for the **extension PlatformIO** and install it.
+Open the VSCode extensions tab by clicking the "gear" icon at the bottom left corner and choosing Extensions.  In the "Search Extension in Marketplace" box at the top, type "platformio", choose the "PlatformIO IDE" extension, then install it with the blue "Install" button.
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PlatformIO.png" width="75%">
 
 ## 4. GitLens extension (optional)
-**Extension GitLens** offers code comparison and the whole functionality of git for VSCode. Search for the extension "GitLens" and install it. See picture below.
+The **GitLens** extension offers code comparison and the whole functionality of git for VSCode. This is particularly useful for developers who need to look in detail at how the code has changed over time.  Search for "GitLens" in the Extensions manager, as above, and install it. See picture below.
 
 ## 5. C/C++ extension
-Most of the Grbl_Esp32 source code is written in C/C++, so some assistance in highlighting keywords, code folding, etc. make sense to ease life.
-It´s a matter of personal preference, which one you take. The author uses VSCode **extension C/C++** from Microsoft. See picture below.
+Most of the Grbl_Esp32 source code is written in C/C++.  There are various different extensions to help with C/C++ development - highlighting keywords, on-the-fly error checking, showing function arguments, etc.  The **C/C++** extension from Microsoft works well. See picture below.
 
 ## 6. Final overview of installed extensions
 
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/OtherExtensions.png" width="75%">
 
-If you made it up here, the installation is finished and we´ll start over with project setup.
+At this point, the installation is finished.  The next step is project setup.
 
 ## Hints
 * no Git VSCode extension, no repository usage!
 
 # Setting up the project
-PlatformIO is thinking in projects. A project has a name, a location on your file system, a framework and a target board.
-In this example, the following parameters apply:
 
-* name "Grbl_Esp32_JH"
 
-* Board "Espressif ESP32 Dev Module". 
-  Watch for potentially different boards, see [wiki](https://github.com/bdring/Grbl_Esp32/wiki/ESP32-DevKit-Versions).
-  The author makes use of a chip "Espressif ESP32-WROOM-32U" on "ESP32-DevKitC 4" [board](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html).
+PlatformIO uses a "project" for each microcontroller software development task.
 
-* Framework "Arduino". Luckily, this is integrated into PlatformIO. You could also install the Espressif framework, which is -for this example- too much effort and overhead with no benefit for basic introduction.
-<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PlatformIO-ProjectWizard.png" width="75%">
+Grbl_Esp32 contains a "platformio.ini" file that tells PlatformIO how to compile it.  If you already have the Grbl_Esp32 source code on your computer, just go to File>Open Folder from the top menu bar, and select the folder with Grbl_Esp32.
 
-# Customize "src/machines/test_drive.h"
-Each CNC machine requires some specific machine setup. Grbl_ESP32 compiles with "test_drive.h" as the machine definition. You eventually need to set the machine definition file in folder "machine.h".
+If you do not already have the source code, there is a very easy way to get it.  In the VSCode sidebar, click on the "alien" icon for PlatformIO to bring up the "PLATFORMIO: QUICK ACCESS" panel, then select Clone Git Project. At the top, you will then see a box that says "Provide repository URL or pick a repository source".  Paste https://github.com/bdring/Grbl_Esp32 in that box and click on the Clone from URL ... line that appears below it. 
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/CloneURL..png" width="75%">
+That will bring up a file selector dialog where you can choose the directory that will contain the new "Grbl_Esp32" subdirectory.  Then you will see 
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/CloneProgress.png" width="75%">
+followed by
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/OpenRepository.png" width="75%">
+Click Open and VSCode will connect to the Grbl_Esp32 source code.
 
-The default setup is a test drive mode, selected by the line #include "src/Machines/test_drive.h" in **Machine.h**. It creates a virtual 3-axis machine that you can safely play with on an ESP32 dev module by itself or attached to any hardware. It does not actually change the state of any pins, so it is safe to use without worrying about floating input pins or shorted output pins.
+# Customize "Grbl_Esp32/src/Machine.h"
+Each CNC machine requires some specific machine setup. Grbl_ESP32 defaults to a do-nothing "test_drive.h" machine definition. You will eventually need to setup a real machine definition file.
 
-To use with actual hardware, you must use one of the existing machine definition file in the Machines/ subdirectory, or create your own. For example the Grbl_ESP32 Development Board uses the file Machines/3axis_v4.h. If your hardware does not match one of the predefined machines, you can make your own file, perhaps using one of the predefined ones as a starting point. See this [wiki page](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins). In Machine.h, #include your file instead of Machines/test_drive.h.
+The file **Grbl_Esp32/src/Machine.h** contains the line `#include "src/Machines/test_drive.h"`. It selects the "test_drive" machine - a virtual 3-axis machine that you can safely play with on an ESP32 dev module by itself or attached to any hardware. It does not actually change the state of any pins, so it is safe to use without worrying about floating input pins or shorted output pins.
+
+To use with actual hardware, you must use one of the existing machine definition file in the Grbl_Esp32/src/Machines/ subdirectory, or create your own. For example the Grbl_ESP32 Development Board uses the file Machines/3axis_v4.h. If your hardware does not match one of the predefined machines, you can make your own file, perhaps using one of the predefined ones as a starting point. See this [wiki page](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-the-I-O-Pins). In Machine.h, #include your file instead of Machines/test_drive.h.
+
+You can use VSCode to edit the file as shown
+
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/EditingMachine.png" width="75%">
 
 # How to compile Grbl_Esp32 (USB, over the air, Web UI)
-Open VScode and move to the **source control** tab. We´re now cloning the **main** git branch of repository https://github.com/bdring/Grbl_Esp32. Say, we´ll download all the source codes into a new folder on our machine. That takes a minute and you´ll be asked where to store the files.
-<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/CloneRepo.png" width="75%">
 
-Done.
+The VSCode PlatformIO extension adds some icons to the status bar at the bottom of the window
 
-The regular procedure when working with Git repositories is
-* clean
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PlatformIOIcons.png" width="75%">
 
-  The "Clean" step is automatic (for most people) and compiles much faster if you only use it when you have to. The author made mixed experiences from time to time, a fresh clean could be solving issues. Let´s take it into consideration for a proper walk through here.
-* build
-* upload
-* monitor
+You can hover the mouse over an icon to verify what it does.
 
-Click on **PlatformIO::clean** icon in the blue ribbon (the trash bin symbol).
+The "check mark" icon compiles ("builds") the firmware from source but does not upload it to the ESP32 module.  The compilation process, with any resulting errors, is shown in a VSCode "TERMINAL" pane.
 
-Now start your first **build** process. All standard(!) parameters, which might/might not fit to your board, will be compiled into a file.
-Just click on the **PlatformIO:Build** button (The white hook in the blue ribbon below, mouse-over to verify).
+The "right arrow" icon compiles and then, if successful, uploads to the ESP32 module.  This is the one that you will use most frequently.
+
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PlatformIO-Build.png" width="75%">
+
+The "trash can" icon perform a "clean" step.  In most cases, PlatformIO can detect when a source file has changed, and will only recompile the changed files, thus speeding up the process for subsequent recompiles after you make small changes.  In a few situations - particularly when you make changes in the Custom/ folder - the change detection does not work, so you have to force PlatformIO to recompile everything.  That is what "clean" is for - it discards all of the previous compilation results so the compilation process starts from a clean slate and compiles everything.
+
+The "power plug" icon starts a serial monitor that connects to the ESP32 serial port, so you can interact with Grbl_Esp32 serially.
+
+The normal process is "Upload" (which does the compile step automatically), then "Serial Monitor".
 
 ## Upload via USB
 Now connect your ESP32 board via USB to your PC.
