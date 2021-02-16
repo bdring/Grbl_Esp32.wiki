@@ -1,6 +1,6 @@
 This is the template for a YAML file to store the configuration of a machine. This will be used in the next generation of Grbl_ESP32. This will change many times before we are done.
 
-```YAML
+```yaml
 name: yaml_template
 board: my_controller
 i2so:
