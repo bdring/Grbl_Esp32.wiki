@@ -3,6 +3,9 @@ This is the template for a YAML file to store the configuration of a machine. Th
 ```yaml
 name: yaml_template
 board: my_controller
+
+laser_mode: true
+
 i2so:
   bck: gpio.22
   ws: gpio.17
