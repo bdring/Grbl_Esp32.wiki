@@ -4,7 +4,7 @@ If you have a machine that needs some special features there are some hooks in G
 
 ## Code Files
 
-You should create a custom .h and .cpp file for your machine, like atari_1020.h and atari_1020.cpp. Put the .h file in the [Machines folder](https://github.com/bdring/Grbl_Esp32/tree/master/Grbl_Esp32/Machines) and the .cpp file in the [Custom folder](https://github.com/bdring/Grbl_Esp32/tree/master/Grbl_Esp32/Custom). Inside your cpu_map definition in cpu_map.h place an include like #include "atari_1020.h". Try to do everything using those 2 files only.  
+You should create a custom .h and .cpp file for your machine, like atari_1020.h and atari_1020.cpp. Put the .h file in the [Machines folder](https://github.com/bdring/Grbl_Esp32/tree/main/Grbl_Esp32/src/Machines) and the .cpp file in the [Custom folder](https://github.com/bdring/Grbl_Esp32/tree/main/Grbl_Esp32/Custom). Inside your cpu_map definition in cpu_map.h place an include like #include "atari_1020.h". Try to do everything using those 2 files only.  
 
 ## Machine Initialization
 
