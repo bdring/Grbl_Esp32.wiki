@@ -37,18 +37,20 @@ axes:
   y:
     limit: gpio.32:low
 
-    stepstick:
-      direction: i2so.4
-      step: i2so.5
-      ms3: i2so.6
-      disable: i2so.7
+    gang1:
+      stepstick:
+        direction: i2so.4
+        step: i2so.5
+        ms3: i2so.6
+        disable: i2so.7
   z:
-    servo:
-    pin: gpio.27
-    spmm: 100
-    max-rate: 5000
-    acceleration: 100
-    travel: 100
+    gang1:
+      servo:
+        pin: gpio.27
+        spmm: 100
+        max-rate: 5000
+        acceleration: 100
+        travel: 100
 
 spindle:
   pwm:
@@ -75,4 +77,35 @@ gcode:
   junction-deviation: 0.01
   arc-tolerance: 0.002
   laser-mode: off
+
+communications:
+  user_password: 'aap'        # What are we going to do with this...
+  admin_password: 'aardvark'  # What are we going to do with this...
+  
+  telnet_enable: true
+  telnet_port: 21
+
+  http_enable: true
+  http_port: 80
+
+  hostname: 'grbl_esp32'
+
+  bluetooth:
+    name: 'grbl_esp32'
+
+  wifi_ap:
+    ssid: 'grbl_esp32'
+    password: 'mill this'
+    ip: 10.0.0.1
+    gateway: 10.0.0.1             # what's the purpose of this? Should be IP right?
+    netmask: 255.255.255.0
+    channel: 3
+
+  wifi_sta:
+    ssid: 'home'
+    password: 'goto start'
+    ip: 10.0.0.1
+    gateway: 10.0.0.1
+    netmask: 255.255.255.0
+
 ```
