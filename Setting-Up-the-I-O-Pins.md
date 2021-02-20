@@ -73,8 +73,6 @@ Having created a new machine definition file, you can use it by putting a line l
 #include "Machines/my_machine.h"
 ```
 
-For very complex customization, perhaps involving adding your own C++ code, search for "=== Special Features" in Machines/template.h and also look inside the file custom_code_template.cpp .
-
 ### Optional Features affecting I/O Pins
 
 #### SD Card
