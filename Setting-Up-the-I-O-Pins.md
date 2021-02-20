@@ -65,7 +65,7 @@ _Note: All ESP32 I/O pins are 3.3V, not 5V tolerant, and the current capability 
 
 ### Making Your Machine Definition File.
 
-If none of the predefined machine definition files in the Machines/ subdirectory is suitable for your machine, you can make your own.  You could start from scratch, but it is probably easier to copy an existing file that is similar and edit it to reflect your changes.  Choose a new filename that identifies your machine.  The various predefined files can serve as examples for how to handle various situations like additional axes (Machines/foo_6axis.h), external stepper drivers (Machines/external_driver_4x.h), Triaminic SPI drivers (spi_daisy_4axis.h), etc.  Machines/template.h has a comprehensive list of function names that can be assigned to pins, with detailed descriptions of their use, so it can be a good starting point for your custom machine definition file.  Machines/template.h also describes how to configure things beyond simple pin assignments.
+If none of the predefined machine definition files in the Machines/ subdirectory is suitable for your machine, you can make your own.  You could start from scratch, but it is probably easier to copy an existing file that is similar and edit it to reflect your changes.  Choose a new filename that identifies your machine.  The various predefined files can serve as examples for how to handle various situations like additional axes (Machines/foo_6axis.h), external stepper drivers (Machines/external_driver_4x.h), Triaminic SPI drivers (spi_daisy_4axis.h), etc.
 
 Having created a new machine definition file, you can use it by putting a line like this in machine.h:
 
