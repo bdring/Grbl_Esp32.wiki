@@ -115,7 +115,7 @@ that the old installation might interfere with the new work.  PlatformIO stores 
 the directory _UserHomeDirectory_/.platformio .  (On Windows, _UserHomeDirectory_ is usually
 "C:/Users/YourUserName"). Old versions of those tools might not work properly.
 In that case, you can try deleting or renaming that old .platformio directory.  Then you will have
-to use VSCode's Extension Manager to Uninstall then Reinstall the PlatformIO extension.  You might
+to use VSCode's Extension Manager to Uninstall then (re) Install the PlatformIO extension.  You might
 be prompted to reload VSCode a couple of times; ask the internet for how to do that.
 
 ## Upload via USB
