@@ -53,17 +53,13 @@ Most of the Grbl_Esp32 source code is written in C/C++.  There are various diffe
 
 At this point, the installation is finished.  The next step is project setup.
 
-## Hints
-* no Git VSCode extension, no repository usage!
+# Importing Grbl_Esp32 into VSCode/PlatformIO
 
-# Setting up the project
+The Grbl_Esp32 source code contains a "platformio.ini" file that tells PlatformIO how to compile it.
 
+If you already have the Grbl_Esp32 source code on your computer, just go to File>Open Folder from the top menu bar, and select the folder with Grbl_Esp32.  The presence of "platformio.ini" in that folder will activate the PlatformIO extension.
 
-PlatformIO uses a "project" for each microcontroller software development task.
-
-Grbl_Esp32 contains a "platformio.ini" file that tells PlatformIO how to compile it.  If you already have the Grbl_Esp32 source code on your computer, just go to File>Open Folder from the top menu bar, and select the folder with Grbl_Esp32.
-
-If you do not already have the source code, there is a very easy way to get it.  In the VSCode sidebar, click on the "alien" icon for PlatformIO to bring up the "PLATFORMIO: QUICK ACCESS" panel, then select Clone Git Project.
+If you do not already have the source code, you can get it directly from within VSCode.  In the VSCode sidebar, click on the "alien" icon for PlatformIO to bring up the "PLATFORMIO: QUICK ACCESS" panel, then select Clone Git Project.
 
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/PIO_Git_Clone.png" width="50%">
 
@@ -111,6 +107,16 @@ The "trash can" icon perform a "clean" step.  In most cases, PlatformIO can dete
 The "power plug" icon starts a serial monitor that connects to the ESP32 serial port, so you can interact with Grbl_Esp32 serially.
 
 The normal process is "Upload" (which does the compile step automatically), then "Serial Monitor".
+
+## Possible Problems
+
+* If you have an existing PlatformIO installation from earlier work you have done, there is a chance
+that the old installation might interfere with the new work.  PlatformIO stores a lot of tools in
+the directory _UserHomeDirectory_/.platformio .  (On Windows, _UserHomeDirectory_ is usually
+"C:/Users/YourUserName"). Old versions of those tools might not work properly.
+In that case, you can try deleting or renaming that old .platformio directory.  Then you will have
+to use VSCode's Extension Manager to Uninstall then Reinstall the PlatformIO extension.  You might
+be prompted to reload VSCode a couple of times; ask the internet for how to do that.
 
 ## Upload via USB
 Now connect your ESP32 board via USB to your PC.
