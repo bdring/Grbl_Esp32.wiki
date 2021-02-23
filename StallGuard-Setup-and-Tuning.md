@@ -15,6 +15,8 @@ The method does not work at very low and very high speeds.  You must test your s
 
 Grbl_ESP32 will setup the drivers to send the stall signal to the **Diag1** pin on the drivers. You must make a connection from that pin to the limit switch input. Remove any physical switches on that circuit to prevent short circuiting the drivers circuit.
 
+Some controllers like the 6 Pack have jumpers that connect the StallGuard signal from the driver to the switches. You will need to need to install the jumpers for the axes you are using. [See more on the 6 Pack here](https://github.com/bdring/6-Pack_CNC_Controller/wiki/6-Pack-StallGuard-Setup).
+
 The drivers must be in **StallGuard** mode during homing. Make sure you have  this in your machine definition.
 
 `#define TRINAMIC_HOMING_MODE           TrinamicMode :: StallGuard` 
@@ -28,6 +30,7 @@ Turn on the display of StallGuard data with **$Report/StallGuard=X**. This will 
 [MSG:X Stallguard 0   SG_Val: 0087   Rate: 00400 mm/min SG_Setting:5]
 [MSG:X Stallguard 0   SG_Val: 0072   Rate: 00400 mm/min SG_Setting:5]
 [MSG:X Stallguard 1   SG_Val: 0000   Rate: 00400 mm/min SG_Setting:5]
+
 ```
 
 This is what the values mean...
