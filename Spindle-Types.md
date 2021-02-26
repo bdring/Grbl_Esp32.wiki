@@ -42,7 +42,7 @@ If your machine does not require a spindle, like a pen plotter,  choose this typ
 
 Many speed control circuits for spindles use a PWM signal to set the speed. Here are the things you need in your machine definition file.
 
-* Required `#define SPIDLE_TYPE SpindleType::PWM` 
+* Required `#define SPINDLE_TYPE SpindleType::PWM` 
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the PWM input on the speed controller.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want a spindle enable signal.
 * Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
@@ -72,7 +72,7 @@ Because it is an on/off signal most of the $$ spindle settings will be ignored.
 
 A laser is basically a PWM spindle with a few extra features. You want it to turn off when the machine is doing a rapid move or is paused. It can also do a speed compensation feature. If you are engraving you want the laser to proportionally reduce the power when it is accelerating or decelerating. Use the M4 command, normally used for counter clockwise rotation, to enable this feature.
 
-* Optional `#define SPIDLE_TYPE SpindleType::LASER`
+* Optional `#define SPINDLE_TYPE SpindleType::LASER`
 * Required `#define LASER_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number. 
 * Optional `#define LASER_ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
 * Most PWM Settings also apply
@@ -104,7 +104,7 @@ Note: The DAC is only has 8 bits of resolution. If you want higher resolution yo
 
 0-10V is a common industrial control signal that is often used by VFD and speed controllers. This uses a 3.3V PWM signal, so you need to boost the voltage with a circuit similar to the one above. For full control, the VFDs often require the 0-10V signal as well as separate  forward and reverse signals. This type supports that.
 
-* Required `#define SPIDLE_TYPE SpindleType::PWM` 
+* Required `#define SPINDLE_TYPE SpindleType::PWM` 
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the PWM input on the speed controller.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want a spindle enable signal.
 * Optional `#define SPINDLE_FORWARD_PIN GPIO_NUM_nn` if you want a forward direction signal.
