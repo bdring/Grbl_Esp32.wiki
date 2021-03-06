@@ -1,6 +1,6 @@
 # External Stepper Motor Drivers
 
-![](images/external_driver.png)
+<img src="images/external_driver.png" width="320">
 
 External stepper motor drivers are typically used when you want more power than the the small plug-in drivers can supply. You can also get advanced features like closed loop stepper and servo motors. 
 
@@ -20,7 +20,7 @@ Many signals also have to be inverted. The isolation circuit flips the signal, s
 
 In the image below, you can see the pulse length requirements and required gaps between signals. The PUL (step signal) and DIR are inverted. The ENA is not, but you still might need to invert it because Grbl_ESP32 considers it a disable signal.
 
-![](images/ExternalDriverTiming.png)
+<img src="images/ExternalDriverTiming.png" width="320">
 
 #### **Settings**
 
