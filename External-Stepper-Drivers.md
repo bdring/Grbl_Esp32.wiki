@@ -20,7 +20,7 @@ Many signals also have to be inverted. The isolation circuit flips the signal, s
 
 In the image below, you can see the pulse length requirements and required gaps between signals. The PUL (step signal) and DIR are inverted. The ENA is not, but you still might need to invert it because Grbl_ESP32 considers it a disable signal.
 
-<img src="images/ExternalDriverTiming.png" width="320">
+<img src="images/ExternalDriverTiming.png" width="600">
 
 #### **Settings**
 
@@ -47,12 +47,11 @@ There are a couple of adapters available to help with this. These both send the 
 
 **6 Pack Adapter**. This is just re-routes the 5V signals to the terminal blocks. It also allows the option of common 5V or common ground.
 
-![](images/6pack_adapter.png)
+<img src="images/6pack_adapter.png" width="320">
 
 **StepStick Adapter**. This also does level shifting. It would be used on controllers that don't have 5V signals. It can be used on 3.3V or 5V controllers.
 
-![](images/lvl_shift_adapter.png)
-
+<img src="images/lvl_shift_adapter.png" width="320">
 
 
 ### Wiring
