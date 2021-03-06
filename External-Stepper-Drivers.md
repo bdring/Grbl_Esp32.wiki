@@ -8,21 +8,21 @@ As long as they accept step and direction signals, you can probably use them. Th
 
 ### Connections
 
-They typically have opto isolated inputs. These use LEDs and optical sensors to isolate the signal. Any noise or spikes on the motor side cannot jump that optical gap and hurt the controller side. These LEDs are generally sized for 5V. The ESP32 outputs 3.3V, so it generally cannot directly connect to the motor drivers. See below.
+They typically have [opto isolated](https://en.wikipedia.org/wiki/Opto-isolator) inputs. These use LEDs and optical sensors to isolate the signal. Any noise or spikes on the motor side cannot jump that optical gap and hurt the controller side. These LEDs are generally sized for 5V. The ESP32 outputs 3.3V, so it generally cannot directly connect to the motor drivers. See below.
 
-Note: Some people claim that there drivers work fine at 3.3V. Be careful. It is hard to tell if the driver is happy all the time, or 99.9% of the time. Follow the published spec of the driver.
+**Note:** Some people claim that there drivers work fine at 3.3V. Be careful. It is hard to tell if the driver is happy all the time, or 99.9% of the time. Follow the published spec of the driver.
 
 ### Signals
 
 These isolating input features can add a little lag time on the speed of detecting the step, direction and enable signals. Grbl_ESP32 has several settings to compensate for this. 
 
-Many signals also have to be inverted. The isolation circuit flips the signal, so Grbl_ESP32.
+Many signals also have to be inverted. The isolation circuit flips the signal, so Grbl_ESP32 may need to adjust for that.
 
 In the image below, you can see the pulse length requirements and required gaps between signals. The PUL (step signal) and DIR are inverted. The ENA is not, but you still might need to invert it because Grbl_ESP32 considers it a disable signal.
 
 <img src="images/ExternalDriverTiming.png" width="600">
 
-#### **Settings**
+### **Settings**
 
 The following settings can be used to meet the signal requirements. You might add a little extra time when you first try it to be conservative. Keep in mind that very long pulse lengths, limits the top speed you can go.
 
@@ -37,19 +37,21 @@ The following settings can be used to meet the signal requirements. You might ad
 
 Some controllers will have this built in. The 6 Pack has a jumper option for 3.3V and 5V output option. You should use the 5V output. 
 
-**Note:** Do not use any Trinamic drivers with 5V. They send signals back to the ESP32 and will damage it with 5V
+**Note:** Do not mix external with Trinamic drivers when using 5V. They send signals back to the ESP32 and will damage it with 5V
 
-The 5V must have enough current to light the LEDs. This is generally less than 20mA, but that is more than some cheap level shifts can deliver. Some level shifters (like T.I. TXB type) use a pull up resistors for the 5V and this will not power an LED. 
+The 5V must have enough current to light the LEDs. The current is generally less than 20mA, but that is more than some cheap level shifts can deliver. Some level shifters (like T.I. TXB type) use a pull up resistors for the 5V and this will not power an LED. 
 
 ### Adapters
 
 There are a couple of adapters available to help with this. These both send the signals to the existing connectors.
 
-**6 Pack Adapter**. This is just re-routes the 5V signals to the terminal blocks. It also allows the option of common 5V or common ground.
+**6 Pack Adapter**. This is just re-routes the 5V signals to the terminal blocks. It also allows the option of common 5V or common ground. 
+
+**Note:** Be very careful when wiring. If you short the outputs you could permanently damage the controller.
 
 <img src="images/6pack_adapter.png" width="320">
 
-**StepStick Adapter**. This also does level shifting. It would be used on controllers that don't have 5V signals. It can be used on 3.3V or 5V controllers.
+**StepStick Adapter**. This adapter does level shifting and re-routes the signals to the motor connector. It would be used on controllers that don't have 5V signals. It can be used on 3.3V or 5V controllers.
 
 <img src="images/lvl_shift_adapter.png" width="320">
 
