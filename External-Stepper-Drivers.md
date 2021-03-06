@@ -1,6 +1,6 @@
 # External Stepper Motor Drivers
 
-![](C:\wiki\Grbl_Esp32.wiki\images\external_driver.png)
+![](images/external_driver.png)
 
 External stepper motor drivers are typically used when you want more power than the the small plug-in drivers can supply. You can also get advanced features like closed loop stepper and servo motors. 
 
@@ -20,7 +20,7 @@ Many signals also have to be inverted. The isolation circuit flips the signal, s
 
 In the image below, you can see the pulse length requirements and required gaps between signals. The PUL (step signal) and DIR are inverted. The ENA is not, but you still might need to invert it because Grbl_ESP32 considers it a disable signal.
 
-![](C:\wiki\Grbl_Esp32.wiki\images\ExternalDriverTiming.png)
+![](images/ExternalDriverTiming.png)
 
 #### **Settings**
 
@@ -47,11 +47,11 @@ There are a couple of adapters available to help with this. These both send the 
 
 **6 Pack Adapter**. This is just re-routes the 5V signals to the terminal blocks. It also allows the option of common 5V or common ground.
 
-![](C:\wiki\Grbl_Esp32.wiki\images\6pack_adapter.png)
+![](images/6pack_adapter.png)
 
 **StepStick Adapter**. This also does level shifting. It would be used on controllers that don't have 5V signals. It can be used on 3.3V or 5V controllers.
 
-![](C:\wiki\Grbl_Esp32.wiki\images\lvl_shift_adapter.png)
+![](images/lvl_shift_adapter.png)
 
 
 
@@ -61,11 +61,11 @@ Each signal typically has a + and - connection. This allow you to wire them tota
 
 The easiest way to wire that is to connect all the minus sides together and connect that to ground on the controller. Wire the plus sides to the signals. This is shown below.
 
-![](C:\wiki\Grbl_Esp32.wiki\images\common_cathode.png)
+![](images/common_cathode.png)
 
 You could also wire the + sides together and connect that to +5V on the controller side. The minus sides would connect to the signals on the controller side. This is shown below.
 
-![](C:\wiki\Grbl_Esp32.wiki\images\common_anode.png)
+![](images/common_anode.png)
 
 
 
