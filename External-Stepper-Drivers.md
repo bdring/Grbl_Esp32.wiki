@@ -26,12 +26,14 @@ In the image below, you can see the pulse length requirements and required gaps 
 
 The following settings can be used to meet the signal requirements. You might add a little extra time when you first try it to be conservative. Keep in mind that very long pulse lengths, limits the top speed you can go.
 
-- **$Stepper/Pulse** This is the duration in microseconds of the step pulse.
+
+Here are the settings. The "t" numbers from the image above are indicated.
+- **$Stepper/Pulse** (t4) This is the duration in microseconds of the step pulse.
 - **$Stepper/StepInvert** This inverts the step pulses
-- **$Stepper/Direction/Delay** This is the delay before any step signal are sent after a direction signal changed.
+- **$Stepper/Direction/Delay** (t2) This is the delay before any step signal are sent after a direction signal changed.
 - **$Stepper/DirInvert** This inverts the direction signal. This may need to be done for many reasons and could be different for each axis. It is a mask, so it is set like this **$Stepper/DirInvert=XZ**, by adding axes as required.
 - **$Stepper/Enable/Delay** This is the gap between the enable and before the direction signal is set.
-- **$Stepper/EnableInvert** This inverts the enable signal.
+- **$Stepper/EnableInvert** (t1) This inverts the enable signal.
 
 **3.3V to 5V Level shifting**
 
