@@ -35,6 +35,17 @@ Here are the settings. The "t" numbers from the image above are indicated.
 - **$Stepper/Enable/Delay** This is the gap between the enable and before the direction signal is set.
 - **$Stepper/EnableInvert** (t1) This inverts the enable signal.
 
+Example: Machine definition values
+```cpp
+#define DEFAULT_STEP_ENABLE_DELAY        5 // how long after enable do we wait for 
+#define DEFAULT_STEP_PULSE_MICROSECONDS  4 // length of step pulse. Must be greater than I2S_OUT_USEC_PER_PULSE (4) with I2S
+#define STEP_PULSE_DELAY                 6 // gap between enable and dir changes before step
+
+#define DEFAULT_STEPPING_INVERT_MASK     (bit(X_AXIS) | bit(Y_AXIS) | bit(Z_AXIS))
+#define DEFAULT_DIRECTION_INVERT_MASK    (bit(X_AXIS) | bit(Y_AXIS) | bit(Z_AXIS))
+#define DEFAULT_INVERT_ST_ENABLE         false
+```
+
 **3.3V to 5V Level shifting**
 
 Some controllers will have this built in. The 6 Pack has a jumper option for 3.3V and 5V output option. You should use the 5V output. 
