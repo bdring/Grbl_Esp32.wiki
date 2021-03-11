@@ -93,11 +93,11 @@ You can define either pin, or both, or neither.  If one of the pins is not defin
 To control a spindle, assign pins like this:
 
 ```
-#define SPINDLE_PWM_PIN         GPIO_NUM_25
-#define SPINDLE_ENABLE_PIN      GPIO_NUM_22
-#define SPINDLE_DIR_PIN         GPIO_NUM_18
+#define SPINDLE_OUTPUT_PIN         GPIO_NUM_25
+#define SPINDLE_ENABLE_PIN         GPIO_NUM_22
+#define SPINDLE_DIR_PIN            GPIO_NUM_18
 ```
-The most important one is SPINDLE_PWM_PIN.  If it is not defined, Grbl_ESP32 will still behave like it has a spindle, but will not output a spindle signal. This can help with machines like pen plotters that don't use a spindle.
+The most important one is SPINDLE_OUTPUT_PIN.  If it is not defined, Grbl_ESP32 will still behave like it has a spindle, but will not output a spindle signal. This can help with machines like pen plotters that don't use a spindle.
 
 Spindle Enable and direction are typically not used on most machines, but can be enabled by assigning them a pin. If SPINDLE_DIR_PIN is not defined, the M4 command is not supported (except that, when Grbl is set for laser mode, M4 does not mean spindle direction, but rather motion-dependent laser power).
 
