@@ -75,16 +75,16 @@ You need to map switches to ESP32 pin numbers. You can map up to 2 switches per 
 
 There is more on the use of these settings in the text below.
 
-- $3 (This sets the direction of travel of the axes)
-- $5 (This inverts the switch logic for normally open and normally closed switches)
-- $20 (soft limits)
-- $21 (hard limits)
-- $22 ($22=0 disables homing $22=1 enables homing)
-- $23 (Homing search direction invert bit mask)
-- $24 (The feed rate during the slower locate phase)
-- $25 (The faster search feed rate )
-- $26 (Switch debounce delay) This sets a little delay between homing phases to let the switch settle.
-- $27 (Retract distance)
+- **$Stepper/DirInvert**  (This sets the direction of travel of the axes during homing)
+- **$Limits/Invert** (This inverts the switch logic for normally open and normally closed switches)
+- **$Limits/Soft** (soft limits)
+- **$Limits/Hard** (hard limits)
+- **$Homing/Enable** ($Homing/Enable=Off disables homing $Homing/Enable=On enables homing)
+- **$Homing/DirInvert** (Homing search direction invert bit mask)
+- **$Homing/Feed** (The feed rate during the slower locate phase)
+- **$Homing/Seek** (The faster search feed rate )
+- **$Homing/Debounce** (Switch debounce delay) This sets a little delay between homing phases to let the switch settle.
+- **$Homing/Pulloff** (The distance the the machine moves away from a switch after touching it)
 
 #### Firmware Options
 
@@ -126,24 +126,31 @@ The next thing to do is check that the axes move in the right direction. If you 
 
 First send **$X** to clear any alarms. Send **G91** to put the machine in incremental mode. The machine will just respond with **OK**, and not move. Now each time you send something like **G0X2** it will move 2 units in the positive direction. If you send **G0X-2** it should move 2 units in the negative direction. Use a short move for each axis to make sure they all move in the correct direction.
 
-If any axes move in the wrong direction, there are 2 ways to fix this. The first is with the $3 setting. The $3 setting is a bit mask of the axis directions. The bit mask is in this binary format (00CBAZYX). For Example: If you want to change the direction of the Z axis you would only change that bit. If you start with **$3=0** you would change it to **$3=4**.
+If any axes move in the wrong direction, there are 2 ways to fix this. The first is with the **$Stepper/DirInvert** setting. The setting is a list of the axis direction you want to invert. For Example: **$Stepper/DirInvert=XZ** means X and Z are currently inverted. Check the current setting by sending **$Stepper/DirInvert**  and then add or remove letters to change the direction of the axes.
 
-The other way to to change the stepper motor wiring. You would swap the wires on **only one** coil of the motor going the wrong way. While this is a little more work, it is nice to have **$3=0** be correct and easy to remember if you ever reset the settings. Note: on machines with 2 motors on an axis, fixing the wiring is the only way to fix the direction.
+The other way to to change the stepper motor wiring. You would swap the wires on **only one** coil of the motor going the wrong way. While this is a little more work, **Note:** on machines with 2 motors on an axis, fixing the wiring is the only way to fix the direction.
 
 ##### Homing Direction
 
-The axes can home in any direction you prefer. For example: it is common on a lot of routers to home X and Y in the negative direction and Z in the positive direction. This is controlled with the **$23** setting. It is also a bit mask of the axes (00CBAZYX). A bit value of 0 searches for the switch in a positive direction. so a machine that should home negative for X and Y and positive for Z would set a bit mask of 00000110 or 6. Send **$3=6**.
+The axes can home in any direction you prefer. For example: it is common on a lot of routers to home X and Y in the negative direction and Z in the positive (up) direction. This is controlled with the **$Homing/DirInvert** setting.
+
+##### Homing Cycles
+
+The axes are homed in cycles. Typically a Z would home up first to clear the work before you home in X and Y. You can have more than one axis home per cycle. You might want to home Z on the first cycle and then home X and Y at the same time on the second cycle. When setting up a machine it is probably best to do one axis per cycle. Once everything is working, you might want to speed things up with multi-axis homing. You can have up to 6 cycles. Examples set **$Homing/Cycle0=Z** to home the Z on the first cycle. Set **$Homing/Cycle1=XY** to home X and Y together on the second cycle. Set **$Homing/Cycle2=** to put nothing on the third cycle. Make sure all cycles have what you want. 
+
+ 
 
 #### Homing Test Setup
 
 Make sure the following settings are in right.
 
-- $20=0 (Turn of soft limits)
-- $21=0 (Turn off hard limits)
-- $22=1 (Enable homing)
-- $24=100 (a slow homing feed rate)
-- $25=200 (a slightly faster search rate)
-- $27=3 (set homing switch pull off  to 3mm)
+- **$Limits/Soft=Off** (Turn of soft limits)
+- **$Limits/Hard=Off** (Turn off hard limits)
+- **$Homing/Enable** (Enable homing)
+- **$Homing/Feed=100** (a slow homing feed rate)
+- **$Homing/Seek=200** (a faster search rate)
+- **$Homing/Pulloff=3** (set homing switch pull off  to 3mm)
+- **$Homing/Cycle0=Z** **$Homing/Cycle0=X** **$Homing/Cycle0=Y** (or whatever you need, but one axis per cycle)
 
 ##### Homing Test
 
@@ -173,7 +180,7 @@ Soft limits use Grbl's internal position values to determine if the the motion w
 
 #### Hard Limits
 
-Hard limits use the switches to stop Grbl if it hards a limit switch. This is a good fail safe setup, but it does an immediate uncontrolled stop. You must rehome before you can use the machine again. Also, CNC machines tend to create a lot of electrical noise when running and can cause false limit switch triggers. Test your machine a lot before using this mode.
+Hard limits use the switches to stop Grbl if it hits a limit switch. This is a good fail safe setup, but it does an immediate uncontrolled stop. You must rehome before you can use the machine again. Also, CNC machines tend to create a lot of electrical noise when running and can cause false limit switch triggers. Test your machine a lot before using this mode.
 
 
 
