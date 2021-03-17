@@ -10,9 +10,11 @@
 
 This error is due to improper installation of required libraries. See the [Copy Libraries](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware) section of the Compiling the Firmware Wiki page.
 
-### Why do I see this error "E (4380) SPIFFS: mount failed, -10025"?
+### Why do I see this error "E (4380) SPIFFS: mount failed, -10025" (or other numbers)?
 
 This is due to a corrupt SPIFFS. It can happen when switching partition sizes. You can reformat the SPIFFS with the **[ESP710]FORMAT** command sent from a serial terminal.
+
+It often happens when an ESP32 is programmed for the first time. In that case is safe to ignore it.
 
 ### After loading the program the ESP32 constantly resets with a (SW_RESET)
 
