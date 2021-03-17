@@ -176,11 +176,11 @@ There is currently no way to use multiple I/O pins for a single axis.
 
 #### Soft Limits
 
-Soft limits use Grbl's internal position values to determine if the the motion will crash into the ends. It uses the max travel ($13x) to determine this. This is a nice feature, but if a motor has become no longer synchronized with the motion, it will not be accurate.
+Soft limits, **$Limits/Soft=On**, use Grbl's internal position values to determine if a requested move will crash into one of the ends. It uses the max travel ($13x) to determine this. The machine will enter an **Alarm 2** mode. You must reset the machine, but no position has been lost and you do not need to rehome.
 
 #### Hard Limits
 
-Hard limits use the switches to stop Grbl if it hits a limit switch. This is a good fail safe setup, but it does an immediate uncontrolled stop. You must rehome before you can use the machine again. Also, CNC machines tend to create a lot of electrical noise when running and can cause false limit switch triggers. Test your machine a lot before using this mode.
+Hard limits, **$Limits/Hard=On**, use the switches to stop Grbl if it hits a limit switch. This is a good fail safe setup, but it does an immediate uncontrolled stop. You must rehome before you can use the machine again. Also, CNC machines tend to create a lot of electrical noise when running and can cause false limit switch triggers. Test your machine a lot before using this mode.
 
 
 
