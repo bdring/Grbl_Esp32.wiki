@@ -17,17 +17,15 @@ In your machine definition file you need to define the I/O pins you want to use 
 	#define Z_SERVO_PIN 		      GPIO_NUM_14
         #define DEFAULT_Z_MAX_TRAVEL          5.0   // Range of travel is 5mm
         #define DEFAULT_Z_HOMING_MPOS         5.0   // MPos will be set to 5mm after homing
-        #define Z_SERVO_CAL_MIN               1.0   // calibration factor for the minimum PWM duty
-        #define Z_SERVO_CAL_MAX               1.0   // calibration factor for the maximum PWM duty
 ```
 
 ### Direction Reversal
 
-You can reverse the direction of the servo just like you do with a stepper motor by adding the axis letter to the $Stepper/DirInvert= setting.
+You can reverse the direction of the servo just like you do with a stepper motor by adding the axis letter to the **$Stepper/DirInvert= setting**.
 
 ### Calibration
 
-Normally the PWM range is 1ms to 2ms. If your servo uses a wider range or you want to restrict the travel, you can adjust the Z_SERVO_CAL_MIN and Z_SERVO_CAL_MAX values. They are multiplied by the default values. If Z_SERVO_CAL_MAX is 1.15, the maximum PWM would be 2.3ms (2ms x 1.15). These are settings that can be adjusted live. Go the the end you want to adjust and tweak the $Z/RcServo/Cal/Min or $Z/RcServo/Cal/Max values depending on the end you are at.
+Normally the PWM range is 1ms to 2ms. If your servo uses a wider range or you want to restrict the travel, you can adjust the calibration values. If **$Z/RcServo/Cal/Max** is 1.15, the maximum PWM would be 2.3ms (2ms x 1.15). These are settings that can be adjusted live. Go the the end you want to adjust and tweak the **$Z/RcServo/Cal/Min** or **$Z/RcServo/Cal/Max** values depending on the end you are at.
 
 **Note:** Be careful, that your calibration values do not cause the servo to push against the physical range of the servo. It will damage the servo. If it is pushing against the physical stop, the servo will vibrate and get warm. Eventually it will overheat and fail. 
 
@@ -37,13 +35,13 @@ If there is a homing cycle that includes an axis with a servo. The servo will ra
 
 ### Setting Speed
 
-You can control the speed and acceleration of a servo, just like you can a stepper motor. The $Z/MaxRate ($110-$115) settings will control the max speed and the $Z/Acceleration ($120-$125) settings will control the acceleration. You can then control its speed (feedrate) though gcode, like any other axis.
+You can control the speed and acceleration of a servo, just like you can a stepper motor. The **$Z/MaxRate** settings will control the max speed and the **$Z/Acceleration** settings will control the acceleration. You can then control its speed (feedrate) though gcode, like any other axis.
 
 It is a little trickier to tune the max speed and acceleration than a stepper motor. The servo will have its own max speed and acceleration. If you try to go faster, the servo will still work, but won't be able to keep up with the speed Grbl expects it to be running at. If the feedrate is slower than the servo's natural max. speed, the servo will follow that slower speed. The best approach is to slowly increase the speed until the servo does not appear to go any faster than the previous setting.
 
 ### Enable / Disable
 
-When motors disable due to the $Stepper/IdleTime setting or other reasons, the PWM signal will be turned off. Most servos will not hold position in this mode and can be moved by had. When they are enabled, the PWM will be set to the current axis position. If you manually moved the servo, you will see a quick move to the correct position.
+When motors disable due to the **$Stepper/IdleTime** setting or other reasons, the PWM signal will be turned off. Most servos will not hold position in this mode and can be moved by had. When they are enabled, the PWM will be set to the current axis position. If you manually moved the servo, you will see a quick move to the correct position.
 
 ### Important Things to Consider
 
