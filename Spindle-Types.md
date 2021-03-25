@@ -104,7 +104,7 @@ Note: The DAC is only has 8 bits of resolution. If you want higher resolution yo
 
 0-10V is a common industrial control signal that is often used by VFD and speed controllers. This uses a 3.3V PWM signal, so you need to boost the voltage with a circuit similar to the one above. For full control, the VFDs often require the 0-10V signal as well as separate  forward and reverse signals. This type supports that.
 
-* Required `#define SPINDLE_TYPE SpindleType::PWM` 
+* Required `#define SPINDLE_TYPE SpindleType::_10V` 
 * Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the PWM input on the speed controller.
 * Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want a spindle enable signal.
 * Optional `#define SPINDLE_FORWARD_PIN GPIO_NUM_nn` if you want a forward direction signal.
