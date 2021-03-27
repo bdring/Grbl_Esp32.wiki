@@ -493,7 +493,7 @@ Again, like the max rate setting, the simplest way to determine the values for t
 
 #### $X/MaxTravel thru $C/MaxTravel or $130 thru $135 – [X,Y,Z,A,B,C] Max travel distance, mm
 
-This sets the maximum travel distance from end to end for each axis in mm. This is only useful if you have soft limits (and homing) enabled, as this is only used by Grbl's soft limit feature to check if you have exceeded your machine limits with a motion command. **This is always a positive number**. The positive and negative limits are determined using this number after homing.
+This sets the maximum travel distance from end to end for each axis in mm. This is only useful if you have soft limits (and homing) enabled, as this is only used by Grbl's soft limit feature to check if you have exceeded your machine limits with a motion command. **This is always a positive number**. The positive and negative limits are determined using this number after homing. Setting the value to 0 will cause the soft limits feature to ignore the axis.
 
 **Important Notes:** Changing this number will likely affect your work offsets (G54-G59). Consider resetting your work offsets with $rst=# any time you change the travel. If you clear a homing alarm with $X rather than home, the soft limits will not have accurate position information and not function properly.
 
