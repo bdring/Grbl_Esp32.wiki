@@ -53,7 +53,7 @@ The machine will home in the positive direction. It will set positive end to 10.
 
 ## Soft Limits
 
-Soft limits prevent the machine from moving outside the range of motion as described above. When using soft limits you must home the machine first. If you want soft limits to ignore one of the axes, set the $<axis>/MaxTravel value to 0.
+Soft limits prevent the machine from moving outside the range of motion as described above. When using soft limits you must home the machine first. If you want soft limits to ignore one of the axes, set the $ \<axis\>/MaxTravel value to 0.
 
 ## Not Using Switches or Homing
 
