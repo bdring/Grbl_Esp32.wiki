@@ -176,7 +176,7 @@ There is currently no way to use multiple I/O pins for a single axis.
 
 #### Soft Limits
 
-Soft limits, **$Limits/Soft=On**, use Grbl's internal position values to determine if a requested move will crash into one of the ends. It uses the max travel ($13x) to determine this. The machine will enter an **Alarm 2** mode. You must reset the machine, but no position has been lost and you do not need to rehome.
+Soft limits, **$Limits/Soft=On**, use Grbl's internal position values to determine if a requested move will crash into one of the ends. It uses the max travel ($13x) to determine this. The machine will enter an **Alarm 2** mode. You must reset the machine, but no position has been lost and you do not need to rehome. If you want soft limits to ignore an axis, set that MaxTravel on that axis to 0.
 
 #### Hard Limits
 
