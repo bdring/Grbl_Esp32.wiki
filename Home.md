@@ -7,6 +7,7 @@
   - [Compiling with PlatformIO](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-with-PlatformIO) 
   - [Serial Port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage)
   - [Settings](https://github.com/bdring/Grbl_Esp32/wiki/Settings) - ([Defaults](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Defaults))
+  - [Controlling Grbl_ESP32 (gcode senders)](https://github.com/bdring/Grbl_Esp32/wiki/Controlling-Grbl_ESP32)
 
 - ### Design Guidelines
 
