@@ -1,5 +1,7 @@
 # GCode Senders
 
+These are senders that people have reported are compatible with Grbl_ESP32.
+
 ## Universal Gcode Sender
 
 <img src="http://winder.github.io/ugs_website/img/platform/screenshot.png" width="400">
@@ -40,3 +42,11 @@ After connecting, click the reset button to sync Grbl_ESP32 and CNCJS
 <img src="http://www.buildlog.net/blog/wp-content/uploads/2021/01/lightburn.png" width="600">
 
 * [Website](https://lightburnsoftware.com/)
+
+## EstlCAM
+
+* [Website](https://www.estlcam.de/)
+
+## Source Rabbit Gcode Sender
+
+* [Website](https://www.sourcerabbit.com/Shop/pr-i-80-t-sourcerabbit-gcode-sender.htm)
