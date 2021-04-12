@@ -50,3 +50,10 @@ After connecting, click the reset button to sync Grbl_ESP32 and CNCJS
 ## Source Rabbit Gcode Sender
 
 * [Website](https://www.sourcerabbit.com/Shop/pr-i-80-t-sourcerabbit-gcode-sender.htm)
+
+
+
+## Chilipeppr
+
+- [Website](http://chilipeppr.com/jpadie)
+
