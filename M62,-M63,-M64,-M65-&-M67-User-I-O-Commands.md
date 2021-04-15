@@ -15,7 +15,7 @@ With streaming gcode, you should use the synchronized commands. There is no timi
 
 ## Commands
 
-#### M62 - M65 Digital Output Control 
+### M62 - M65 Digital Output Control 
 
 **M62** Synchronized Digital Output On
 
