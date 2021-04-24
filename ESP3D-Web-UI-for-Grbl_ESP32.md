@@ -42,7 +42,7 @@ At startup the ESP32 will try to connect to the WiFi network it was connected to
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/06/load_webui.png)
 
-On your first connection, you will be prompted to load the data file that contains the WebUI. The file is **Grbl_Esp32/src/data/index.html.gz** in the directory tree that you used for compiling the firmware. Use the **Choose Files** button to select that file, then click the **Upload button**. Once the file has loaded, refresh your browser.
+On your first connection, you will be prompted to load the data file that contains the WebUI. The file is **Grbl_Esp32/data/index.html.gz** in the directory tree that you used for compiling the firmware. Use the **Choose Files** button to select that file, then click the **Upload button**. Once the file has loaded, refresh your browser.
 
 If something goes wrong and the WebUI is not visible after refreshing, refer to [how to recover from WebUI upload problems](https://github.com/bdring/Grbl_Esp32/wiki/FAQ#trying-to-access-webui-crashes-esp32)
 
