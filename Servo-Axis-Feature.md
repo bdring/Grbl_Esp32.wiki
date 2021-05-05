@@ -1,12 +1,11 @@
 # Using the Servo Axis Feature
 
-The servo axis feature allows you to use a hobby servo as an axis that is fully coordinated with stepper motors. Here is a link to a short video about the feature. You can use this feature on any and all axes.
+The servo axis feature allows you to use a hobby servo as an axis that is fully coordinated with stepper motors. You can use this feature on any and all axes. Here is a link to a [short video](https://www.youtube.com/watch?v=mBn_ktAaM_M) about the feature. 
+
+<img src="http://www.buildlog.net/blog/wp-content/uploads/2019/02/20190219_095155.jpg" width="500">
 
 **Note:** If you have a simpler use for a servo, the [M67 & M68, analog output commands](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands) can quickly send a servo to a position.
 
-https://www.youtube.com/watch?v=mBn_ktAaM_M
-
-![](http://www.buildlog.net/blog/wp-content/uploads/2019/02/20190219_095155.jpg)
 
 ## Setup
 
@@ -15,8 +14,8 @@ In your machine definition file you need to define the I/O pins you want to use 
 ```
         // Required
 	#define Z_SERVO_PIN 		      GPIO_NUM_14
-        #define DEFAULT_Z_MAX_TRAVEL          5.0   // Range of travel is 5mm
-        #define DEFAULT_Z_HOMING_MPOS         5.0   // MPos will be set to 5mm after homing
+        #define DEFAULT_Z_MAX_TRAVEL          5.0   // or change it live with $Z/MaxTravel=5.0
+        #define DEFAULT_Z_HOMING_MPOS         5.0   // $Z/Homing/MPos=5.0
 ```
 
 ### Direction Reversal
@@ -41,7 +40,9 @@ It is a little trickier to tune the max speed and acceleration than a stepper mo
 
 ### Enable / Disable
 
-When motors disable due to the **$Stepper/IdleTime** setting or other reasons, the PWM signal will be turned off. Most servos will not hold position in this mode and can be moved by had. When they are enabled, the PWM will be set to the current axis position. If you manually moved the servo, you will see a quick move to the correct position.
+The servos will tightly hold position just like stepper motors. If you try to turn them by hand they will fight you. This can be also disabled like the stepper motors. 
+
+When motors disable due to the [$Stepper/IdleTime](https://github.com/bdring/Grbl_Esp32/wiki/Settings#stepperidletime-or-1---step-idle-delay-milliseconds) setting or other reasons, the PWM signal will be turned off. Most servos will not hold position in this mode and can be moved by had. When they are enabled, the PWM will be set to the current axis position. If you manually moved the servo, you will see a quick move to the correct position.
 
 ### Important Things to Consider
 
