@@ -9,7 +9,7 @@ The servo axis feature allows you to use a hobby servo as an axis that is fully 
 
 ## Setup
 
-In your machine definition file you need to define the I/O pins you want to use for the PWM and the  millimeter range you want to map to the servo range. An example is shown below.  Follow the same format for each axis you want. **Note:** the Z axis is used in all examples, but you can use this feature for any axis.
+In your machine definition file you need to define the I/O pins you want to use for the PWM and the  millimeter range you want to map to the servo [range](https://github.com/bdring/Grbl_Esp32/wiki/Machine-Space-and-Homing). An example is shown below.  Follow the same format for each axis you want. **Note:** the Z axis is used in all examples, but you can use this feature for any axis.
 
 ```
         // Required
