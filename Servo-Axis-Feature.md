@@ -18,6 +18,11 @@ In your machine definition file you need to define the I/O pins you want to use 
         #define DEFAULT_Z_HOMING_MPOS         5.0   // $Z/Homing/MPos=5.0
 ```
 
+The above setup will create a z servo with a range of 0.0 to 5.0. You will see this by a line in your startup messages.
+```
+[MSG:Z  Axis RC Servo Pin:14 Pulse Len(3276,6553) Limits(0.000,5.000)]
+```
+
 ### Direction Reversal
 
 You can reverse the direction of the servo just like you do with a stepper motor by adding the axis letter to the **$Stepper/DirInvert= setting**.
