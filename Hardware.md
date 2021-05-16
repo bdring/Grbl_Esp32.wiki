@@ -35,7 +35,7 @@ There are a lot of different devkit versions. Some are suitable for Grbl_Esp32; 
 
 * [Purchase From Tindie](https://www.tindie.com/products/23144/)
 
-## 3rd Party Controllers
+# 3rd Party Controllers
 
 * [MakerFR Grbl 32Bits Board](https://www.makerfr.com/en/cnc/grbl-32bits-board-v2/)
 * [Fysetc E4](https://www.aliexpress.com/item/1005001704413148.html)
