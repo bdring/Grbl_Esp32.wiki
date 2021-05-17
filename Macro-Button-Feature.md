@@ -33,4 +33,8 @@ When a macro button is pushed Grbl_ESP32 calls the  **user_defined_macro(uint8_t
 
 `#define CUSTOM_CODE_FILENAME "Custom/my_file.cpp"`
 
+## Important Note
+
+This feature is initiated by an interrupt on the input pin. The current implementation is not very robust. Be sure to do a lot of testing to be sure your setup is stable. We hope to implement a more robust version soon. 
+
 
