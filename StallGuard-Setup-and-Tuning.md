@@ -26,20 +26,19 @@ The drivers must be in **StallGuard** mode during homing. Make sure you have  th
 Turn on the display of StallGuard data with **$Report/StallGuard=X**. This will cause StallGuard data to be output to the [USB/Serial](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage) port. It must use the serial port for best speed and timing of the data. The data will look like this. These are 4 readings directly before a stall was detected. Note: Only use this reporting when tuning. Turn off the reporting when running normal gcode.
 
 ```
-[MSG:X Stallguard 0   SG_Val: 0168   Rate: 00352 mm/min SG_Setting:5]
-[MSG:X Stallguard 0   SG_Val: 0087   Rate: 00400 mm/min SG_Setting:5]
-[MSG:X Stallguard 0   SG_Val: 0072   Rate: 00400 mm/min SG_Setting:5]
-[MSG:X Stallguard 1   SG_Val: 0000   Rate: 00400 mm/min SG_Setting:5]
+[MSG:X  Axis SG_Val: 0168   Rate: 00400 mm/min SG_Setting:16]
+[MSG:X  Axis SG_Val: 0087   Rate: 00400 mm/min SG_Setting:16]
+[MSG:X  Axis SG_Val: 0070   Rate: 00400 mm/min SG_Setting:16]
+[MSG:X  Axis SG_Val: 0000   Rate: 01000 mm/min SG_Setting:16]
 
 ```
 
 This is what the values mean...
 
-- **X** This is the axis being displayed
-- **Stallguard 0** This shows whether a stall has been detected. 1=stall detected.
-- **SG_Val: 0168** This is the current value of the Stallguard sensor. You want to get this to 0000
-- **Rate: 400** This is the current step rate Grbl_ESP32 is producing. This should be close to your **$HomingSeek** value, but will rise and lower due to acceleration and deceleration
-- **SG_Setting:5** This is the current **$xStallGuard** setting.
+- **X  Axis** This is the axis being displayed
+- **SG_Val: 0168** This is the current value of the StallGuard sensor. You want to get this to 0000
+- **Rate: 00400 mm/min** This is the current step rate Grbl_ESP32 is producing. This should be close to your **$HomingSeek** value, but will rise and lower due to acceleration and deceleration
+- **SG_Setting:16** This is the current **$xStallGuard** setting.
 
 Set the **$HomingSeek** and **$Homing/Feed** to a mid range value like 400mm/min. They should be set the same when using StallGuard.
 
@@ -47,7 +46,7 @@ Set the **$StallGuardTuning** to a typical value of 10.
 
 Home using **$HX**. Add a load to the motor close to stalling it. Watch the values.
 
-You want the value to drop to 0 and the SG to change from 0 to 1.
+You want SG_Val: to drop to 0.
 
 Try different speeds and **$xStallGuard** values.
 
