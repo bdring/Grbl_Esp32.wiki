@@ -71,6 +71,8 @@ You need to map switches to ESP32 pin numbers. You can map up to 2 switches per 
 
 ```
 
+If you have 2 inputs per axis, the firmware treats them exactly the same. The status will report "X" if either one or both X_LIMIT_PIN and X2_LIMIT_PIN are active. The second input is used if your switch type requires it or if it makes your wiring easier. 
+
 #### Settings
 
 There is more on the use of these settings in the text below.
@@ -166,13 +168,12 @@ Once you have basic homing working, you can tune some values to get better perfo
 
 ### Advanced Topics
 
-#### Dual Switches
+#### Dual Switches On One Input
 
 You can put switches on both ends of your axis. They would connect to the same input pin. If you are using N.O. switches, they should be wired in parallel. If you use N.C. switches they should be wired in series. Most forms of electronic switches probably cannot be used in this mode.
 
 ![](https://user-images.githubusercontent.com/189677/82926573-085b9180-9f45-11ea-82ac-c3687a239665.png)
 
-There is currently no way to use multiple I/O pins for a single axis.
 
 #### Soft Limits
 
