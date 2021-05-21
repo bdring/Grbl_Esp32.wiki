@@ -16,6 +16,8 @@ defaults:
     pulse: 4
 axes:
   number_axis: 3
+  shared_stepper_disable: gpio.16
+
   x:
     steps_per_mm: 800
     max_rate: 2000
