@@ -4,6 +4,7 @@ This is the template for a YAML file to store the configuration of a machine. Th
 name: yaml_template
 board: my_controller
 
+idle_time: 255
 laser_mode: true
 
 i2so:
