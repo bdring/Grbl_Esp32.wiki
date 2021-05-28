@@ -2,8 +2,10 @@ This is the template for a YAML file to store the configuration of a machine. Th
 
 ```yaml
 name: yaml_template
-board: my_controller
+board: "My Controller
 
+pulse_microseconds: 3
+step_type: rmt
 idle_time: 255
 laser_mode: true
 
