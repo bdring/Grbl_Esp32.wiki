@@ -83,15 +83,6 @@ control:
   feed-hold: gpio.36:low
   cycle-start: gpio.39:low
 
-report:
-  status-mask: 1
-  inches: off
-  
-gcode:
-  junction-deviation: 0.01
-  arc-tolerance: 0.002
-  laser-mode: off
-
 communications:
   user_password: 'aap'        # What are we going to do with this...
   admin_password: 'aardvark'  # What are we going to do with this...
