@@ -4,9 +4,11 @@ This is the template for a YAML file to store the configuration of a machine. Th
 name: yaml_template
 board: "My Controller"
 
-pulse_microseconds: 3
 step_type: rmt
-idle_time: 255
+dir_delay_microseconds: 1
+pulse_microseconds: 2
+disable_delay_us: 0
+
 laser_mode: true
 
 i2so:
@@ -117,18 +119,19 @@ communications:
 Global Items
 
 
-| Key                | Type    | Range                                | Default | Description                             |
-| ------------------ | ------- | ------------------------------------ | ------- | --------------------------------------- |
-| name               | String  |                                      | (empty) | A name for the configuration            |
-| board              | String  |                                      | (empty) | The name of the controller board        |
-| pulse_microseconds | int     |                                      | 3       | The length of a step pulse              |
-| step_type          | Enum    | Timed, RMT, I2S_static or I2S_stream | RMT     | How the steps are generated in hardware |
-| idle_time          | uint8_t | 0-255                                | 255     |                                         |
-| laser_mode         | bool    | true, false                          | false   |                                         |
-|                    |         |                                      |         |                                         |
-|                    |         |                                      |         |                                         |
-|                    |         |                                      |         |                                         |
-|                    |         |                                      |         |                                         |
-|                    |         |                                      |         |                                         |
-|                    |         |                                      |         |                                         |
-
+| Key                    | Type    | Range                                | Default | Description                             |
+| ---------------------- | ------- | ------------------------------------ | ------- | --------------------------------------- |
+| name                   | String  |                                      | (empty) | A name for the configuration            |
+| board                  | String  |                                      | (empty) | The name of the controller board        |
+| step_type              | Enum    | Timed, RMT, I2S_static or I2S_stream | RMT     | How the steps are generated in hardware |
+| pulse_microseconds     | int     |                                      | 3       | The length of a step pulse              |
+| dir_delay_microseconds | int     |                                      | 0       |                                         |
+| disable_delay_us       | int     |                                      | 0       |                                         |
+| idle_time              | uint8_t | 0-255                                | 255     |                                         |
+| laser_mode             | bool    | true, false                          | false   |                                         |
+|                        |         |                                      |         |                                         |
+|                        |         |                                      |         |                                         |
+|                        |         |                                      |         |                                         |
+|                        |         |                                      |         |                                         |
+|                        |         |                                      |         |                                         |
+|                        |         |                                      |         |                                         |
