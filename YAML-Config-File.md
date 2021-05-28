@@ -114,3 +114,21 @@ communications:
     netmask: 255.255.255.0
 
 ```
+Global Items
+
+
+| Key                | Type    | Range                                | Default | Description                             |
+| ------------------ | ------- | ------------------------------------ | ------- | --------------------------------------- |
+| name               | String  |                                      | (empty) | A name for the configuration            |
+| board              | String  |                                      | (empty) | The name of the controller board        |
+| pulse_microseconds | int     |                                      | 3       | The length of a step pulse              |
+| step_type          | Enum    | Timed, RMT, I2S_static or I2S_stream | RMT     | How the steps are generated in hardware |
+| idle_time          | uint8_t | 0-255                                | 255     |                                         |
+| laser_mode         | bool    | true, false                          | false   |                                         |
+|                    |         |                                      |         |                                         |
+|                    |         |                                      |         |                                         |
+|                    |         |                                      |         |                                         |
+|                    |         |                                      |         |                                         |
+|                    |         |                                      |         |                                         |
+|                    |         |                                      |         |                                         |
+
