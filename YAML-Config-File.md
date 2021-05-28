@@ -2,7 +2,7 @@ This is the template for a YAML file to store the configuration of a machine. Th
 
 ```yaml
 name: yaml_template
-board: "My Controller
+board: "My Controller"
 
 pulse_microseconds: 3
 step_type: rmt
