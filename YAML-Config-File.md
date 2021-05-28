@@ -9,7 +9,14 @@ dir_delay_microseconds: 1
 pulse_microseconds: 2
 disable_delay_us: 0
 
+arc_tolerance: 0.002
+junction_deviation: 0.01
+homing_init_lock: false
 laser_mode: true
+
+report_inches: false
+verbose_errors: true
+
 
 i2so:
   bck: gpio.22
@@ -128,10 +135,12 @@ Global Items
 | dir_delay_microseconds | int     |                                      | 0       |                                         |
 | disable_delay_us       | int     |                                      | 0       |                                         |
 | idle_time              | uint8_t | 0-255                                | 255     |                                         |
+| arc_tolerance          | float   |                                      | 0.002   | How closely to follow an arc profile    |
+| junction_deviation     | float   |                                      | 0.01    |                                         |
 | laser_mode             | bool    | true, false                          | false   |                                         |
+| homing_init_lock       | bool    |                                      | false   |                                         |
 |                        |         |                                      |         |                                         |
-|                        |         |                                      |         |                                         |
-|                        |         |                                      |         |                                         |
-|                        |         |                                      |         |                                         |
+| report_inches          | bool    |                                      | false   |                                         |
+| verbose_errors         | bool    |                                      | false   |                                         |
 |                        |         |                                      |         |                                         |
 |                        |         |                                      |         |                                         |
