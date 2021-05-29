@@ -37,7 +37,7 @@ axes:
     max_travel: 1000
     home_mpos: 10
 
-    gang1:
+    gang0:
       endstop: 
         dual: gpio.33:low     # or: positive: gpio.33:low, negative: gpio.34:low
 
@@ -48,17 +48,19 @@ axes:
         hold_current: 0.25
         microsteps: 255
         stallguard: 0
+    gang1:
+      null_motor:
   y:
     limit: gpio.32:low
 
-    gang1:
+    gang0:
       stepstick:
         direction: i2so.4
         step: i2so.5
         ms3: i2so.6
         disable: i2so.7
   z:
-    gang1:
+    gang0:
       servo:
         pin: gpio.27
         spmm: 100
@@ -135,3 +137,18 @@ Global Items
 | verbose_errors         | bool    |                                      | false   |                                         |
 |                        |         |                                      |         |                                         |
 |                        |         |                                      |         |                                         |
+
+Axes
+
+| Key                    |      |       |           |      | Type | Range | Default | Description                              |
+| ---------------------- | ---- | ----- | --------- | ---- | ---- | ----- | ------- | ---------------------------------------- |
+| number_axis            |      |       |           |      | int  | 3-6   | 3       |                                          |
+| shared_stepper_disable |      |       |           |      | Pin  |       |         | A pin that disables multiple motors      |
+|                        | x    |       |           |      |      |       |         |                                          |
+|                        |      | gang0 |           |      |      |       |         | first motor of axis                      |
+|                        |      |       | endstop   |      |      |       |         |                                          |
+|                        |      |       |           | dual | Pin  |       |         | an end stop used for both ends of travel |
+|                        |      |       | stepstick |      |      |       |         |                                          |
+|                        |      |       |           |      |      |       |         |                                          |
+|                        |      |       |           |      |      |       |         |                                          |
+
