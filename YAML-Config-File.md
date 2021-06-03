@@ -1,5 +1,16 @@
 This is the template for a YAML file to store the configuration of a machine. This will be used in the next generation of Grbl_ESP32. This will change many times before we are done.
 
+### Uploading
+
+The file should be named config.yaml and loading into the root folder of the local file system (SPIFFS). There are several ways to do this.
+
+- **PlatformIO Script** From a platformIO terminal run **pio run - t uploadfs** This will upload everything in the  **...\Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
+- **WebUI Upload** Use the upload button in the WebUI.
+
+[image]
+
+### Example config.yaml
+
 ```yaml
 name: yaml_template
 board: "My Controller"
