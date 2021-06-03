@@ -7,7 +7,7 @@ The file should be named config.yaml and loading into the root folder of the loc
 - **PlatformIO Script** From a platformIO terminal run **pio run - t uploadfs** This will upload everything in the  **...\Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
 - **WebUI Upload** Use the upload button in the WebUI.
 
-[image]
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/webui_localfs_upload_btn.png" width="400">
 
 ### Example config.yaml
 
