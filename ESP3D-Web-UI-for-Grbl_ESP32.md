@@ -78,6 +78,12 @@ Homing can be done with the little house icons. The lower left icon does a stand
 
 The DROs (Digital Read out) are the axis values below the jog graphic. These display the current Work Coordinates. Each has a zero button next to them to zero that axis. There is also a zero xyz to zero them all.
 
+**Controlling Axes AB&C**
+
+Select the axis you want to control in the drop down list and the controls that are nomally for Z will change to the new axis.
+
+
+
 ##### Macros
 
 This feature allows you to add custom commands. Here is an example of how to add a command to move to X0, Y0
