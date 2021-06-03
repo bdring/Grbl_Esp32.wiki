@@ -82,7 +82,7 @@ The DROs (Digital Read out) are the axis values below the jog graphic. These dis
 
 Select the axis you want to control in the drop down list and the controls that are nomally for Z will change to the new axis.
 
-
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/webui_control_abc.png" width="400">
 
 ##### Macros
 
