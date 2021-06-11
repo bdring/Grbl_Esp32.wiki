@@ -1,13 +1,30 @@
-This is the template for a YAML file to store the configuration of a machine. This will be used in the next generation of Grbl_ESP32. This will change many times before we are done.
+(The next generation of) Grbl_Esp32 is configured (adapted to a particular machine) at
+run-time by reading a config file from the local file system.
+The config file is a text file that contains a hierarchical
+description of which machine features are present, the assignment
+of controller pins to those features, and other parameters that
+affect the machine behavior.
+
+The name of the config file is given by the setting **$Config/Filename**.  Its default value is "config.yaml",
+but you can change it to another name.
+
+If an error occurs when processing the config file, Grbl_Esp32 will fall back to a rudimentary "safe" configuration so you
+can interact with the system to fix problems.
 
 ### Uploading
 
-The file should be named config.yaml and loading into the root folder of the local file system (SPIFFS). There are several ways to do this.
-
-- **PlatformIO Script** From a platformIO terminal run **pio run - t uploadfs** This will upload everything in the  **...\Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
-- **WebUI Upload** Use the upload button in the WebUI.
+You can upload a config file over WiFi by using the file upload button in the ESP3D tab.
 
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/webui_localfs_upload_btn.png" width="400">
+
+If you upload a file named "config.yaml" into the root folder of the local file system,
+Grbl_Esp32 will use it with no additional setup required.  If you want to use a different name, you will have to change the
+**$Config/Filename** setting to the new name.
+
+If you are using PlatformIO to develop Grbl_Esp32, another way to upload a config file is by editing the existing
+file "Grbl_Esp32/data/config.yaml" then running the command `pio run -t uploadfs` from a PlatformIO terminal.
+That will upload everything in the **Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
+
 
 ### Example config.yaml
 
@@ -79,10 +96,9 @@ axes:
         acceleration: 100
         travel: 100
 
-spindle:
-  pwm:
-    output: gpio.17
-    enable: gpio.22
+pwm:
+    output_pin: gpio.17
+    enable_pin: gpio.22
 
 coolant:
   mist: gpio.21
@@ -93,8 +109,8 @@ probe: gpio.32
 control:
   door: gpio.35:low
   reset: gpio.34:low
-  feed-hold: gpio.36:low
-  cycle-start: gpio.39:low
+  feed_hold: gpio.36:low
+  cycle_start: gpio.39:low
 
 communications:
   user_password: 'aap'        # What are we going to do with this...
