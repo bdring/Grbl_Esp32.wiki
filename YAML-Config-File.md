@@ -96,9 +96,20 @@ axes:
         acceleration: 100
         travel: 100
 
-pwm:
-    output_pin: gpio.17
-    enable_pin: gpio.22
+PWM:
+  min_rpm: 0
+  max_rpm: 1000
+  pwm_freq: 5000
+  pwm_off: 0.000
+  pwm_min: 0.000
+  pwm_max: 100.000
+  invert_pwm: false
+  output_pin: gpio.2
+  enable_pin: gpio.22
+  direction_pin: NO_PIN
+  enable_off_with_zero_speed: false
+  spinup_delay_ms: 0
+  spindown_delay_ms: 0
 
 coolant:
   mist: gpio.21
@@ -198,4 +209,25 @@ There are currently two types of pins that can be used, **gpio** and **i2s0**. Y
 ### Output Pin Attributes
 
 - Active state Each output feature has an active state. This usually means the feature is on. Depending on your circuitry, a low or high output signal will turn on the feature. You specify this in your configuration with the **high** or **low** attribute. Examples: **gpio:14:high** or **gpio.14:low** It will is the default of **high** if it is not specified
+
+### PWMSpindle
+
+```yaml
+PWM:
+  min_rpm: 0
+  max_rpm: 1000
+  pwm_freq: 5000
+  pwm_off: 0.000
+  pwm_min: 0.000
+  pwm_max: 100.000
+  invert_pwm: false
+  output_pin: gpio.2
+  enable_pin: gpio.22
+  direction_pin: NO_PIN
+  enable_off_with_zero_speed: false
+  spinup_delay_ms: 0
+  spindown_delay_ms: 0
+```
+pwm_off, pwm_min & pwm_max: These values represent the percent (0.0-100.0) on time.  pwm_max: 50.0 would mean the maximum on time would be 50% of each cycle.
+
 
