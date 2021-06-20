@@ -14,7 +14,9 @@ Each entry makes a point in a graph that converts S values to spindle speed or p
 0=0% 0=20% 4000=20% 8000=30% 16000=100%
 
 corresponds to this graph of S values (horizontal axis) to spindle% (vertical axis)
+
 ![](images/Speeds0_20_20_30_100.png)
+
 In this example, S=0 uses 0%,  S>0 and <4000 use 20%, S>=4000 and <8000 is a linear ramp from 20% to 30%, S>=8000 and < 16000 is a linear ramp from 30% to 100%.  If S>= 16000 uses 100%, which is the percentage in the final entry.  The "shelf" from (just above) S0 to S4000 is a common "minimum speed" feature that is often used for spindles that lose torque, or cannot run at all, or tend to overheat at low speeds.  Switching directly from off to some minimum speed can prevent damage to bits and motors.
 
 ## Linear Curve with Dead Zone
