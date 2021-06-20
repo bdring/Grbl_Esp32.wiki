@@ -58,7 +58,7 @@ Suppose that you have a spindle whose maximum speed is 24000 RPM when its contro
 
 0=0% 0=25% 6000=25% 18000=75%
 
-![](images/Speeds0_25_75.png)
+![](images/Speeds0_25_25_75.png)
 
 Notice that the spindle speed/power stops at 75%.  Any S values greater than 180000 will limit to 75%.
 
