@@ -20,7 +20,7 @@ In this example, S=0 uses 0%,  S>0 and <4000 use 20%, S>=4000 and <8000 is a lin
 ## Linear Curve with Dead Zone
 
 0=0% 1000=0% 10000=100%
-
+![](images/Speeds0_0_100.png)
 In this example, the spindle speed or power is 0% until S=1000, then ramps up linearly to full speed when S=10000, remaining at full speed if S>10000.
 
 ## Relay or Off/On Spindle
@@ -34,7 +34,7 @@ The transition from off (0%) to full-on (100%) happens just after 0.  The graph 
 ## Fully Linear Spindle
 
 0=0% 10000=100%
-
+![](images/Speeds0_100.png)
 This is a simple case where the spindle speed/power ramps up linearly between S=0 and S=10000, with no special behavior for low speeds.
 
 ## Nonzero S=0 Value
@@ -42,7 +42,7 @@ This is a simple case where the spindle speed/power ramps up linearly between S=
 The spindle% for the first entry need not be 0%.  You might have a spindle where the "zero speed" case requires a nonzero value for some control signal.
 
 0=20% 10000=100%
-
+![](images/Speeds20_100.png)
 A curve like this might be used with a 4-20mA current loop, for example.
 
 ## Maximum Spindle% < 100%
@@ -50,7 +50,7 @@ A curve like this might be used with a 4-20mA current loop, for example.
 Suppose that you have a spindle whose maximum speed is 24000 RPM when its control signal is 100%, but you wish to limit the speed to, say, 18000 RPM because, say, the bearings overheat at higher speeds.
 
 0=0% 0=25% 6000=25% 18000=75%
-
+![](images/Speeds0_25_75.png)
 Notice that the spindle speed/power stops at 75%.  Any S values greater than 180000 will limit to 75%.
 
 
