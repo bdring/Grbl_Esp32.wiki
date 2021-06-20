@@ -42,9 +42,9 @@ The transition from off (0%) to full-on (100%) happens just after 0.  The graph 
 ![](images/Speeds0_100.png)
 This is a simple case where the spindle speed/power ramps up linearly between S=0 and S=10000, with no special behavior for low speeds.
 
-## Nonzero S=0 Value
+## Nonzero Spindle% at S=0
 
-The spindle% for the first entry need not be 0%.  You might have a spindle where the "zero speed" case requires a nonzero value for some control signal.
+The **spindle%** for the first entry need not be 0%.  You might have a spindle where S=0 requires a nonzero value for some control signal.
 
 **0=20% 10000=100%**
 
