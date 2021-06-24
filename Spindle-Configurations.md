@@ -8,8 +8,8 @@ Define each spindle in its own section. You can assign each spindle a tool numbe
 
 | yaml Key  | Description                                                  |
 | --------- | ------------------------------------------------------------ |
-| 10V       | Targets speed controllers that use a 0-10V analog input. They often require a separate forward and reverse signal. |
-| BESC      | This allows you to use an RC Brushless Electronic Speed Controller. They generally set speed with a PWM signal of 1ms (off) to 2ms (full speed) |
+| 10V       | Targets speed controllers that use a 0-10V analog input (using PWM). They often require a separate forward and reverse signal. |
+| BESC      | This allows you to use an RC **Brushless Electronic Speed Controller**. They generally set speed with a PWM signal of 1ms (off) to 2ms (full speed) |
 | DAC       | This uses the DAC feature of the ESP32 to output an analog signal of 0-3.3V |
 | H2A       | This is used with a Huanyang VFDs with the new Modbus protocol |
 | Huanyang  | This is used for Huanyang VFDs with the original Modbus protocol (still very common on new controllers) |
