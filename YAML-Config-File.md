@@ -63,7 +63,17 @@ axes:
     max_rate: 2000
     acceleration: 25
     max_travel: 1000
-    home_mpos: 10
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos: 10.000
+      feed_rate: 500.000
+      seek_rate: 100.000
+      debounce: 10
+      pulloff: 1.000
+      square: false
+      search_scaler: 1.100
+      locate_scaler: 5.000
 
     gang0:
       endstop: 
@@ -79,22 +89,59 @@ axes:
     gang1:
       null_motor:
   y:
-    limit: gpio.32:low
+    steps_per_mm: 800
+    max_rate: 2000
+    acceleration: 25
+    max_travel: 1000
+    homing:
+      homing:
+      cycle: 2
+      positive_direction: false
+      mpos: 10.000
+      feed_rate: 500.000
+      seek_rate: 100.000
+      debounce: 10
+      pulloff: 1.000
+      square: false
+      search_scaler: 1.100
+      locate_scaler: 5.000
 
     gang0:
+      endstops:
+        dual: gpio.4:low:pu
       stepstick:
-        direction: i2so.4
-        step: i2so.5
-        ms3: i2so.6
-        disable: i2so.7
+        direction: gpio.15
+        step: gpio.26
+    gang1:
+      null_motor:
+
   z:
+    steps_per_mm: 800
+    max_rate: 2000
+    acceleration: 25
+    max_travel: 1000
+    homing:
+      homing:
+      cycle: 1
+      positive_direction: false
+      mpos: 10.000
+      feed_rate: 500.000
+      seek_rate: 100.000
+      debounce: 10
+      pulloff: 1.000
+      square: false
+      search_scaler: 1.100
+      locate_scaler: 5.000
+
     gang0:
-      servo:
-        pin: gpio.27
-        spmm: 100
-        max-rate: 5000
-        acceleration: 100
-        travel: 100
+      endstops:
+        dual: gpio.16:low:pu
+      stepstick:
+        direction: gpio.33
+        step: gpio.27
+    gang1:
+      null_motor:
+
 
 PWM:
   min_rpm: 0
