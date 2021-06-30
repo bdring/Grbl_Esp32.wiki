@@ -2,42 +2,97 @@
 
 ## Introduction
 
-**FluidNC** is the next generation of Grbl_ESP32. It has a lot of improvements over Grbl_ESP32. Partial list of improvements is show below.
+**FluidNC** is the next generation of Grbl_ESP32. It has a lot of improvements over Grbl_ESP32 as listed show below.
 
 It is not ready to control complete machines yet. There are many features that don't fully work yet. With that said, if you want to get a feel for it without a full set of documentation and limited support, try loading the YamlSettings branch. We welcome any feedback you have.
 
 ## Firmware Architecture
 
-- Object Oriented
-- Hierarchical Design
-- Hardware abstraction at the higher levels
+- Object-Oriented hierarchical Design
+- Hardware abstraction for machine features like spindles, motors, and stepper drivers
 - Extensible - Adding new feature is much easier for the firmware as well as gcode senders.
 
 ## Machine Definition Method
 
-Grbl_ESP32 used machine definition files (myMachineDef.h) and config.h to define a machine. Any change required a recompile. The goal with Fluid is that virtually everyone uses the same compiled firmware and configures it with a file that is dynamically loaded. This file can be uploaded via the serial port of via Wifi.
-
-Fluid uses a yaml file to store this definition. This file is stored in the Flash file system of the ESP32. It can be uploaded at boot 
+Grbl_ESP32 used C preprocessor machine definition files (myMachineDef.h) and config.h to define a machine. Any change required a recompile. The goal with FluidNC is that virtually everyone uses the same compiled firmware and configures it with a structured YAML text file.  That file is dynamically loaded from the local FLASH on ESP32. It can be uploaded via the serial port or Wifi.
 
 ## Basic Grbl Compatibility
 
-The intent is to maintain as much Grbl compatibility as possible. This will be 100% compible with general operation, but the $ settings will not persist in the normal form. Some $settings like the $10 status reporting format will likely persist as many senders set that on startup.    
+The intent is to maintain as much Grbl compatibility as possible. It is 100% compatible with the day to day operations of running GCode with a sender, so there is no change to the Grbl GCode send/response protocol, and all Grbl GCodes are supported.  The Grbl $ settings and commands that a sender might issue after each reset are similarly supported.  Grbl $ settings that are used only for initial machine setup, then never changed unless the machine is physically reconfigured, will not be supported.  Grbl's $number=number method for machine setup is simply too weak to support the range of machine configurations that FluidNC can handle.  (In fact, Grbl's $number machine setup method was too weak even for classic Grbl, which required editing C files and recompiling for many kinds of changes.) What this means is that existing senders will still be able to run GCode jobs on Fluid, but the "setup wizards" that a few senders have will not work in their current form.  We are working on a mechanism to enable even better setup wizards - graphical configuration helpers - that can handle the vast range of machines that FluidNC supports, extensible so that senders will be able to automatically support new FluidNC features without sender code changes.
 
 
 ## I/O Pins
 
-The definition of pins is very powerful an does not relay on complicated masks with other pins. The capability of pins are known by the firmware, so warning will be issued if you try to assign feature input or output only pins incorrectly. It will catch mistakes, like assigning the same pin to more than one feature. Inverting pins or assigning pulls, etc is done at the pin level. The input or output requirement is determined by the feature you are assigning it to.
+Pin configuration is a key step in machine setup.  You must assign specific pins - be they GPIOs or pins on I/O expander chips - to functions like stepper control, limit switches, spindle control, and I/O buses that communicate with other devices.  Furthermore, pins have attributes like active state (high or low) and internal pullups that must be specified.  In classic Grbl, you assign pins by editing a ".h" C preprocessor file, then recompiling. Classic Grbl does let you choose the active state (but not the pullup states) for some pins with $ commands, but the interface is clumsy, requiring the user to perform binary-to-decimal math on "bitmask" variables.  The bitmask technique, in addition to being obscure to users who are not programmers, cannot handle things like multiple independent motors on the same axis.
 
-- **feed_hold: gpio.12:low:pu**  This creates an input pin, sets up active low logic and adds a pull up resistor.
-- **mist: gpio.21:low** This creates an output pin. The active state of the pin is low. This mean when mist is turned on the pin will be low. 
+FluidNC's pin assignment syntax is clear, straightforward, capable and consistent.  For example, to assign GPIO 4 as the probe pin, active low, with internal pullups enabled, you write:
+
+```
+control:
+   feed_hold: gpio.4:low:pu
+coolant:
+   mist: gpio.21
+```
+
+The feed hold pin, which is known to be an input because that is what the feed hold function requires, is set to GPIO 4, active low so a feed hold will be triggered when the pin goes to the electrical low state.  The internal pullup is enabled, which is appropriate and necessary if there is no external pullup resistor or active high drive on that signal.  The mist pin, known to be an output because the purpose of mist is to control an external relay or similar actuator, is assigned to GPIO 21.  The signal is active high, which is the default if neither ":low" nor ":high" is explicitly mentioned, and no internal pullups are enabled.  If GCode turns on mist coolant, the pin will go to the electrical high state.
+
+The firmware knows additional requirements for pins based on how they are used, applying and checking those automatically.  For example, a limit pin must be an input that support interrupts, so the attempt to assign a hardware pin that cannot meet those requirements triggers an error message.  Other errors, such at an attempt to use the same pin for two different purposes, are similarly checked.
+
+For functions that are not used, you can either omit the line that would assign a pin to that function, or explicitly list it as "no_pin".  For example, these two are equivalent, saying that flood coolant is not supported - and attempts to turn on flood coolant will be silently ignored:
+
+```
+coolant:
+  flood: no_pin
+```
+or you can just omit the "flood:" line in the coolant section.
+```
+coolant:
+```
 
 ## Spindles
 
-You can configure as many spindle types as you need per machine. Lasers are considered spindles in Fluid. You give a tool number range for each spindle. You change spindles with the M6 Tn, where n is the tool number, to change spindles. This could allow you to have a machine with a router spindle and a laser on the same machine. A single gcode file could allow you to etch and cutout a part. Most CAM programs support tool numbers. 
+FluidNC supports multiple spindles on one machine.  Spindles can be controlled by different hardware interfaces like relays, PWM, DACs, or RS485 serial interfaces to VFDs.  Lasers are treated as spindles. Each spindle is assigned a range of tool numbers. You change spindles by issuing the GCode command "M6 Tn", where n is the tool number.  Tool numbers within the assigned range for a given spindle will activate that spindle - and the detailed number within the range could be used to select the specific tool on the spindle.  This lets you have, for example, a single machine with a router spindle and a laser. A single GCode file could allow you to etch and cutout a part. Most CAM programs support tool numbers. You could also have a gantry with both a low-speed high-torque pulley spindle and also a high-speed direct drive spindle. 
 
-## Homing
+## Motors
 
-Homing parameters are setup per axis. Each axis can have its own homing speeds and switch pull offs.
+FluidNC supports, without recompiling, different motor types like
 
+* Stepper motors
+* Servo motors
+* Dynamixel smart servos
+
+## Stepper Drivers
+FluidNC supports, without recompiling, different stepper motor drivers like
+
+* "Dumb" (hardware configured) stepper drivers like A4988 and DRV8825
+* External drivers
+* Trinamic drivers configured either via hardware jumpers, SPI, or UART interfaces
+
+## Homing and Limits
+
+Homing and limit parameters are setup per axis. Each axis can have its own homing speeds, switch pull offs.  Soft limits can be configured, per axis, for arbitrary endpoints and distances.
+
+## Motor Enables
+
+Motor enable/disable pins can either be shared so that a single pin controls all motors, or per-motor so that you can separately enable specific motors.
+
+## Ganged Motors
+
+FluidNC supports up to two motors per axis, with independent drivers and homing.  In contrast to classic Grbl where "ganging" can only be done either by driving two motors from the same driver or by sending the same step and direction signal to two drivers, FluidNC's independent motors permit "auto-squaring" of axes.
+
+## SD Card Support
+
+## Multiple Communications Channels
+
+FluidNC supports sender communication via multiple channels
+
+* Serial / USB Serial Port (as with classic Grbl)
+* Bluetooth serial
+* Wifi/Telnet
+* Wifi/WebSockets
+
+## WebUI
+
+FluidNC includes a built-in brower-based Web UI (Esp32_WebUI) so you control the machine from a PC, phone, or tablet on the same Wifi network.
 
 
