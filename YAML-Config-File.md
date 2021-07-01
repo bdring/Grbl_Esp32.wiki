@@ -29,78 +29,25 @@ That will upload everything in the **Grbl_Esp32\data** folder of the firmware re
 ### Example config.yaml
 
 ```yaml
-name: yaml_template
-board: "My Controller"
+board: ESP32 Dev Controller V4
+name: ESP32 Dev Controller V4
 
-step_type: rmt
-dir_delay_microseconds: 1
-pulse_microseconds: 2
-disable_delay_us: 0
-
-arc_tolerance: 0.002
-junction_deviation: 0.01
-homing_init_lock: false
-laser_mode: true
-
-report_inches: false
-verbose_errors: true
-
-
-i2so:
-  bck: gpio.22
-  ws: gpio.17
-  data: gpio.21
-defaults:
-  steppers:
-    reset: gpio.19
-    pulse: 4
 axes:
   number_axis: 3
-  shared_stepper_disable: gpio.16
-
+  shared_stepper_disable: gpio.13
   x:
     steps_per_mm: 800
     max_rate: 2000
     acceleration: 25
     max_travel: 1000
+    soft_limits: false
     homing:
       cycle: 2
       positive_direction: false
       mpos: 10.000
-      feed_rate: 500.000
-      seek_rate: 100.000
-      debounce: 10
-      pulloff: 1.000
-      square: false
-      search_scaler: 1.100
-      locate_scaler: 5.000
-
-    gang0:
-      endstop: 
-        dual: gpio.33:low     # or: positive: gpio.33:low, negative: gpio.34:low
-
-      tmc_2130:
-        step: gpio.4
-        direction: gpio.16
-        run_current: 1.0
-        hold_current: 0.25
-        microsteps: 255
-        stallguard: 0
-    gang1:
-      null_motor:
-  y:
-    steps_per_mm: 800
-    max_rate: 2000
-    acceleration: 25
-    max_travel: 1000
-    homing:
-      homing:
-      cycle: 2
-      positive_direction: false
-      mpos: 10.000
-      feed_rate: 500.000
-      seek_rate: 100.000
-      debounce: 10
+      feed_rate: 50.000
+      seek_rate: 200.000
+      debounce: 500
       pulloff: 1.000
       square: false
       search_scaler: 1.100
@@ -108,10 +55,53 @@ axes:
 
     gang0:
       endstops:
-        dual: gpio.4:low:pu
+        dual: gpio.17:low:pu
+        hard_limits: false
+
       stepstick:
-        direction: gpio.15
+        step: gpio.12
+        direction: gpio.14
+        disable: NO_PIN
+        ms1: NO_PIN
+        ms2: NO_PIN
+        ms3: NO_PIN
+        reset: NO_PIN
+
+    gang1:
+      null_motor:
+
+  y:
+    steps_per_mm: 800
+    max_rate: 2000
+    acceleration: 25
+    max_travel: 1000
+    soft_limits: false
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos: 10.000
+      feed_rate: 50.000
+      seek_rate: 600.000
+      debounce: 500
+      pulloff: 1.500
+      square: false
+      search_scaler: 1.100
+      locate_scaler: 5.000
+
+    gang0:
+      endstops:
+        dual: gpio.4:low:pu
+        hard_limits: false
+
+      stepstick:
         step: gpio.26
+        direction: gpio.15
+        disable: NO_PIN
+        ms1: NO_PIN
+        ms2: NO_PIN
+        ms3: NO_PIN
+        reset: NO_PIN
+
     gang1:
       null_motor:
 
@@ -120,85 +110,167 @@ axes:
     max_rate: 2000
     acceleration: 25
     max_travel: 1000
+    soft_limits: false
     homing:
-      homing:
       cycle: 1
-      positive_direction: false
+      positive_direction: true
       mpos: 10.000
-      feed_rate: 500.000
-      seek_rate: 100.000
-      debounce: 10
-      pulloff: 1.000
+      feed_rate: 30.000
+      seek_rate: 300.000
+      debounce: 500
+      pulloff: 2.000
       square: false
       search_scaler: 1.100
-      locate_scaler: 5.000
+      locate_scaler: 2.000
 
     gang0:
       endstops:
         dual: gpio.16:low:pu
+        hard_limits: true
+
       stepstick:
-        direction: gpio.33
         step: gpio.27
+        direction: gpio.33
+        disable: NO_PIN
+        ms1: NO_PIN
+        ms2: NO_PIN
+        ms3: NO_PIN
+        reset: NO_PIN
+
     gang1:
       null_motor:
 
+  a:
+    steps_per_mm: 320
+    max_rate: 1000
+    acceleration: 25
+    max_travel: 200
+    soft_limits: false
+    gang0:
+      null_motor:
 
-PWM:
-  min_rpm: 0
-  max_rpm: 1000
-  pwm_freq: 5000
-  pwm_off: 0.000
-  pwm_min: 0.000
-  pwm_max: 100.000
-  invert_pwm: false
-  output_pin: gpio.2
-  enable_pin: gpio.22
-  direction_pin: NO_PIN
-  enable_off_with_zero_speed: false
-  spinup_delay_ms: 0
-  spindown_delay_ms: 0
+    gang1:
+      null_motor:
 
-coolant:
-  mist: gpio.21
-  flood: gpio.16
+  b:
+    steps_per_mm: 320
+    max_rate: 1000
+    acceleration: 25
+    max_travel: 200
+    soft_limits: false
+    gang0:
+      null_motor:
 
-probe: gpio.32
+    gang1:
+      null_motor:
+
+  c:
+    steps_per_mm: 320
+    max_rate: 1000
+    acceleration: 25
+    max_travel: 200
+    soft_limits: false
+    gang0:
+      null_motor:
+
+    gang1:
+      null_motor:
+
+spi:
+  cs: gpio.5
+  miso: gpio.19
+  mosi: gpio.23
+  sck: gpio.18
 
 control:
-  door: gpio.35:low
-  reset: gpio.34:low
-  feed_hold: gpio.36:low
-  cycle_start: gpio.39:low
+  safety_door: NO_PIN
+  reset: NO_PIN
+  feed_hold: NO_PIN
+  cycle_start: NO_PIN
+  macro0: NO_PIN
+  macro1: NO_PIN
+  macro2: NO_PIN
+  macro3: NO_PIN
 
-communications:
-  user_password: 'aap'        # What are we going to do with this...
-  admin_password: 'aardvark'  # What are we going to do with this...
-  
+coolant:
+  flood: NO_PIN
+  mist: NO_PIN
+  delay: 0.000
+
+probe:
+  pin: gpio.32:low:pu
+  check_mode_start: true
+
+comms:
   telnet_enable: true
-  telnet_port: 21
-
+  telnet_port: 23
   http_enable: true
   http_port: 80
-
-  hostname: 'grbl_esp32'
-
-  bluetooth:
-    name: 'grbl_esp32'
-
+  hostname: grblesp
   wifi_ap:
-    ssid: 'grbl_esp32'
-    password: 'mill this'
-    ip: 10.0.0.1
-    gateway: 10.0.0.1             # what's the purpose of this? Should be IP right?
-    netmask: 255.255.255.0
-    channel: 3
-
-  wifi_sta:
-    ssid: 'home'
-    password: 'goto start'
-    ip: 10.0.0.1
+    ssid: GRBL_ESP32
+    ip_address: 192.168.0.1
     gateway: 10.0.0.1
-    netmask: 255.255.255.0
+    netmask: 255.255.0.0
+    dhcp: true
+    channel: 1
+
+macros:
+  n0:
+  n1:
+  macro0:
+  macro1:
+  macro2:
+  macro3:
+
+user_outputs:
+  analog0: NO_PIN
+  analog1: NO_PIN
+  analog2: NO_PIN
+  analog3: NO_PIN
+  analog_frequency0: 5000
+  analog_frequency1: 5000
+  analog_frequency2: 5000
+  analog_frequency3: 5000
+  digital0: NO_PIN
+  digital1: NO_PIN
+  digital2: NO_PIN
+  digital3: NO_PIN
+
+sdcard:
+  card_detect: NO_PIN
+
+software_debounce_ms: 0
+step_type: RMT
+laser_mode: false
+arc_tolerance: 0.002
+junction_deviation: 0.010
+verbose_errors: false
+report_inches: false
+homing_init_lock: false
+enable_parking_override_control: false
+deactivate_parking_upon_init: false
+check_limits_at_init: true
+homing_single_axis_commands: false
+limits_two_switches_on_axis: false
+disable_laser_during_hold: true
+use_line_numbers: false
+pulse_microseconds: 2
+dir_delay_microseconds: 1
+disable_delay_us: 0
+idle_time: 250
+
+PWM:
+  pwm_freq: 5000
+  output_pin: gpio.2:low
+  enable_pin: gpio.21
+  direction_pin: NO_PIN
+  disable_with_zero_speed: false
+  zero_speed_with_disable: true
+  spinup_ms: 1000
+  spindown_ms: 1000
+  tool: 0
+  speeds: 0=0.000% 1000=100.000%
 
 ```
 Global Items
