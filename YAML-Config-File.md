@@ -50,8 +50,8 @@ axes:
       debounce: 500
       pulloff: 1.000
       square: false
-      search_scaler: 1.100
-      locate_scaler: 5.000
+      seek_scaler: 1.100
+      feed_scaler: 5.000
 
     gang0:
       endstops:
@@ -85,8 +85,8 @@ axes:
       debounce: 500
       pulloff: 1.500
       square: false
-      search_scaler: 1.100
-      locate_scaler: 5.000
+      seed_scaler: 1.100
+      feed_scaler: 5.000
 
     gang0:
       endstops:
@@ -120,8 +120,8 @@ axes:
       debounce: 500
       pulloff: 2.000
       square: false
-      search_scaler: 1.100
-      locate_scaler: 2.000
+      seed_scaler: 1.100
+      feed_scaler: 2.000
 
     gang0:
       endstops:
@@ -333,12 +333,7 @@ There are currently two types of pins that can be used, **gpio** and **i2s0**. Y
 
 ```yaml
 PWM:
-  min_rpm: 0
-  max_rpm: 1000
-  pwm_freq: 5000
-  pwm_off: 0.000
-  pwm_min: 0.000
-  pwm_max: 100.000
+  speeds: 0=0% 0=10% 1000=30% 10000=100%
   invert_pwm: false
   output_pin: gpio.2
   enable_pin: gpio.22
@@ -347,6 +342,5 @@ PWM:
   spinup_delay_ms: 0
   spindown_delay_ms: 0
 ```
-pwm_off, pwm_min & pwm_max: These values represent the percent (0.0-100.0) on time.  pwm_max: 50.0 would mean the maximum on time would be 50% of each cycle.
-
+For speeds, see [Spindle Speed Mapping](Spindle-Speed-Mapping)
 
