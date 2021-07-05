@@ -25,6 +25,14 @@ If you are using PlatformIO to develop Grbl_Esp32, another way to upload a confi
 file "Grbl_Esp32/data/config.yaml" then running the command `pio run -t uploadfs` from a PlatformIO terminal.
 That will upload everything in the **Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
 
+### Live Changes (Tuning)
+
+Many config values can be set when the firmware is running. This is typically done when tuning a machine. For example: If you are trying to determine the best acceleration for an axis, you might try out a few values to see what works best.
+
+Some features cannot be changed when running. They only take effect a startup. These are features like pin definitions. You must edit the YAML file to change those.
+
+To change settings you send a $ command that is the entire yaml tree for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the yaml file if you want the changes to be permanet. If you send the **$config/Dump** (or **$CD**) command you can see the complete definition in memory. 
+
 
 ### Example config.yaml
 
