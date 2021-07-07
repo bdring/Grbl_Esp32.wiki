@@ -40,6 +40,13 @@ To change settings you send a $ command that is the entire yaml tree for that se
 board: ESP32 Dev Controller V4
 name: ESP32 Dev Controller V4
 
+stepping:
+  engine: RMT
+  idle_ms: 250
+  dir_delay_us: 1
+  pulse_us: 2
+  disable_delay_us: 0
+
 axes:
   number_axis: 3
   shared_stepper_disable: gpio.13
@@ -263,10 +270,6 @@ homing_single_axis_commands: false
 limits_two_switches_on_axis: false
 disable_laser_during_hold: true
 use_line_numbers: false
-pulse_microseconds: 2
-dir_delay_microseconds: 1
-disable_delay_us: 0
-idle_time: 250
 
 PWM:
   pwm_freq: 5000
@@ -288,11 +291,6 @@ Global Items
 | ---------------------- | ------- | ------------------------------------ | ------- | --------------------------------------- |
 | name                   | String  |                                      | (empty) | A name for the configuration            |
 | board                  | String  |                                      | (empty) | The name of the controller board        |
-| step_type              | Enum    | Timed, RMT, I2S_static or I2S_stream | RMT     | How the steps are generated in hardware |
-| pulse_microseconds     | int     |                                      | 3       | The length of a step pulse              |
-| dir_delay_microseconds | int     |                                      | 0       |                                         |
-| disable_delay_us       | int     |                                      | 0       |                                         |
-| idle_time              | uint8_t | 0-255                                | 255     |                                         |
 | arc_tolerance          | float   |                                      | 0.002   | How closely to follow an arc profile    |
 | junction_deviation     | float   |                                      | 0.01    |                                         |
 | laser_mode             | bool    | true, false                          | false   |                                         |
