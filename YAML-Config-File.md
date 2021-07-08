@@ -214,7 +214,7 @@ control:
 coolant:
   flood: NO_PIN
   mist: NO_PIN
-  delay: 0.000
+  delay_ms: 0.000
 
 probe:
   pin: gpio.32:low:pu
