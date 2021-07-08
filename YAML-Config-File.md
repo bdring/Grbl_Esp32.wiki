@@ -1,5 +1,5 @@
 (The next generation of) Grbl_Esp32 is configured (adapted to a particular machine) at
-run-time by reading a config file from the local file system.
+run-time by reading a config file from the local (ESP32 flash) file system. 
 The config file is a text file that contains a hierarchical
 description of which machine features are present, the assignment
 of controller pins to those features, and other parameters that
@@ -19,7 +19,7 @@ You can upload a config file over WiFi by using the file upload button in the ES
 
 If you upload a file named "config.yaml" into the root folder of the local file system,
 Grbl_Esp32 will use it with no additional setup required.  If you want to use a different name, you will have to change the
-**$Config/Filename** setting to the new name.
+**$Config/Filename** setting to the new name. Example: **$Config/Filename=my_machine.yaml**.
 
 If you are using PlatformIO to develop Grbl_Esp32, another way to upload a config file is by editing the existing
 file "Grbl_Esp32/data/config.yaml" then running the command `pio run -t uploadfs` from a PlatformIO terminal.
@@ -31,7 +31,11 @@ Many config values can be set when the firmware is running. This is typically do
 
 Some features cannot be changed when running. They only take effect a startup. These are features like pin definitions. You must edit the YAML file to change those.
 
-To change settings you send a $ command that is the entire yaml tree for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the yaml file if you want the changes to be permanet. If you send the **$config/Dump** (or **$CD**) command you can see the complete definition in memory. 
+To change settings you send a $ command that is the entire yaml hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the yaml file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory. 
+
+### Units
+
+All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name.
 
 
 ### Example config.yaml
@@ -256,7 +260,6 @@ sdcard:
   card_detect: NO_PIN
 
 software_debounce_ms: 0
-step_type: RMT
 laser_mode: false
 arc_tolerance: 0.002
 junction_deviation: 0.010
@@ -287,33 +290,43 @@ PWM:
 Global Items
 
 
-| Key                    | Type    | Range                                | Default | Description                             |
-| ---------------------- | ------- | ------------------------------------ | ------- | --------------------------------------- |
-| name                   | String  |                                      | (empty) | A name for the configuration            |
-| board                  | String  |                                      | (empty) | The name of the controller board        |
-| arc_tolerance          | float   |                                      | 0.002   | How closely to follow an arc profile    |
-| junction_deviation     | float   |                                      | 0.01    |                                         |
-| laser_mode             | bool    | true, false                          | false   |                                         |
-| homing_init_lock       | bool    |                                      | false   |                                         |
-|                        |         |                                      |         |                                         |
-| report_inches          | bool    |                                      | false   |                                         |
-| verbose_errors         | bool    |                                      | false   |                                         |
-|                        |         |                                      |         |                                         |
-|                        |         |                                      |         |                                         |
+| Key                | Type   | Range       | Default | Description                          |
+| ------------------ | ------ | ----------- | ------- | ------------------------------------ |
+| name               | String |             | (empty) | A name for the configuration         |
+| board              | String |             | (empty) | The name of the controller board     |
+| arc_tolerance      | float  |             | 0.002   | How closely to follow an arc profile |
+| junction_deviation | float  |             | 0.01    |                                      |
+| laser_mode         | bool   | true, false | false   |                                      |
+| homing_init_lock   | bool   |             | false   |                                      |
+|                    |        |             |         |                                      |
+| report_inches      | bool   |             | false   |                                      |
+| verbose_errors     | bool   |             | false   |                                      |
+|                    |        |             |         |                                      |
+|                    |        |             |         |                                      |
 
-Axes
+### Axes
 
-| Key                    |      |       |           |      | Type | Range | Default | Description                              |
-| ---------------------- | ---- | ----- | --------- | ---- | ---- | ----- | ------- | ---------------------------------------- |
-| number_axis            |      |       |           |      | int  | 3-6   | 3       |                                          |
-| shared_stepper_disable |      |       |           |      | Pin  |       |         | A pin that disables multiple motors      |
-|                        | x    |       |           |      |      |       |         |                                          |
-|                        |      | gang0 |           |      |      |       |         | first motor of axis                      |
-|                        |      |       | endstop   |      |      |       |         |                                          |
-|                        |      |       |           | dual | Pin  |       |         | an end stop used for both ends of travel |
-|                        |      |       | stepstick |      |      |       |         |                                          |
-|                        |      |       |           |      |      |       |         |                                          |
-|                        |      |       |           |      |      |       |         |                                          |
+| Key                    |      |        |                    |      | Type  | Range | Default | Description                                                  |
+| ---------------------- | ---- | ------ | ------------------ | ---- | ----- | ----- | ------- | ------------------------------------------------------------ |
+| number_axis            |      |        |                    |      | int   | 3-6   | 3       |                                                              |
+| shared_stepper_disable |      |        |                    |      | Pin   |       |         | A pin that disables multiple motors                          |
+|                        | x    |        |                    |      |       |       |         |                                                              |
+|                        |      | homing |                    |      |       |       |         |                                                              |
+|                        |      |        | cycle              |      | int   | 0-6   | 0       | Homing cycle he axis homes with. 0=axis not homed.           |
+|                        |      |        | positive_direction |      | bool  |       | true    | Does the axis home in the positive direction                 |
+|                        |      |        | mpos               |      | float |       | 0.0     | What is the machine position of the switch after homing in mm. |
+|                        |      |        | feed_rate          |      | float |       | 50.0    | The precise switch location phase rate                       |
+|                        |      |        | seek_rate          |      | float |       | 200.0   | The initial seek phase rate to find the switch. Typically faster than the  feed_rate |
+|                        |      |        | debounce           |      | int   |       | 250     | This is a little delay in milliseconds between phases in the homing cycle to let the switch and machine settle. |
+|                        |      |        | pulloff            |      | float |       | 1.0     | The distance the machines moves away from the switch.        |
+|                        |      |        | seek_scaler        |      | float |       | 1.1     | This is multiplied by the axis max_travel to determine how far the axis will travel to find the switch. |
+|                        |      |        | feed_scaler        |      | float |       | 1.1     | This is multiplied by the axis pulloff to determine how far the axis will travel to find the switch in precise location phase. |
+|                        |      | gang0  |                    |      |       |       |         | first motor of axis                                          |
+|                        |      |        | endstop            |      |       |       |         |                                                              |
+|                        |      |        |                    | dual | Pin   |       |         | an end stop used for both ends of travel                     |
+|                        |      |        | stepstick          |      |       |       |         |                                                              |
+|                        |      |        |                    |      |       |       |         |                                                              |
+|                        |      |        |                    |      |       |       |         |                                                              |
 
 ### Configuring GPIO
 
@@ -349,4 +362,3 @@ PWM:
   spindown_delay_ms: 0
 ```
 For speeds, see [Spindle Speed Mapping](Spindle-Speed-Mapping)
-
