@@ -499,11 +499,11 @@ This sets the maximum travel distance from end to end for each axis in mm. This 
 
 #### $X/Current/Run or $C/Current/Run $140 thru $145 – [X,Y,Z,A,B,C]  Stepper Run Current (extended settings)
 
-This is the run current in amperes for Trinamic SPI stepper drivers.  If you have such drivers, Grbl will use this value to configure them at startup.
+This is the run current in amperes for Trinamic SPI or UART stepper drivers.  If you have such drivers, Grbl will use this value to configure them at startup.
 
 #### $X/Current/Hold thru $C/Current/Hold or $150 thru $155 – [X,Y,Z,A,B,C]  Stepper Idle Current (extended settings)
 
-This is the hold current in amperes for Trinamic SPI stepper drivers.  If you have such drivers, Grbl will use this value to configure them at startup.
+This is the hold current in amperes for Trinamic SPI or UART stepper drivers.  If you have such drivers, Grbl will use this value to configure them at startup.
 
 #### $X/Microsteps thru $C/Microsteps or $160 thru $165 – [X,Y,Z,A,B,C]  Microstepping (extended settings)
 
