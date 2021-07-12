@@ -110,16 +110,39 @@ Note: The DAC is only has 8 bits of resolution. If you want higher resolution yo
 * Optional `#define SPINDLE_FORWARD_PIN GPIO_NUM_nn` if you want a forward direction signal.
 * Optional `#define SPINDLE_REVERSE_PIN GPIO_NUM_nn` if you want a reverse direction signal.
 
-### SpindleType::HUANYANG or HY2
+### SpindleType::HUANYANG
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_huanyang.png)
 
 This spindle mode talks to a Huanyang VFD (a very popular Chinese VFD) using an RS485 serial connection. It can control the speed and which direction the spindle should turn. The ESP32 can create the signals, but not the differential voltages required for the RS485. A 3.3V TTL to RS485 needs to be used. The MAX485CSA works well for this. Type **HUANYANG ** is their original protocol and **HY2** is Huanyang's latest protocol.
 
-* Required `#define SPINDLE_TYPE SpindleType::HUANYANG` or HY2
+* Required `#define SPINDLE_TYPE SpindleType::HUANYANG`
 * Required `#define HUANYANG_TXD_PIN GPIO_NUM_nn` This is the transmit data pin.
 * Optional `#define SPINDLE_RXD_PIN GPIO_NUM_nn` This is the receive data pin.
 * Optional `#define HUANYANG_RTS_PIN GPIO_NUM_nn` This pin controls whether data is being transmit or received.
+
+You also need to make sure the VFD is setup correctly. Set the registers as follows.
+
+    PD004   400  Base frequency as rated on my spindle (default was 50)
+    PD005   400  Maximum frequency Hz (Typical for spindles)
+    PD011   120  Min Speed (Recommend Aircooled=120 Water=100)
+    PD014   10   Acceleration time (Test to optimize)
+    PD015   10   Deceleration time (Test to optimize)
+    PD023   1    Reverse run enabled
+    PD141   220  Spindle max rated voltage
+    PD142   3.7  Max current Amps (0.8kw=3.7 1.5kw=7.0, 2.2kw=??)
+    PD143   2    Poles most are 2 (I think this is only used for RPM calc from Hz)
+    PD144   3000 Max rated motor revolution at 50 Hz => 24000@400Hz = 3000@50HZ
+
+    PD001   2    RS485 Control of run commands
+    PD002   2    RS485 Control of operating frequency
+    PD163   1    RS485 Address: 1 (Typical. OK to change...see below)
+    PD164   1    RS485 Baud rate: 9600 (Typical. OK to change...see below)
+    PD165   3    RS485 Mode: RTU, 8N1
+
+### SpindleType::HY2
+
+### SpindleType::YL620
 
 ### SpindleType::BESC
 
