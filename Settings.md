@@ -89,7 +89,7 @@ For information about the **Auth** column, see [the Authentication section](#aut
 |Sta/Setup|ESP103|Admin|params|Setup the WiFi station parameters on one line. The value is a string like IP=ipaddress MSK=netmask GW=gateway . You can also set these with individual settings.  _For program use._|
 |System/IP|ESP111|||Show the system's IP address|
 |WiFi/ListAPs|ESP410|User||List the WiFi access points that are reachable.|
-|Radio/State|ESP115|Admin|state|Set the radio state.  Value is STA for WiFi station mode, AP for WiFi Access Point mode, BT for Bluetooth, or OFF|
+|Radio/State|ESP115|Admin|state|Turns the radio ON or OFF temporarily.  Use Radio/Mode (ESP110) if you want to change which radio is used.|
 |SD/Status|ESP200|User||Show the SD card insertion status.| 
 |SD/List|ESP210|User||List files on the SD card.|
 |SD/Delete|ESP215|User|path|Delete a file or directory from the SD card.  Value is the file or directory pathname.|
