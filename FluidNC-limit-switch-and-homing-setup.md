@@ -1,0 +1,28 @@
+# FluidNC limit switch and homing setup
+
+
+
+### Overview
+
+The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich allows allow for very low input pin count. It supports basic axes as well as ganged axes with squaring. In the yaml file you can define switches at axes level or at the ganged motor level. This allows up to 4 independent switch inputs for min and max on a ganged axes or as low as 1 input for both ends of of a standard or ganged axes.
+
+### Yaml keys 
+
+There are 3 keys. They are placed under an **endstops:** key that is under the axis letter, gang0 or gang1 key. These specify the input pin used by the switch.
+
+- **limit_neg** This is the pin used for the limit switch in the negative direction of travel 
+- **limit_pos** This is the pin used for the limit switch in the negative direction of travel 
+- **limit_all** This is used for all switch at that level
+- **hard_limits** This is used to apply hard limits to to all the switches under the endstops key. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
+- **soft_limits** This is put under axis letter key, not the endstops key. Soft limits check gcode and jogging commands to see if they would exceed the axis end points. If prevents the move and enters an alarm mode.  This event does not lose position and you do not need to rehome after clearing the alarm
+
+
+
+### Restrictions
+
+If you specify pins at the axis letter level you cannot specify the same pin at the gang level. A **limit_neg** pin at the axis level means all negative switches shall use that. 
+
+If you specify a **limit_all** pin, you cannot specify a **limit_neg** or a **limit_pos** pin. 
+
+### Examples
+
