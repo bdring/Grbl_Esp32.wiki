@@ -26,13 +26,31 @@ If you specify a **limit_all** pin, you cannot specify a **limit_neg** or a **li
 
 ### Examples
 
-Single motor axes
+#### Single motor axes
 
 - One switch on the homed direction side
-- Switches at both ends on the same input
-- Separate inputs for the positive and negative ends
 
-Ganged Motor axes
+```yaml
+x:
+  endstops:
+    limit_neg: gpio:2
+```
+
+- Switches at both ends on the same input
+```yaml
+x:
+  endstops:
+    limit_all: gpio:2
+```
+- Separate inputs for the positive and negative ends
+```yaml
+x:
+  endstops:
+    limit_neg: gpio:2
+    limit_pos: gpio:2
+```
+
+#### Ganged Motor axes
 
  - 2 switches on the same input at the homed direction end of each side.
  - Switches at all 4 ends on the same input
