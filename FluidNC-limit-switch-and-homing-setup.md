@@ -53,8 +53,50 @@ x:
 #### Ganged Motor axes
 
  - 2 switches on the same input at the homed direction end of each side.
+```yaml
+x:
+  endstops:
+    limit_neg: gpio:2
+```
  - Switches at all 4 ends on the same input
+```yaml
+x:
+  endstops:
+    limit_all: gpio:2
+```
  - 2 independent switches on the homed end of each side
+```yaml
+x:
+  gang0:
+    endstops:
+      limit_neg: gpio:2
+  gang1:
+    endstops:
+      limit_neg: gpio:3
+```
  - 4 independent switches 
+```yaml
+x:
+  gang0:
+    endstops:
+      limit_neg: gpio:2
+      limit_pos: gpio:3
+  gang1:
+    endstops:
+      limit_neg: gpio:4
+      limit_pos: gpio:5
+```
+
  - One side with an all switch and the other with pos, neg or both
+
+```yaml
+x:
+  gang0:
+    endstops:
+      limit_all: gpio:2
+  gang1:
+    endstops:
+      limit_neg: gpio:4
+      limit_pos: gpio:5
+```
 
