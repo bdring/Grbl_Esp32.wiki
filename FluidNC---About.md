@@ -2,19 +2,21 @@
 
 ## Introduction
 
-**FluidNC** is the next generation of Grbl_ESP32. It has a lot of improvements over Grbl_ESP32 as listed show below.
+**FluidNC** is the next generation of Grbl_ESP32. It has a lot of improvements over Grbl_ESP32 as listed below.
 
 It is not ready to control complete machines yet. There are many features that don't fully work yet. With that said, if you want to get a feel for it without a full set of documentation and limited support, try loading the YamlSettings branch. We welcome any feedback you have.
 
 ## Firmware Architecture
 
-- Object-Oriented hierarchical Design
+- Object-Oriented hierarchical design
 - Hardware abstraction for machine features like spindles, motors, and stepper drivers
 - Extensible - Adding new features is much easier for the firmware as well as gcode senders.
 
 ## Machine Definition Method
 
 Grbl_ESP32 used C preprocessor machine definition files (myMachineDef.h) and config.h to define a machine. Any change required a recompile. The goal with FluidNC is that virtually everyone uses the same compiled firmware and configures it with a structured YAML text file.  That file is dynamically loaded from the local FLASH on ESP32. It can be uploaded via the serial port or Wifi.
+
+You can have multiple YAML files stored on the ESP32. The default is config.yaml, but you can change that with $Config/Filename=<myOtherConfig.yaml>
 
 ## Basic Grbl Compatibility
 
@@ -49,6 +51,12 @@ or you can just omit the "flood:" line in the coolant section.
 coolant:
 ```
 
+## Tuning
+
+Many parameters like accelerations and speeds need to be tuned when setting up a new machine. These values are in the YAML file like everything else, but you can also temporarily change them by sending the YAML hierarchy for that setting as a $ command. Sending $axes/x/acceleration=50 would change the acceleration of the x axis to 50. 
+
+The changes are temporary. To make them permanent you would edit the YAML file. You can also save the all of the current changes to the YAML with the $CD=<your YAML file name>
+
 ## Spindles
 
 FluidNC supports multiple spindles on one machine.  Spindles can be controlled by different hardware interfaces like relays, PWM, DACs, or RS485 serial interfaces to VFDs.  Lasers are treated as spindles. Each spindle is assigned a range of tool numbers. You change spindles by issuing the GCode command "M6 Tn", where n is the tool number.  Tool numbers within the assigned range for a given spindle will activate that spindle - and the detailed number within the range could be used to select the specific tool on the spindle.  This lets you have, for example, a single machine with an ATC spindle and a laser. A single GCode file could allow you to etch and cutout a part. Most CAM programs support tool numbers. You could also have a gantry with both a low-speed high-torque pulley spindle and also a high-speed direct drive spindle. 
@@ -78,7 +86,7 @@ Motor enable/disable pins can either be shared so that a single pin controls all
 
 ## Ganged Motors
 
-FluidNC supports up to two motors per axis, with independent drivers and homing.  In contrast to classic Grbl where "ganging" can only be done either by driving two motors from the same driver or by sending the same step and direction signal to two drivers, FluidNC's independent motors permit "auto-squaring" of axes.
+FluidNC supports up to two motors per axis, with independent drivers and homing.  In contrast to classic Grbl where "ganging" can only be done either by driving two motors from the same driver or by sending the same step and direction signal to two drivers, FluidNC's independent motors permit "auto-squaring" of axes. It also supports different switch pull offs in case your switches are not square.
 
 ## SD Card Support
 
