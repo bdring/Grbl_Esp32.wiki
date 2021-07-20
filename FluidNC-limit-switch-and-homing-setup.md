@@ -24,6 +24,20 @@ If you specify pins at the axis letter level you cannot specify the same pin at 
 
 If you specify a **limit_all** pin, you cannot specify a **limit_neg** or a **limit_pos** pin. 
 
+### Testing
+
+You can view the real time switch status in a test mode by sending $limits. You will see status like below. Send ! to exit this mode and return to normal control mode.
+
+```
+$limits
+Homing Axes: xyz
+Limit  Axes: xyz
+PosLimitPins NegLimitPins
+xy           x
+```
+
+  
+
 ### Examples
 
 #### Single motor axes
