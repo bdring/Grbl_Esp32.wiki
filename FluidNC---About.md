@@ -28,15 +28,21 @@ The intent is to maintain as much Grbl compatibility as possible. It is 100% com
 Pin configuration is a key step in machine setup.  You must assign specific pins - be they GPIOs or pins on I/O expander chips - to functions like stepper control, limit switches, spindle control, and I/O buses that communicate with other devices.  Furthermore, pins have attributes like active state (high or low) and internal pullups that must be specified.  In classic Grbl, you assign pins by editing a ".h" C preprocessor file, then recompiling. Classic Grbl does let you choose the active state (but not the pullup states) for some pins with $ commands, but the interface is clumsy, requiring the user to perform binary-to-decimal math on "bitmask" variables.  The bitmask technique, in addition to being obscure to users who are not programmers, cannot handle things like multiple independent motors on the same axis.
 
 FluidNC's pin assignment syntax is clear, straightforward, capable and consistent.  For example, to assign GPIO 4 as the probe pin, active low, with internal pullups enabled, you write:
+```
+probe:
+  pin: gpio.4:low:pu
+```
+
+The following example illustrates that both input and output pins can be assigned in the same way, with the direction being implicit in the function that the pin is used for.
 
 ```
 control:
-   feed_hold: gpio.4:low:pu
+   feed_hold: gpio.14:low:pu
 coolant:
    mist: gpio.21
 ```
 
-The feed hold pin, which is known to be an input because that is what the feed hold function requires, is set to GPIO 4, active low so a feed hold will be triggered when the pin goes to the electrical low state.  The internal pullup is enabled, which is appropriate and necessary if there is no external pullup resistor or active high drive on that signal.  The mist pin, known to be an output because the purpose of mist is to control an external relay or similar actuator, is assigned to GPIO 21.  The signal is active high, which is the default if neither ":low" nor ":high" is explicitly mentioned, and no internal pullups are enabled.  If GCode turns on mist coolant, the pin will go to the electrical high state.
+The feed hold pin, known to be an input because that is what the feed hold function requires, is set to GPIO 12, active low so a feed hold will be triggered when the pin goes to the electrical low state.  The internal pullup is enabled, which is appropriate and necessary if there is no external pullup resistor or active high drive on that signal.  The mist pin, known to be an output because the mist function controls an external relay or similar actuator, is assigned to GPIO 21.  The signal is active high, which is the default if neither ":low" nor ":high" is explicitly mentioned, and no internal pullups are enabled.  If GCode turns on mist coolant, the pin will go to the electrical high state.
 
 The firmware knows additional requirements for pins based on how they are used, applying and checking those automatically.  For example, a limit pin must be an input that support interrupts, so the attempt to assign a hardware pin that cannot meet those requirements triggers an error message.  Other errors, such at an attempt to use the same pin for two different purposes, are similarly checked.
 
@@ -46,7 +52,7 @@ For functions that are not used, you can either omit the line that would assign 
 coolant:
   flood: no_pin
 ```
-or you can just omit the "flood:" line in the coolant section.
+or you can just omit the "flood:" line in the coolant section - or omit the entire coolant section if the machine does not support any form of coolant control.
 ```
 coolant:
 ```
@@ -56,6 +62,27 @@ coolant:
 Many parameters like accelerations and speeds need to be tuned when setting up a new machine. These values are in the YAML file like everything else, but you can also temporarily change them by sending the YAML hierarchy for that setting as a $ command. Sending $axes/x/acceleration=50 would change the acceleration of the x axis to 50. 
 
 The changes are temporary. To make them permanent you would edit the YAML file. You can also save the all of the current changes to the YAML with the $CD=<your YAML file name>
+
+You can show the value of an individual parameter by sending its $ name with the =, as:
+```
+ok
+$axes/x/acceleration
+$axes/x/acceleration=25.000
+ok
+```
+The first $ line above is what you send, the second is FluidNC's response.
+
+You can show entire subsections by sending the section name:
+
+```
+ok
+$coolant
+coolant:
+  flood: NO_PIN
+  mist: NO_PIN
+  delay_ms: 0
+ok
+```
 
 ## Spindles
 
@@ -79,6 +106,8 @@ FluidNC supports, without recompiling, different stepper motor drivers like
 ## Homing and Limits
 
 Homing and limit parameters are setup per axis. Each axis can have its own homing speeds, switch pull offs.  Soft limits can be configured, per axis, for arbitrary endpoints and distances.
+
+FluidNC supports many different limit switch configurations.  You can have separate limit switches - on separate input pins - on each end of an axis (one on the positive end and the other on the negative end), or just one switch on a designated end, or a pair of switches on both ends that are wired together and fed into a single input pin.  The use of separate switches enables things like automatic pulloff for an axis that is already at a limit when the system starts.  On machines with dual (ganged) motors on one axis, that axis's limit switches can be shared (applying to both motors), or specific to each motor, thus allowing auto-squaring of the axis during homing.
 
 ## Motor Enables
 
