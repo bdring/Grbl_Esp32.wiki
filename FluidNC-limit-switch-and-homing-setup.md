@@ -114,3 +114,27 @@ x:
       limit_pos: gpio:5
 ```
 
+### Additional Homing options
+
+- **cycle** The axes home in a series of cycles numbered 1 through 6 when $H is sent. The cycle key is used to add an axis to a cycle number. Number 0 is used to disable homing for that axis via $H. You can still home the axis with $H<axis>, like $HX.
+- **mpos** After homing the location of the limit switch is set to this value. If you are homing in the negative direction, have a pull off of 2.000 mm and you want your location after homing to be 0.00, set mpos to -2.000. The switch will be at -2.00 and the machine will be at 0.000 (due to the +2.000 pull off).
+- **feed_rate** This is the speed the machine moves to accurately set the switch location. It is typically slower the the seek_rate.
+- **seek_rate** This is the speed the machine moves to find the switch. This is typically faster than the feed_rate.
+- **debounce_ms** This is the time in milliseconds between moves in the homing cycles. This gives the machine a little time to let the machine dynamics settle.
+- **pulloff** This is the distance the motor moves away from the switch after touching it. When using dual motors and dual switches, you can use different values if the switches are not perfectly parallel.
+- **seek_scaler** When the machine is doing its initial move to find the switch it will move a maximum distance of the the max_travel for the axis multiplied by this value. This extra bit helps insure the switch is fully activated.
+- **feed_scaler** During the feed portion of homing, the maximum distance travel will be the pull off distance plus multiplied by this value.
+
+
+```yaml
+x:   
+    homing:
+        positive_direction: true
+        mpos: 10.000
+        feed_rate: 100.000
+        seek_rate: 200.000
+        debounce_ms: 500
+        pulloff: 1.000
+        seek_scaler: 1.100
+        feed_scaler: 1.100
+```
