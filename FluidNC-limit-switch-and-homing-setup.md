@@ -4,7 +4,7 @@
 
 ### Overview
 
-The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich allows allow for very low input pin count. It supports basic axes as well as ganged axes with squaring. In the yaml file you can define switches at axes level or at the ganged motor level. This allows up to 4 independent switch inputs for min and max on a ganged axes or as low as 1 input for both ends of of a standard or ganged axes.
+The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich and allow for very low input pin count. It supports basic axes as well as ganged axes with squaring. In the yaml file you can define switches at axes level or at the ganged motor level. This allows up to 4 independent switch inputs for min and max on a ganged axes or as low as 1 input for both ends of of a standard or ganged axes.
 
 ### Yaml keys 
 
