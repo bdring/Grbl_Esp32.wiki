@@ -48,10 +48,10 @@
 
 ### Support
 
-[Discord Server]()
-[FAQ](https://github.com/bdring/Grbl_Esp32/wiki/FAQ)
-[Help with Switch Problems](https://github.com/bdring/Grbl_Esp32/wiki/Help-with-Switch-Problems)
-[Requesting Help](https://github.com/bdring/Grbl_Esp32/wiki/Requesting-Help)
+- [Discord Server](https://discord.gg/7uKg7RXwha)
+- [FAQ](https://github.com/bdring/Grbl_Esp32/wiki/FAQ)
+- [Help with Switch Problems](https://github.com/bdring/Grbl_Esp32/wiki/Help-with-Switch-Problems)
+- [Requesting Help](https://github.com/bdring/Grbl_Esp32/wiki/Requesting-Help)
 
 ### Development
 
