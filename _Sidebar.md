@@ -35,8 +35,7 @@
   - [Probe Feature](https://github.com/bdring/Grbl_Esp32/wiki/Probe-Feature)
   - [Control Switches](https://github.com/bdring/Grbl_Esp32/wiki/Control-Switches)
   - [E Stop Button](https://github.com/bdring/Grbl_Esp32/wiki/E_Stop_Button)
-  - [Macro Button](https://github.com/bdring/Grbl_Esp32/wiki/Macro-Button-Feature)
-  - 
+  - [Macro Button](https://github.com/bdring/Grbl_Esp32/wiki/Macro-Button-Feature) 
 - Stepper Drivers
   - [External](https://github.com/bdring/Grbl_Esp32/wiki/External-Stepper-Drivers)
   - [Trinamic Drivers](https://github.com/bdring/Grbl_Esp32/wiki/Trinamic-Driver-Usage)
@@ -45,7 +44,9 @@
   - Relay
   - [Laser](https://github.com/bdring/Grbl_Esp32/wiki/Laser-Mode)
   - [BESC](https://github.com/bdring/Grbl_Esp32/wiki/BESC-Spindle-Feature)
-
+- Other Ouputs
+  - [Digital on/ff](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands)
+  - [PWM Outputs](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands)
 ### Support
 
 - [Discord Server](https://discord.gg/7uKg7RXwha)
