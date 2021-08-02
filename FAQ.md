@@ -55,6 +55,10 @@ There is more information about the machine definition files [this wiki page.](h
 
 Check the wiring. If a motor stutters, moves in random directions or is very weak, that is the classic symptom for one of the 4 motor wires not having a good connection. Only one of the 2 coils is being used.
 
+### I have external stepper drivers and I appear to be losing steps
+
+Those drivers often use opto isolation and require special step pulse timing. [See this page for some suggestions](https://github.com/bdring/Grbl_Esp32/wiki/External-Stepper-Drivers).
+
 ### Spindle does not turn on.
 
 Be sure you are not in laser mode. Send **$GCode/LaserMode=Off**. Laser mode prevents the spindle from turning on unless the machine is in G1 motion mode. This turns off the laser during rapid moves between cuts.
