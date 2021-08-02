@@ -1,4 +1,4 @@
-When you request help via Github issues or Slack we would like you to provide the following information.
+When you request help via Github issues or Discord we would like you to provide the following information.
 
 ### Controller Type
 
