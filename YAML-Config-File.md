@@ -11,6 +11,13 @@ but you can change it to another name.
 If an error occurs when processing the config file, Grbl_Esp32 will fall back to a rudimentary "safe" configuration so you
 can interact with the system to fix problems.
 
+### YAML File Spec
+
+Our format is subset of the [YAML](https://en.wikipedia.org/wiki/YAML). To keep the code small, only the features we need are used. Many standard YAML features cannot be used.
+
+- # Comments are not supported.
+- Any key in a section that is not support will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
+
 ### Uploading
 
 You can upload a config file over WiFi by using the file upload button in the ESP3D tab.
