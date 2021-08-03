@@ -44,6 +44,10 @@ To change settings you send a $ command that is the entire yaml hierarchy for th
 
 All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name.
 
+### Default values
+
+Most keys have default values. For pins this is usually NO_PIN. If you are not using a pin like an enable on a spindle, you do not have to specify it in your yaml file. If you do a $CD (config dump) you will see all the keys, even if you did not specify them in your yaml file.
+
 
 ### Example config.yaml
 
