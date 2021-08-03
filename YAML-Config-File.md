@@ -38,6 +38,8 @@ Many config values can be set when the firmware is running. This is typically do
 
 Some features cannot be changed when running. They only take effect a startup. These are features like pin definitions. You must edit the YAML file to change those.
 
+To view the current value of the setting send $ plus the entire yaml hierarchy for that setting.  For example send **$axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$axes/x**.
+
 To change settings you send a $ command that is the entire yaml hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the yaml file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory. 
 
 ### Units
