@@ -83,7 +83,7 @@ axes:
       endstops:
         limit_neg: gpio.17:low:pu
         limit_pos: no_pin
-        limit_all: po_pin
+        limit_all: no_pin
         hard_limits: false
 
       stepstick:
@@ -120,7 +120,7 @@ axes:
       endstops:
         limit_neg: gpio.4:low:pu
         limit_pos: no_pin
-        limit_all: po_pin
+        limit_all: no_pin
         hard_limits: false
 
       stepstick:
@@ -157,7 +157,7 @@ axes:
       endstops:
         limit_neg: gpio.16:low:pu
         limit_pos: no_pin
-        limit_all: po_pin
+        limit_all: no_pin
         hard_limits: true
 
       stepstick:
