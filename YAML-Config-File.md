@@ -15,7 +15,7 @@ can interact with the system to fix problems.
 
 Our format is subset of the [YAML](https://en.wikipedia.org/wiki/YAML). To keep the code small, only the features we need are used. Many standard YAML features cannot be used.
 
-- # Comments are not supported.
+- Comments using `#` after a key value pair are not supported.
 - Any key in a section that is not support will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
 
 ### Uploading
