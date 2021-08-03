@@ -73,9 +73,8 @@ axes:
       mpos: 10.000
       feed_rate: 50.000
       seek_rate: 200.000
-      debounce: 500
+      debounce_ms: 500
       pulloff: 1.000
-      square: false
       seek_scaler: 1.100
       feed_scaler: 5.000
 
@@ -110,10 +109,9 @@ axes:
       mpos: 10.000
       feed_rate: 50.000
       seek_rate: 600.000
-      debounce: 500
+      debounce_ms: 500
       pulloff: 1.500
-      square: false
-      seed_scaler: 1.100
+      seek_scaler: 1.100
       feed_scaler: 5.000
 
     gang0:
@@ -147,10 +145,9 @@ axes:
       mpos: 10.000
       feed_rate: 30.000
       seek_rate: 300.000
-      debounce: 500
+      debounce_ms: 500
       pulloff: 2.000
-      square: false
-      seed_scaler: 1.100
+      seek_scaler: 1.100
       feed_scaler: 2.000
 
     gang0:
@@ -227,7 +224,7 @@ control:
 coolant:
   flood: NO_PIN
   mist: NO_PIN
-  delay_ms: 0.000
+  delay_ms: 0
 
 probe:
   pin: gpio.32:low:pu
@@ -282,7 +279,6 @@ homing_init_lock: false
 enable_parking_override_control: false
 deactivate_parking_upon_init: false
 check_limits_at_init: true
-homing_single_axis_commands: false
 limits_two_switches_on_axis: false
 disable_laser_during_hold: true
 use_line_numbers: false
@@ -330,7 +326,7 @@ Global Items
 |                        |      |        | mpos               |      | float |       | 0.0     | What is the machine position of the switch after homing in mm. |
 |                        |      |        | feed_rate          |      | float |       | 50.0    | The precise switch location phase rate                       |
 |                        |      |        | seek_rate          |      | float |       | 200.0   | The initial seek phase rate to find the switch. Typically faster than the  feed_rate |
-|                        |      |        | debounce           |      | int   |       | 250     | This is a little delay in milliseconds between phases in the homing cycle to let the switch and machine settle. |
+|                        |      |        | debounce_ms           |      | int   |       | 250     | This is a little delay in milliseconds between phases in the homing cycle to let the switch and machine settle. |
 |                        |      |        | pulloff            |      | float |       | 1.0     | The distance the machines moves away from the switch.        |
 |                        |      |        | seek_scaler        |      | float |       | 1.1     | This is multiplied by the axis max_travel to determine how far the axis will travel to find the switch. |
 |                        |      |        | feed_scaler        |      | float |       | 1.1     | This is multiplied by the axis pulloff to determine how far the axis will travel to find the switch in precise location phase. |
@@ -347,10 +343,10 @@ You must assign a pin number and attributes to each pin used in your configurati
 
 #### Pin Numbers
 
-There are currently two types of pins that can be used, **gpio** and **i2s0**. You specify a pin with the type, followed by a period, followed by the pin number. For example, **gpio.14** or **i2s0.24**
+There are currently two types of pins that can be used, **gpio** and **i2so**. You specify a pin with the type, followed by a period, followed by the pin number. For example, **gpio.14** or **i2so.24**
 
 -  **gpio** These are native ESP32 pins. There are quite flexible and can be used for most features.
-- **i2s0** These are on external I2S chips. They are output only and cannot be used for advanced things like PWM. They are only available on controller hardware that implements them, like the 6 Pack.
+- **i2so** These are on external I2S chips. They are output only and cannot be used for advanced things like PWM. They are only available on controller hardware that implements them, like the 6 Pack.
 
 ### Input Pin Attributes
 
