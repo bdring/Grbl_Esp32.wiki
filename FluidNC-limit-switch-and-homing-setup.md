@@ -1,6 +1,6 @@
 # FluidNC limit switch and homing setup
 
-
+## Note: FluidNC homing is currently under redesign. Much of this page needs to be rewritten
 
 ### Overview
 
