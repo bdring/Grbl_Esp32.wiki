@@ -54,5 +54,5 @@ The homing is done in cycles. You can use up to (6) cycles. You setup a cycle wi
 
 **Note:** You cannot do axis squaring with a multi-axis cycle (like $Homing/Clycle1=XY). It will home the axis normally. If you want squaring, put that axis on its own cycle.
 
-Add the axis you want squared to the **$Homing/Squared=** setting. **$Homing/Squared=Y** would have Y do auto squaring while homing. Do not add any axis without a second motor.
+Add the axis you want squared to the **$Homing/Squared=** setting. **$Homing/Squared=Y** would have Y do auto squaring while homing. **$Homing/Squared=XY** would square both X and Y axes. Do not add any axis that don't have dual motors.
 
