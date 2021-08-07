@@ -12,6 +12,17 @@ This is a working document to plan the YAML format and firmware.
 - **Switch offset compensation:** N/A
 - **YAML Format:** 
   - **Proposal by wmb:** The switch is defined underneath the first and only rail.
+  - **Proposal by BJD:** Endstops level of YAML is removed. Switch and pulloff are defined under rails. 
+    - **Homing Type Detection:** If rail0 has a motor.
+    - **Switch Inputs:** The rail0 switch inputs. rail1 switches are ignored.
+    - **Pulloff:** The value under rail0 is used. Rail1 will have a default value and that will be ignored. 
+    - **Squaring Compensation:** N/A
+    - **Examples for testing**:
+      - x
+        - rail0
+          - tbd
+        - rail1
+          - tbd
 
 
 
