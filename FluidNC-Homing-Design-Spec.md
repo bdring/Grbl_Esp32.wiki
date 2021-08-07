@@ -1,4 +1,4 @@
-# LiquidNC Homing Design Spec
+# FluidNC Homing Design Spec
 
 This is a working document to plan the YAML format and firmware.
 
