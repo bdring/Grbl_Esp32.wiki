@@ -33,7 +33,7 @@ That will upload everything in the **Grbl_Esp32\data** folder of the firmware re
 
 If critical errors occurs when processing the config file, Grbl_Esp32 will force a restart and fall back to a rudimentary "safe" configuration so you
 can interact with the system to fix problems. Note: Other bugs, etc, that cause a restart could accidentally trigger Fluid to load a safe configuration.
-Critical errors typically occur if you have a correct yaml key, but the value of that key is not valid. 
+Critical errors typically occur if you have a correct YAML key, but the value of that key is not valid. 
 
 Look at the data on the serial port for clues to what happened.
 
@@ -78,9 +78,9 @@ Many config values can be set when the firmware is running. This is typically do
 
 Some features cannot be changed when running. They only take effect a startup. These are features like pin definitions. You must edit the YAML file to change those.
 
-To view the current value of the setting send $ plus the entire yaml hierarchy for that setting.  For example send **$axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$axes/x**.
+To view the current value of the setting send $ plus the entire YAML hierarchy for that setting.  For example send **$axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$axes/x**.
 
-To change settings you send a $ command that is the entire yaml hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the yaml file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory. 
+To change settings you send a $ command that is the entire YAML hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the YAML file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory. 
 
 ### Saving Live Changes
 
@@ -88,11 +88,11 @@ We don't have a method to save directly to file yet. The best way is to send **$
 
 ### Units
 
-All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name.
+All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name. For integer numbers you should not include a decimal point. For floating point values, you must include a decimal point.
 
 ### Default values
 
-Most keys have default values. For pins this is usually NO_PIN. If you are not using a pin like an enable on a spindle, you do not have to specify it in your yaml file. If you do a $CD (config dump) you will see all the keys, even if you did not specify them in your yaml file.
+Most keys have default values. For pins this is usually NO_PIN. If you are not using a pin like an enable on a spindle, you do not have to specify it in your YAML file. If you do a $CD (config dump) you will see all the keys, even if you did not specify them in your YAML file.
 
 
 ### Example config.yaml
@@ -124,16 +124,15 @@ axes:
       feed_rate: 50.000
       seek_rate: 200.000
       debounce_ms: 500
-      pulloff: 1.000
       seek_scaler: 1.100
       feed_scaler: 5.000
 
-    gang0:
-      endstops:
-        limit_neg: gpio.17:low:pu
-        limit_pos: no_pin
-        limit_all: no_pin
-        hard_limits: false
+    motor0:      
+      limit_neg: gpio.17:low:pu
+      limit_pos: no_pin
+      limit_all: no_pin
+      hard_limits: false
+      pulloff: 1.000
 
       stepstick:
         step: gpio.12
@@ -144,7 +143,7 @@ axes:
         ms3: NO_PIN
         reset: NO_PIN
 
-    gang1:
+    motor1:
       null_motor:
 
   y:
@@ -160,16 +159,15 @@ axes:
       feed_rate: 50.000
       seek_rate: 600.000
       debounce_ms: 500
-      pulloff: 1.500
       seek_scaler: 1.100
       feed_scaler: 5.000
 
-    gang0:
-      endstops:
+    motor0:      
         limit_neg: gpio.4:low:pu
         limit_pos: no_pin
         limit_all: no_pin
         hard_limits: false
+        pulloff: 1.000
 
       stepstick:
         step: gpio.26
@@ -180,7 +178,7 @@ axes:
         ms3: NO_PIN
         reset: NO_PIN
 
-    gang1:
+    motor1:
       null_motor:
 
   z:
@@ -196,16 +194,15 @@ axes:
       feed_rate: 30.000
       seek_rate: 300.000
       debounce_ms: 500
-      pulloff: 2.000
       seek_scaler: 1.100
       feed_scaler: 2.000
 
-    gang0:
-      endstops:
-        limit_neg: gpio.16:low:pu
-        limit_pos: no_pin
-        limit_all: no_pin
-        hard_limits: true
+    motor0:
+      limit_neg: gpio.16:low:pu
+      limit_pos: no_pin
+      limit_all: no_pin
+      hard_limits: true
+      pulloff: 1.000
 
       stepstick:
         step: gpio.27
@@ -216,7 +213,7 @@ axes:
         ms3: NO_PIN
         reset: NO_PIN
 
-    gang1:
+    motor1:
       null_motor:
 
   a:
@@ -225,10 +222,10 @@ axes:
     acceleration: 25
     max_travel: 200
     soft_limits: false
-    gang0:
+    motor0:
       null_motor:
 
-    gang1:
+    motor1:
       null_motor:
 
   b:
@@ -237,10 +234,10 @@ axes:
     acceleration: 25
     max_travel: 200
     soft_limits: false
-    gang0:
+    motor0:
       null_motor:
 
-    gang1:
+    motor1:
       null_motor:
 
   c:
@@ -249,10 +246,10 @@ axes:
     acceleration: 25
     max_travel: 200
     soft_limits: false
-    gang0:
+    motor0:
       null_motor:
 
-    gang1:
+    motor1:
       null_motor:
 
 spi:
@@ -377,11 +374,9 @@ Global Items
 |                        |      |        | feed_rate          |      | float |       | 50.0    | The precise switch location phase rate                       |
 |                        |      |        | seek_rate          |      | float |       | 200.0   | The initial seek phase rate to find the switch. Typically faster than the  feed_rate |
 |                        |      |        | debounce_ms           |      | int   |       | 250     | This is a little delay in milliseconds between phases in the homing cycle to let the switch and machine settle. |
-|                        |      |        | pulloff            |      | float |       | 1.0     | The distance the machines moves away from the switch.        |
 |                        |      |        | seek_scaler        |      | float |       | 1.1     | This is multiplied by the axis max_travel to determine how far the axis will travel to find the switch. |
 |                        |      |        | feed_scaler        |      | float |       | 1.1     | This is multiplied by the axis pulloff to determine how far the axis will travel to find the switch in precise location phase. |
-|                        |      | gang0  |                    |      |       |       |         | first motor of axis                                          |
-|                        |      |        | endstop            |      |       |       |         |                                                              |
+|                        |      | motor0 |                    |      |       |       |         | first motor of axis                                          |
 |                        |      |        |                    | dual | Pin   |       |         | an end stop used for both ends of travel                     |
 |                        |      |        | stepstick          |      |       |       |         |                                                              |
 |                        |      |        |                    |      |       |       |         |                                                              |
