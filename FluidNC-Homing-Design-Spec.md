@@ -63,8 +63,6 @@ This is a working document to plan the YAML format and firmware.
 - **Squaring:** This is done via the standard 3 touch method in Grbl_ESP32.
 - **Switch offset compensation:** This is needed for machines where the switches are not square. With this method, it could be done in the regular homing because each side does independent final touch and pulloff
 - **YAML Format:** 
-  - **Proposal by wmb:** The switch is defined underneath the first motor.  The pulloff value, if common to both motors, is defined underneath the first motor.  If there is a separate pulloff value for each motor, a pulloff value is defined underneath each motor.  Note that the first case - common pulloff value - could also be expressed by providing the same value underneath each of the two motors.
-
   - **Proposal by BJD:** Switch and pulloff are defined under motors. 
 
     - **Homing Type Detection:** If motor0 and motor1 have motors. If only motor1 has switch inputs.
@@ -111,7 +109,7 @@ This is a working document to plan the YAML format and firmware.
 - **Squaring:** Not possible.  The homing motion will continue until the switch on the one motor is hit, regardless of whether that introduces skew.  This configuration is not recommended.
 - **Switch offset compensation:** Not possible.
 - **YAML Format:** 
-  - **Proposal by wmb:** The switch is defined underneath the second motor and the first motor has no switch.  The common pulloff value is defined underneath the second motor.
+
 
 ## Dual Motor Dual Switch Input Axis (Stress Free)
 
@@ -120,8 +118,6 @@ This is a working document to plan the YAML format and firmware.
 - **Squaring:** Both motors move at the same time during all cycles. If the machine starts out square, it never gets pushed out of square.
 - **Switch offset compensation:** This is needed for machines where the switches are not square. This method cannot be done with the current code. A post home move or changes to the stepper engine are needed.
 - **YAML Format:** 
-  - **Proposal by wmb:** The two switches are defined underneath the two motors.  A pulloff value can be defined underneath each motor, in which case each will have a separate pulloff value.  If there is only one pulloff value that applies to both motors, it must be underneath the first motor.
-
   - **Proposal by BJD:** Switch and pulloff are defined under motors. 
 
     - **Homing Type Detection:** If motor0 and motor1 have motors and motor0 and motor1 have switch inputs
