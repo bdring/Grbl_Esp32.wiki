@@ -8,9 +8,6 @@ affect the machine behavior.
 The name of the config file is given by the setting **$Config/Filename**.  Its default value is "config.yaml",
 but you can change it to another name.
 
-If an error occurs when processing the config file, Grbl_Esp32 will fall back to a rudimentary "safe" configuration so you
-can interact with the system to fix problems.
-
 ### YAML File Spec
 
 Our format is subset of the [YAML](https://en.wikipedia.org/wiki/YAML). To keep the code small, only the features we need are used. Many standard YAML features cannot be used.
@@ -32,6 +29,49 @@ If you are using PlatformIO to develop Grbl_Esp32, another way to upload a confi
 file "Grbl_Esp32/data/config.yaml" then running the command `pio run -t uploadfs` from a PlatformIO terminal.
 That will upload everything in the **Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
 
+### Error Handling
+
+If critical errors occurs when processing the config file, Grbl_Esp32 will force a restart and fall back to a rudimentary "safe" configuration so you
+can interact with the system to fix problems. Note: Other bugs, etc, that cause a restart could accidentally trigger Fluid to load a safe configuration.
+Critical errors typically occur if you have a correct yaml key, but the value of that key is not valid. 
+
+Look at the data on the serial port for clues to what happened.
+
+```
+[MSG:ERR: Configuration parse error: Expected a float value like 123.456 @ 1:8 near : 1.000foo]
+Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.
+Core 1 register dump:
+PC      : 0x400f710c  PS      : 0x00060f30  A0      : 0x800da284  A1      : 0x3ffb1f20
+A2      : 0x3ffc1a64  A3      : 0x3f4044f0  A4      : 0x3ffb30f4  A5      : 0x00000000
+...
+```
+
+This shows that a float value was expected, but it read **1.000foo**. Look for that value in your config file and fix it. Trailing spaces can also cause errors.
+
+There can also be errors in your config file that are ignored. 
+
+here is a snippet of the config file.
+```yaml
+    motor0:
+      limit_pos: gpio.17:low:pu
+      hard_limits: false
+      pulloff: 1.000
+      badkey: 15
+      stepstick:
+        direction: gpio.14
+        step: gpio.12
+        pulloff: 1.00
+```
+Here are the errors
+```
+[MSG:ERR: Ignored key badkey]
+[MSG:ERR: Ignored key pulloff]
+```
+- **badkey** is not a valid key
+- **pulloff** is a valid key under motors, but not under stepstick 
+
+
+
 ### Live Changes (Tuning)
 
 Many config values can be set when the firmware is running. This is typically done when tuning a machine. For example: If you are trying to determine the best acceleration for an axis, you might try out a few values to see what works best.
@@ -41,6 +81,10 @@ Some features cannot be changed when running. They only take effect a startup. T
 To view the current value of the setting send $ plus the entire yaml hierarchy for that setting.  For example send **$axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$axes/x**.
 
 To change settings you send a $ command that is the entire yaml hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the yaml file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory. 
+
+### Saving Live Changes
+
+We don't have a method to save directly to file yet. The best way is to send **$CD** (config dump). It will print all the changes to the serial port in YAML format.
 
 ### Units
 
