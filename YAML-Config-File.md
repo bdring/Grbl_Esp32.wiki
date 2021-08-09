@@ -5,7 +5,7 @@ description of which machine features are present, the assignment
 of controller pins to those features, and other parameters that
 affect the machine behavior.
 
-**Note:** There are still a few items in config.h file for compile time. These are rarely changed things and we are working incorporate as many as practical into the YAML file. 
+**Note:** There are still a few items in config.h file and require a recompile. These are rarely changed things and we are working incorporate as many as practical into the YAML file. 
 
 The name of the config file is given by the setting **$Config/Filename**.  Its default value is "config.yaml",
 but you can change it to another name.
