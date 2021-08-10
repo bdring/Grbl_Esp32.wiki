@@ -28,28 +28,26 @@ This is a working document to plan the YAML format and firmware.
       homing: # (no endstops or pulloffs)
     
      motor0:
-        endstops:
-          limit_neg: NO_PIN
-          limit_pos: gpio.17:low:pu
-          limit_all: NO_PIN
-          hard_limits: false
-          pulloff: 1.00
+        limit_neg: NO_PIN
+        limit_pos: gpio.17:low:pu
+        limit_all: NO_PIN
+        hard_limits: false
+        pulloff: 1.00
         stepstick:
           step: gpio.12
           direction: gpio.14
      
     motor1:
-        endstops:
-          limit_neg: NO_PIN
-          limit_pos: gpio.NO_PIN
-          limit_all: NO_PIN
-          hard_limits: false
-          pulloff: 1.00
+        limit_neg: NO_PIN
+        limit_pos: gpio.NO_PIN
+        limit_all: NO_PIN
+        hard_limits: false
+        pulloff: 1.00
         stepstick:
           step: gpio.12
           direction: gpio.14
     
-    ```
+  ```
   
   
 
@@ -74,30 +72,30 @@ This is a working document to plan the YAML format and firmware.
 
     ```yaml
     # Dual Motor Dual Switch Single Pin Axis
-    x:
-      homing: #(no endstops or pulloff)
-        
-     motor0:
-        endstops:
-          limit_neg: NO_PIN
-          limit_pos: gpio.17:low:pu
-          limit_all: NO_PIN
-          hard_limits: false
-          pulloff: 1.00
-        stepstick
-          step: gpio.12
-          direction: gpio.14
-          
+    y:
+    steps_per_mm: 800
+    max_rate: 2000
+    acceleration: 25
+    max_travel: 300
+    homing:
+      cycle: 2
+      mpos: 10
+      positive_direction: false
+      feed_rate: 50.000
+      seek_rate: 200.000
+      debounce_ms: 500
+    
+    motor0:
+      limit_neg: gpio.4:low:pu
+      hard_limits: false  
+      pulloff: 1.00
+      stepstick:
+        direction: gpio.15
+        step: gpio.26
     motor1:
-        endstops:
-          limit_neg: NO_PIN
-          limit_pos: NO_PIN
-          limit_all: NO_PIN
-          hard_limits: false
-          pulloff: 1.25
-        stepstick:
-          step: gpio.12
-          direction: gpio.14
+      stepstick:
+        direction: gpio.33
+        step: gpio.27
     ```
 
     
@@ -133,33 +131,39 @@ This is a working document to plan the YAML format and firmware.
     - **Examples for testing**:
 
       ```yaml
-      # Dual Motor Dual Switch Input Axis (Stress Free)
-        y:
+      y:
+          steps_per_mm: 800
+          max_rate: 5000
+          acceleration: 100
+          max_travel: 300
       
-          homing: # (no endstops or pulloff)
+          homing:
+            cycle: 1
+            mpos: 150
+            positive_direction: false
+            feed_rate: 100.000
+            seek_rate: 200.000
+            debounce_ms: 500
           
-         motor0:
-            endstops:
-              limit_neg: NO_PIN
-              limit_pos: gpio.17:low:pu
-              limit_all: NO_PIN
-              hard_limits: false
-              pulloff: 1.00
+          motor0:
+            limit_neg: NO_PIN
+            limit_pos: gpio.4:low:pu
+            limit_all: NO_PIN
+            hard_limits: false
+            pulloff: 1.00
             stepstick:
-              step: gpio.15
-              direction: gpio.26
+              step: gpio.26
+              direction: gpio.15
       
-        motor1:
-            endstops:
-              limit_neg: NO_PIN
-              limit_pos: gpio.4:low:pu
-              limit_all: NO_PIN
-              hard_limits: false
-              pulloff: 1.25
+          motor1:
+            limit_neg: NO_PIN
+            limit_pos: gpio.16:low:pu
+            limit_all: NO_PIN
+            hard_limits: false
+            pulloff: 1.25
             stepstick:
-              step: gpio.33
-              direction: gpio.27
+              step: gpio.27
+              direction: gpio.33
+              
       ```
-
-      .
 
