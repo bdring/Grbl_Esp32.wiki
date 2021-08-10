@@ -134,7 +134,7 @@ This is a working document to plan the YAML format and firmware.
 
       ```yaml
       # Dual Motor Dual Switch Input Axis (Stress Free)
-        x:
+        y:
       
           homing: # (no endstops or pulloff)
           
@@ -146,19 +146,19 @@ This is a working document to plan the YAML format and firmware.
               hard_limits: false
               pulloff: 1.00
             stepstick:
-              step: gpio.12
-              direction: gpio.14
+              step: gpio.15
+              direction: gpio.26
       
         motor1:
             endstops:
               limit_neg: NO_PIN
-              limit_pos: gpio.17:low:pu
+              limit_pos: gpio.4:low:pu
               limit_all: NO_PIN
               hard_limits: false
               pulloff: 1.25
             stepstick:
-              step: gpio.12
-              direction: gpio.14
+              step: gpio.33
+              direction: gpio.27
       ```
 
       .
