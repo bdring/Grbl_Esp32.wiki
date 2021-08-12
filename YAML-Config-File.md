@@ -111,7 +111,6 @@ stepping:
   disable_delay_us: 0
 
 axes:
-  number_axis: 3
   shared_stepper_disable: gpio.13
   x:
     steps_per_mm: 800
@@ -366,7 +365,7 @@ Global Items
 
 | Key                    |      |        |                    |      | Type  | Range | Default | Description                                                  |
 | ---------------------- | ---- | ------ | ------------------ | ---- | ----- | ----- | ------- | ------------------------------------------------------------ |
-| number_axis            |      |        |                    |      | int   | 3-6   | 3       |                                                              |
+
 | shared_stepper_disable |      |        |                    |      | Pin   |       |         | A pin that disables multiple motors                          |
 |                        | x    |        |                    |      |       |       |         |                                                              |
 |                        |      | homing |                    |      |       |       |         |                                                              |
