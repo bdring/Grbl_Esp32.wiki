@@ -86,7 +86,7 @@ To change settings you send a $ command that is the entire YAML hierarchy for th
 
 ### Saving Live Changes
 
-We don't have a method to save directly to file yet. The best way is to send **$CD** (config dump). It will print all the changes to the serial port in YAML format.
+The $CD command can also save changes to a file. $CD=<filename> saves the current config to the file name specified. If you specify a new filename you should change your $Config/Filename to that file.
 
 ### Units
 
