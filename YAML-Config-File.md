@@ -283,14 +283,21 @@ comms:
   telnet_port: 23
   http_enable: true
   http_port: 80
-  hostname: grblesp
+  hostname: fluidnc
   wifi_ap:
-    ssid: GRBL_ESP32
-    ip_address: 192.168.0.1
+    ssid: FluidNC
+    ip_address: 10.0.0.1
     gateway: 10.0.0.1
     netmask: 255.255.0.0
     dhcp: true
     channel: 1
+
+  wifi_sta:
+    ssid: FluidNC
+    ip_address: 10.0.0.1
+    gateway: 10.0.0.1
+    netmask: 255.255.0.0
+    dhcp: true
 
 macros:
   n0:
