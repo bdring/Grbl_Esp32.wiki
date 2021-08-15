@@ -64,9 +64,11 @@
 ### FluidNC (Next Gen)
 
 - [About](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About)
+- [Compiling](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Compiling)
 - [YAML Spec](https://github.com/bdring/Grbl_Esp32/wiki/YAML-Config-File)
 - [Motor Setup](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Motor-Setup)
 - [Homing Design Spec](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Homing-Design-Spec)
 - [Homing Features](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-limit-switch-and-homing-setup)
+- [Wifi and Bluetoot](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
 - [Spindle Speed Linearization](https://github.com/bdring/Grbl_Esp32/wiki/Spindle-Speed-Mapping)
 
