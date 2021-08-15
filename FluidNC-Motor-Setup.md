@@ -55,6 +55,9 @@ example
 
 ### tmc_2130
 
+- **cs:** Chip select pin
+- **r_sense:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
+
 example
 
 ```yaml
