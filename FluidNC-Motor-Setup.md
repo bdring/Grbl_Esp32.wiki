@@ -4,6 +4,29 @@
 
 This document is incomplete and evolving daily.
 
+### stepping:
+
+This is an important section for the motors. 
+
+- engine: This is the method the steps are generated in firmware. The supports types are **RMT**, **I2SO_STATIC** and **I2SO_STREAM**. RMT only works with native ESP32 gpio pins. The I2S types only work with I2SO pins. All of your step pins must match the stepping/engine type you have.
+- idle_ms:
+- pulse_us:
+- dir_delay_us:
+- disable_delay_ms:
+
+config file example
+
+```yaml
+stepping:
+  engine: I2S_static
+  idle_ms: 250
+  pulse_us: 2
+  dir_delay_us: 1
+  disable_delay_us: 0
+```   
+
+
+
 ### stepstick:
 
 - step 
