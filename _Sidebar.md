@@ -65,6 +65,7 @@
 
 - [About](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About)
 - [YAML Spec](https://github.com/bdring/Grbl_Esp32/wiki/YAML-Config-File)
+- [Motor Setup](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Motor-Setup)
 - [Homing Design Spec](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Homing-Design-Spec)
 - [Homing Features](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-limit-switch-and-homing-setup)
 - [Spindle Speed Linearization](https://github.com/bdring/Grbl_Esp32/wiki/Spindle-Speed-Mapping)
