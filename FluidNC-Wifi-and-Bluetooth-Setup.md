@@ -4,6 +4,10 @@
 
 This document is incomplete and evolving daily.
 
+### Wifi and/or Bluetooth
+
+The availability of WiFi and/or Bluetooth is a compile time option. The default is WiFi only. [See this page](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Compiling) for more details.
+
 ### comms:
 
 ```yaml
