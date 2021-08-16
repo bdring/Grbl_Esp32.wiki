@@ -17,6 +17,8 @@ Grbl_ESP32 will setup the drivers to send the stall signal to the **Diag1** pin 
 
 Some controllers like the 6 Pack have jumpers that connect the StallGuard signal from the driver to the switches. You will need to need to install the jumpers for the axes you are using. [See more on the 6 Pack here](https://github.com/bdring/6-Pack_CNC_Controller/wiki/6-Pack-StallGuard-Setup).
 
+Be sure your drivers have the pins install to mate with the 2 pin socket along the top of the stepper driver sockets.
+
 The drivers must be in **StallGuard** mode during homing. Make sure you have  this in your machine definition.
 
 `#define TRINAMIC_HOMING_MODE           TrinamicMode :: StallGuard` 
