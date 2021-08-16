@@ -1,6 +1,6 @@
 # FluidNC Homing Design Spec
 
-This is a working document to plan the YAML format and firmware.
+This is a working document to plan the [FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) YAML format and firmware.
 
 
 
