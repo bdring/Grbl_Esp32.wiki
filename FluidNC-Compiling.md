@@ -1,4 +1,4 @@
-# FluidNC Compiling
+# [FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) Compiling
 
 ## Use VS Code & PlatformIO 
 
