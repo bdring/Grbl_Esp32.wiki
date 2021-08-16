@@ -1,4 +1,4 @@
-FluidNC is configured (adapted to a particular machine) at
+[FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) is configured (adapted to a particular machine) at
 run-time by reading a config file from the local (ESP32 flash) file system. 
 The config file is a text file that contains a hierarchical
 description of which machine features are present, the assignment
