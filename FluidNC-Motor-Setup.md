@@ -1,4 +1,4 @@
-# FluidNC Motor Setup
+# [FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) Motor Setup
 
 ### Status
 
