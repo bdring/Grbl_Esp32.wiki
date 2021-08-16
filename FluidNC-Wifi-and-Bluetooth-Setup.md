@@ -1,4 +1,4 @@
-# FluidNC Wifi and Bluetooth Setup
+# [FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) Wifi and Bluetooth Setup
 
 ### Status 
 
