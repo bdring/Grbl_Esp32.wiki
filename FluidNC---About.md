@@ -4,7 +4,7 @@
 
 **FluidNC** is the next generation of Grbl_ESP32. It has a lot of improvements over Grbl_ESP32 as listed below.
 
-It is not ready to control complete machines yet. There are many features that don't fully work yet. With that said, if you want to get a feel for it without a full set of documentation and limited support, try loading the YamlSettings branch. We welcome any feedback you have.
+It is not ready to control complete machines yet. There are many features that don't fully work yet. With that said, if you want to get a feel for it without a full set of documentation and limited support, try loading the YamlHomings branch. We welcome any feedback you have.
 
 ## Firmware Architecture
 
