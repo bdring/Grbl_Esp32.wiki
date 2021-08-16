@@ -100,15 +100,6 @@ This is a working document to plan the YAML format and firmware.
 
     
 
-## Dual motor Single Switch Axis
-
-- **Description:** There is a homing switch on only one of the motors of a pair.
-- **Justification:** This uses the least input pins and the fewest switches.
-- **Squaring:** Not possible.  The homing motion will continue until the switch on the one motor is hit, regardless of whether that introduces skew.  This configuration is not recommended.
-- **Switch offset compensation:** Not possible.
-- **YAML Format:** 
-
-
 ## Dual Motor Dual Switch Input Axis (Stress Free)
 
 - **Description:** There is a homing switch for each motor. They are wired to independent inputs.
