@@ -45,7 +45,7 @@
   - [Laser](https://github.com/bdring/Grbl_Esp32/wiki/Laser-Mode)
   - [BESC](https://github.com/bdring/Grbl_Esp32/wiki/BESC-Spindle-Feature)
 - Other Ouputs
-  - [Digital on/ff](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands)
+  - [Digital on/off](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands)
   - [PWM Outputs](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands)
 ### Support
 
