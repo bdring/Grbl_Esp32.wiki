@@ -82,5 +82,56 @@ example
 ```
 
 
+### tmc_2209:
 
+Only put **uart:** under the first motor.
+
+```yaml
+  x:
+    steps_per_mm: 800.000
+    max_rate: 5000.000
+    acceleration: 100.000
+    max_travel: 300.000
+    soft_limits: false
+    homing:
+      cycle: 1
+      positive_direction: false
+      mpos: 150.000
+      feed_rate: 100.000
+      seek_rate: 200.000
+      debounce_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+
+    motor0:
+      limit_neg: NO_PIN
+      limit_pos: gpio.35
+      limit_all: NO_PIN
+      hard_limits: false
+      pulloff: 1.000
+      tmc_2209:
+        uart:
+          txd_pin: gpio.21
+          rxd_pin: gpio.22
+          rts_pin: NO_PIN
+          cts_pin: NO_PIN
+          baud: 115200
+          mode: 8N1
+
+        r_sense: 0.110
+        run_current: 0.500
+        hold_current: 0.500
+        microsteps: 16
+        stallguard: 0
+        stallguardDebugMode: false
+        toff_disable: 0
+        toff_stealthchop: 5
+        toff_coolstep: 3
+        run_mode: StealthChop
+        homing_mode: StealthChop
+        use_enable: false
+        step: gpio.26
+        direction: gpio.27
+        disable: NO_PIN
+```
  
