@@ -16,6 +16,7 @@
   - [Basic Kinematics](https://github.com/bdring/Grbl_Esp32/wiki/Basic-Kinematics)
   - [Custom Machine Functions](https://github.com/bdring/Grbl_Esp32/wiki/Custom-Machine-Functions)
   - [Home/Limit Switches](https://github.com/bdring/Grbl_Esp32/wiki/Setting-Up-Limit-Homing-Switch)
+  - [Machine Work Space](https://github.com/bdring/Grbl_Esp32/wiki/Machine-Space-and-Homing)
   - [Stepper Motor Drivers](https://github.com/bdring/Grbl_Esp32/wiki/Stepper-Motor-Drivers)
   - [Trinamic Drivers](https://github.com/bdring/Grbl_Esp32/wiki/Trinamic-Driver-Usage)
     - [StallGuard Use and Tuning](https://github.com/bdring/Grbl_Esp32/wiki/StallGuard-Setup-and-Tuning)
