@@ -22,6 +22,10 @@ When Grbl_ESP32 boots, it sends out a bunch of messages that describe the firmwa
 more...
 ```
 
+### Version
+
+Please note the version of the firmware you are using. We only support the latest version. The latest version can be found at the top of the [Grbl.h file](https://github.com/bdring/Grbl_Esp32/blob/main/Grbl_Esp32/src/Grbl.h#L23). You version is listed at the top of your boot messages.
+
 ### Settings
 
 Send $S via the serial terminal to get all of your settings. The settings look like this.
@@ -46,6 +50,7 @@ $Radio/Mode=STA
 $Bluetooth/Name=btgrblesp
 more....
 ```
+
 
 ### Custom changes to Grbl_ESP32.
 
