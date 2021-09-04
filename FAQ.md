@@ -63,6 +63,31 @@ Those drivers often use opto isolation and require special step pulse timing. [S
 
 Be sure you are not in laser mode. Send **$GCode/LaserMode=Off**. Laser mode prevents the spindle from turning on unless the machine is in G1 motion mode. This turns off the laser during rapid moves between cuts.
 
+
+### Why do I get soft limit alarms (ALARM 2). I think my gcode is within the range of motion.
+
+Soft limits work in the machine coordinate system. GCode works in work coordinate systems. It typically works in the G54 system. If you "zero" your work piece in a new location, you offset the work coordinate system from the machine coordinate system. You can send the $# command to see the offsets.
+
+Here is an example response to $#
+
+```
+[G54:4.000,0.000,0.000]
+[G55:4.000,6.000,7.000]
+[G56:0.000,0.000,0.000]
+[G57:0.000,0.000,0.000]
+[G58:0.000,0.000,0.000]
+[G59:0.000,0.000,0.000]
+[G28:1.000,2.000,0.000]
+[G30:4.000,6.000,0.000]
+[G92:0.000,0.000,0.000]
+[TLO:0.000]
+[PRB:0.000,0.000,0.000:0]
+```
+
+ If your range of motion is 0, 100 in X, you can only move from -4.000 to 96.000 in G54 without getting a soft limit alarm.
+
+The range of motion for each axis is shown in the [boot messages](https://github.com/bdring/Grbl_Esp32/wiki/Requesting-Help#boot-messages). There is a [good video](https://www.youtube.com/watch?v=fGtbkVJBXyE) on coordinate systems here.
+
 ### Submitting Bug Information
 
 If you need help it is very important to give us information regarding your configuration. Most of this information is only available on the USB/Serial serial port. The information is sent to the serial port because it is the only connection that is available during startup and during a crash. WiFi and Bluetooth run in firmware, so they will not be on at startup and will be lost during a crash.
