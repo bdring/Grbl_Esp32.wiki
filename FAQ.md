@@ -55,6 +55,10 @@ There is more information about the machine definition files [this wiki page.](h
 
 Check the wiring. If a motor stutters, moves in random directions or is very weak, that is the classic symptom for one of the 4 motor wires not having a good connection. Only one of the 2 coils is being used.
 
+### My Trinamic SPI or UART driven stepper motors have low power (TMC2130, TMC5160, TMC2209, etc)
+
+The motor current for these is set via firmware. Many have pots for setting current, but they are not used in SPI or UART mode. You need to set the run and hold current like this **$X/Current/Run=1.2** and **$X/Current/Hold=0.6**. X is the drive letter and the number is the current in amps you want. The defaults for these are quite low. See the [settings page](https://github.com/bdring/Grbl_Esp32/wiki/Settings) for more details on how settings work.
+
 ### I have external stepper drivers and I appear to be losing steps
 
 Those drivers often use opto isolation and require special step pulse timing. [See this page for some suggestions](https://github.com/bdring/Grbl_Esp32/wiki/External-Stepper-Drivers).
