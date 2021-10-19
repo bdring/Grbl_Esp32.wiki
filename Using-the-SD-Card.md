@@ -56,8 +56,14 @@ When an SD card job is running, the percent complete is appended to the status s
 
 <Idle|WPos:195.000,144.000,19.000|Bf:15,128|FS:0.000,0.000|Pn:P|WCO:-195.000,-144.000,-19.000|SD:45.5> 
 
-### Card Formatting ###
+## Troubleshooting
+
+### Card Formatting
 
 The firmware uses the [Arduino SD library](https://www.arduino.cc/en/Reference/SD). This is limited to 4G cards. In general, the smallest, oldest and slowest cards tend to work best with this library.
 
 Some people have trouble when SD cards have been formatted by Windows, but were able to solve the problem by formatting with [SD Card Formater](https://sd-card-formatter.en.uptodown.com/windows)
+
+### Filenames
+
+To optimize serial port throughput on high speed jobs, like laser engraving, some characters are filtered out as not needed. Also characters like '?' are stripped off and processed differently. Only use basic alpha characters, numbers and a few special characters like dash and underscore for file names. Keep the names short.
