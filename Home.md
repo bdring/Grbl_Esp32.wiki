@@ -4,7 +4,7 @@
 
 - [Home](https://github.com/bdring/Grbl_Esp32/wiki)
 - [Hardware](https://github.com/bdring/Grbl_Esp32/wiki/Hardware)
-- [ESP32 Dev Kit Versions](https://github.com/bdring/Grbl_Esp32/wiki/E_Stop_Button)
+- [ESP32 Dev Kit Versions](https://github.com/bdring/Grbl_Esp32/wiki/ESP32-DevKit-Versions)
 - [Compiling with Arduino IDE](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-with-Arduino-IDE)
 - [Compiling with PlatformIO](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-with-PlatformIO)
 - [Using the Serial Port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage)
