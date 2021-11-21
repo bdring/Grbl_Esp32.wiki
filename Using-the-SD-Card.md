@@ -12,7 +12,7 @@ Note: If you have [authentication](https://github.com/bdring/Grbl_Esp32/wiki/Set
 **$SD/Status**
 
 ### Get SD Card Content
-**$SD/Status**
+**$SD/List**
 
 Show all the files. This is recursive and will search all subdirectories. Each file will print like this...
 
