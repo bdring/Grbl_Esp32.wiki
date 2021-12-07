@@ -50,7 +50,7 @@
   - [PWM Outputs](https://github.com/bdring/Grbl_Esp32/wiki/M62,-M63,-M64,-M65-&-M67-User-I-O-Commands)
 ### Support
 
-- [Discord Server](https://discord.gg/7uKg7RXwha)
+- [Discord Server](https://discord.gg/vGhne3QmFZ)
 - [FAQ](https://github.com/bdring/Grbl_Esp32/wiki/FAQ)
 - [Help with Switch Problems](https://github.com/bdring/Grbl_Esp32/wiki/Help-with-Switch-Problems)
 - [Requesting Help](https://github.com/bdring/Grbl_Esp32/wiki/Requesting-Help)
