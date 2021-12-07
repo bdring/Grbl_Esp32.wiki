@@ -1,5 +1,9 @@
 When you request help via Github issues or Discord we would like you to provide the following information.
 
+### Version
+
+Please note the version of the firmware you are using. We only support the latest version. The latest version can be found at the top of the [Grbl.h file](https://github.com/bdring/Grbl_Esp32/blob/main/Grbl_Esp32/src/Grbl.h#L23). You version is listed at the top of your boot messages.
+
 ### Controller Type
 
 What controller hardware are you using? If it is a custom designed controller, please describe it.
@@ -21,10 +25,6 @@ When Grbl_ESP32 boots, it sends out a bunch of messages that describe the firmwa
 [MSG:Connecting.]
 more...
 ```
-
-### Version
-
-Please note the version of the firmware you are using. We only support the latest version. The latest version can be found at the top of the [Grbl.h file](https://github.com/bdring/Grbl_Esp32/blob/main/Grbl_Esp32/src/Grbl.h#L23). You version is listed at the top of your boot messages.
 
 ### Settings
 
