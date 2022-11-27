@@ -37,6 +37,8 @@ Here are the steps required to put it on your network
 - $Sta/Password=YourPassword
 - $Radio/Mode=STA
 
+Note: Some senders like GrblCandle and UGS may force your SSID and Password to uppercase, which could cause authentication to fail.  The WebUI doesn't have this issue.
+
 ### Method #3 Compiling your network settings.
 
 Find these values in config.h
