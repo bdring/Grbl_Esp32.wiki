@@ -12,7 +12,7 @@ Your starting point
     * A complete hardware like [Bart´s Tindie board](https://www.tindie.com/products/33366583/grbl_esp32-cnc-development-board-v41/)
     * A working CNC machine (incl. motor driver, steppers, buttons, etc.)
 
-# PlatformIO vs. Arduino ID
+# PlatformIO vs. Arduino IDE
 
 **Arduino IDE** is an easy-to-use "Integrated Development Environment" (IDE) for microcontroller software development.  IDE means that code editing, program compilation, downloading the compiled code to a microprocessor, and testing can all be done in one environment.  It was originally intended for Arduino hardware but now has been adapted to many different microcontrollers including ESP32.  It is stable, well documented, and very easy to use for small projects.  For larger projects, its simplicity can become limiting.
 
